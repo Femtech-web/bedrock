@@ -1,0 +1,32 @@
+{
+  "name": "@bedrock/tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bedrock operator tooling: accounts, QoreChain windows, deploys and the incident drill on diana.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "accounts": "tsx src/cli/accounts.ts",
+    "window": "tsx src/cli/window.ts",
+    "contracts:deploy": "tsx src/cli/deploy.ts",
+    "drill": "tsx src/cli/drill.ts",
+    "manifest": "tsx src/cli/manifest.ts",
+    "challenge": "tsx src/cli/challenge.ts",
+    "probe": "tsx src/cli/probe.ts"
+  },
+  "dependencies": {
+    "@cosmjs/stargate": "0.39.0",
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "2.21.54"
+  },
+  "devDependencies": {
+    "@types/node": "22.7.5",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}

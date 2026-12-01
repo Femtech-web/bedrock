@@ -1,0 +1,223 @@
+{
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "ranAt": "2026-12-01T10:35:07.791Z",
+  "simulation": "The attacker role holds a copy of the owner's ML-DSA-87 key. No cryptanalysis is claimed or performed.",
+  "vault": "0xc7f3f5510a1fc13e9520c57d7a9e58e221bde9c8",
+  "relayer": "0xD8521D28271B16D4F7aa4B626157f21d7B2540bf",
+  "transactions": [
+    {
+      "label": "user deposits 0.2 QOR",
+      "hash": "0xa29dfe28d8985a930e1efc5edc15c0a83c89e4150efd57e8d97b5365ac70e95a",
+      "block": "11082604",
+      "gasUsed": "67180",
+      "status": "success",
+      "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987",
+      "explorer": "https://explore.qore.network/tx/0xa29dfe28d8985a930e1efc5edc15c0a83c89e4150efd57e8d97b5365ac70e95a"
+    },
+    {
+      "label": "user requests withdrawal of 0.05 QOR",
+      "hash": "0x0c5e4ec5bd66bd6746baf0b328c214e3f17a1d93efd58f40ce029266c5d699e1",
+      "block": "11082606",
+      "gasUsed": "123378",
+      "status": "success",
+      "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987",
+      "explorer": "https://explore.qore.network/tx/0x0c5e4ec5bd66bd6746baf0b328c214e3f17a1d93efd58f40ce029266c5d699e1"
+    },
+    {
+      "label": "owner funds treasury 0.5 QOR",
+      "hash": "0x22dca699679859f6fed85dce5afb1dca47913c47b0588c19ed70dbf8ce76d0ea",
+      "block": "11082609",
+      "gasUsed": "30000",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x22dca699679859f6fed85dce5afb1dca47913c47b0588c19ed70dbf8ce76d0ea"
+    },
+    {
+      "label": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify",
+      "hash": "0xcab6511716d36744c3181e4ac1b9176099691eff4e137d439584f86120942b93",
+      "block": "11082612",
+      "gasUsed": "341480",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xcab6511716d36744c3181e4ac1b9176099691eff4e137d439584f86120942b93"
+    },
+    {
+      "label": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once)",
+      "hash": "0x063abe61f694d0bfc94da2c7a9af77cab358ce1b3363a196db5b090356c4c874",
+      "block": "11082617",
+      "gasUsed": "627797",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x063abe61f694d0bfc94da2c7a9af77cab358ce1b3363a196db5b090356c4c874"
+    },
+    {
+      "label": "attacker queues obligation 0.1 QOR to itself",
+      "hash": "0x92e800ba4f71f5e1a0792bed45e33c17677b685e74b01b8dbb1c52bb06815749",
+      "block": "11082622",
+      "gasUsed": "356155",
+      "status": "success",
+      "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+      "explorer": "https://explore.qore.network/tx/0x92e800ba4f71f5e1a0792bed45e33c17677b685e74b01b8dbb1c52bb06815749"
+    },
+    {
+      "label": "attacker delegates 0.05 QOR allowance to itself",
+      "hash": "0xb2d2905600dc270de8d1b98d01f1d080c1593f2f2909586c86f3bdcc11070996",
+      "block": "11082626",
+      "gasUsed": "296557",
+      "status": "success",
+      "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+      "explorer": "https://explore.qore.network/tx/0xb2d2905600dc270de8d1b98d01f1d080c1593f2f2909586c86f3bdcc11070996"
+    },
+    {
+      "label": "relayer submits LMS-signed incident (Recovery mode)",
+      "hash": "0xfc0779d2d8750793b72d0e97b4af3c2649c6308cc468f893a512b9a7c9007c0c",
+      "block": "11082632",
+      "gasUsed": "323666",
+      "status": "success",
+      "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+      "explorer": "https://explore.qore.network/tx/0xfc0779d2d8750793b72d0e97b4af3c2649c6308cc468f893a512b9a7c9007c0c"
+    },
+    {
+      "label": "relayer releases the void obligation's reserve",
+      "hash": "0xaecc913fe1b8e93f8f987dcc25a017268083b519d4d0a76225802f334eb15d1e",
+      "block": "11082635",
+      "gasUsed": "42829",
+      "status": "success",
+      "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+      "explorer": "https://explore.qore.network/tx/0xaecc913fe1b8e93f8f987dcc25a017268083b519d4d0a76225802f334eb15d1e"
+    },
+    {
+      "label": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address",
+      "hash": "0xe568002099363a421db28088047b28ae923dfa9692630d99afbf54f4a30a18e5",
+      "block": "11082638",
+      "gasUsed": "314294",
+      "status": "success",
+      "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+      "explorer": "https://explore.qore.network/tx/0xe568002099363a421db28088047b28ae923dfa9692630d99afbf54f4a30a18e5"
+    },
+    {
+      "label": "relayer completes the user's pending withdrawal",
+      "hash": "0x47e74f299f65275cc1c54014097573c4972e15735624172fb51717fe14e2fa0f",
+      "block": "11082693",
+      "gasUsed": "43173",
+      "status": "success",
+      "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+      "explorer": "https://explore.qore.network/tx/0x47e74f299f65275cc1c54014097573c4972e15735624172fb51717fe14e2fa0f"
+    },
+    {
+      "label": "relayer settles the pre-incident obligation to the user",
+      "hash": "0x425085ff3babbfa272e3e8133a47d7446088ba1d268dab567832f7cb09397746",
+      "block": "11082695",
+      "gasUsed": "49764",
+      "status": "success",
+      "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+      "explorer": "https://explore.qore.network/tx/0x425085ff3babbfa272e3e8133a47d7446088ba1d268dab567832f7cb09397746"
+    }
+  ],
+  "checks": [
+    {
+      "check": "starts in Normal mode",
+      "expected": "0",
+      "actual": "0",
+      "pass": true
+    },
+    {
+      "check": "dual-signed obligation is binding",
+      "expected": "true",
+      "actual": "true",
+      "pass": true
+    },
+    {
+      "check": "attacker obligation is pending, not binding",
+      "expected": "false",
+      "actual": "false",
+      "pass": true
+    },
+    {
+      "check": "over-budget payout refused (simulated call)",
+      "expected": "ExposureExceeded",
+      "actual": "ExposureExceeded",
+      "pass": true
+    },
+    {
+      "check": "recovery-key replacement refused (simulated call)",
+      "expected": "DualRequired",
+      "actual": "DualRequired",
+      "pass": true
+    },
+    {
+      "check": "mode is Recovery",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "check": "epoch advanced",
+      "expected": "1",
+      "actual": "1",
+      "pass": true
+    },
+    {
+      "check": "attacker obligation is void",
+      "expected": "true",
+      "actual": "true",
+      "pass": true
+    },
+    {
+      "check": "attacker delegation refused (simulated call)",
+      "expected": "DelegationInvalid",
+      "actual": "DelegationInvalid",
+      "pass": true
+    },
+    {
+      "check": "pre-signed ML-DSA payout refused (simulated call)",
+      "expected": "PrimaryUnavailable",
+      "actual": "PrimaryUnavailable",
+      "pass": true
+    },
+    {
+      "check": "retired ML-DSA root cannot reverse the incident (simulated call)",
+      "expected": "PrimaryUnavailable",
+      "actual": "PrimaryUnavailable",
+      "pass": true
+    },
+    {
+      "check": "user balance untouched",
+      "expected": "150000000000000000",
+      "actual": "150000000000000000",
+      "pass": true
+    },
+    {
+      "check": "user received withdrawal + obligation",
+      "expected": "100000000000000000",
+      "actual": "100000000000000000",
+      "pass": true
+    }
+  ],
+  "summary": "13/13 checks passed",
+  "finalManifest": {
+    "version": "bedrock-core/0.1.0",
+    "mode": 1,
+    "epoch": "1",
+    "primaryVerifier": "0x0000000000000000000000000000000000000000",
+    "primaryKeyHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "primaryDualAfter": "0",
+    "recoveryKeyHash": "0x59d2d9d97357c3ccbcec3778d6b2b02f06590f8debef39c242fd563c444c5081",
+    "recoveryNextLeaf": 3,
+    "primaryNonce": "4",
+    "recoveryNonce": "3",
+    "basePolicy": {
+      "periodLimit": "200000000000000000",
+      "cap": "500000000000000000",
+      "periodLength": "86400"
+    },
+    "activePolicy": {
+      "periodLimit": "200000000000000000",
+      "cap": "500000000000000000",
+      "periodLength": "86400"
+    },
+    "primaryAvailable": "30000000000000000",
+    "recoveryAvailable": "100000000000000000",
+    "dualActivationDelay": "300"
+  }
+}

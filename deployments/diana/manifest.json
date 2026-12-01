@@ -1,0 +1,48 @@
+{
+  "schema": "bedrock-continuity-manifest/1",
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "contracts": {
+    "BedrockVault": {
+      "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+      "runtimeCodeHash": "0xae793424466c92b3eda14b7d22e97f50d1b08b4093bf9b524323ffe8da43f5b4"
+    },
+    "MLDSAVerifier": {
+      "address": "0xef947e0da1964dbede904f5daebd83c455dfbb58",
+      "runtimeCodeHash": "0xe4d614e027b52a0222cc0f2dd5e52cf6f1114394e3085346a58c28f4ac0f7ce9"
+    },
+    "LMSVerifier": {
+      "address": "0xc1a05dae3d25f7e79b8136db8344703f462c808b",
+      "runtimeCodeHash": "0x2d58205082fa2c89aed838b78827814652a29de769c805f1665ecf29c536ddf1"
+    }
+  },
+  "authority": {
+    "primary": {
+      "family": "ML-DSA-87 (FIPS 204)",
+      "verifier": "0xef947e0da1964dbede904f5daebd83c455dfbb58",
+      "keyHash": "0x69cb06565a07e6fb58d039cd01cf77bef89082b33e3061d94e7fcf82ba862d03",
+      "enrolledFrom": "x/pqc pqcKeyStatus(owner), possession proven"
+    },
+    "recovery": {
+      "family": "LMS (RFC 8554) LMS_SHA256_M32_H10 / LMOTS_SHA256_N32_W4",
+      "verifier": "compiled-in LMS library",
+      "keyHash": "0x8895d70ed24b4b150bd64a84181dd15dfc162a19ddb856b2d8ac537bdf54b542"
+    }
+  },
+  "policy": {
+    "periodLimit": "200000000000000000",
+    "cap": "500000000000000000",
+    "periodLength": "86400"
+  },
+  "delays": {
+    "dualActivation": "300",
+    "withdrawal": "120",
+    "obligation": "900"
+  },
+  "guarantees": "docs/guarantees.md P1-P10",
+  "nonGuarantees": [
+    "consensus (ed25519)",
+    "network admission via x/pqc",
+    "recovery-key theft",
+    "full rollback of a software signer"
+  ]
+}

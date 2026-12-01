@@ -1,0 +1,16 @@
+# Internal working notes and key material never leave this machine.
+private-notes/
+.secrets/
+.env
+.env.*
+
+# Build output
+.bin/
+contracts/evm/out/
+contracts/evm/cache/
+contracts/evm/broadcast/*/31337/
+contracts/evm/broadcast/**/dry-run/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store

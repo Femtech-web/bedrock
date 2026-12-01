@@ -1,0 +1,51 @@
+{
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "deployedAt": "2026-12-01T10:59:19.794Z",
+  "owner": "0x9ef8f5c97f82Cf2Fbab69Ec20a2FdAA7F60cAcDf",
+  "MLDSAVerifier": "0x16cccc1964cc26b2ae2ed1af4bb22de93c48f86e",
+  "LMSVerifier": "0xb086bdc0f06f69736d055d54887d83d014538cff",
+  "BedrockVault": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e",
+  "recoveryKey": "0x0000000600000003bc14a219a249fb0fb77c68e2ed1be5aa76ea8f274f4cd896e0804923bade8201f17214e5b855d920abb34fddeed648bd",
+  "recoveryKeyHash": "0x59d2d9d97357c3ccbcec3778d6b2b02f06590f8debef39c242fd563c444c5081",
+  "primaryKeyHash": "0x69cb06565a07e6fb58d039cd01cf77bef89082b33e3061d94e7fcf82ba862d03",
+  "policy": {
+    "periodLimit": "200000000000000000",
+    "cap": "500000000000000000",
+    "periodLength": "86400"
+  },
+  "dualActivationDelay": "300",
+  "withdrawalDelay": "120",
+  "obligationDelay": "900",
+  "transactions": [
+    {
+      "label": "deploy MLDSAVerifier",
+      "hash": "0x647998de2e8ea0b1536f20a4074cdbc6777e6785bffdd3d3a85988052ac98654",
+      "block": "11083669",
+      "gasUsed": "281797",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x647998de2e8ea0b1536f20a4074cdbc6777e6785bffdd3d3a85988052ac98654",
+      "address": "0x16cccc1964cc26b2ae2ed1af4bb22de93c48f86e"
+    },
+    {
+      "label": "deploy LMSVerifier",
+      "hash": "0xf2ec971a9bd8119d257078cec471c208a3aa40a320f99b5b35ca4165a43a6aa4",
+      "block": "11083673",
+      "gasUsed": "575866",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xf2ec971a9bd8119d257078cec471c208a3aa40a320f99b5b35ca4165a43a6aa4",
+      "address": "0xb086bdc0f06f69736d055d54887d83d014538cff"
+    },
+    {
+      "label": "deploy BedrockVault",
+      "hash": "0x1d014e47df5b07ea0d29f2ddf60c771d162b70aaa8129529a86dba60750d0ba6",
+      "block": "11083678",
+      "gasUsed": "4607045",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x1d014e47df5b07ea0d29f2ddf60c771d162b70aaa8129529a86dba60750d0ba6",
+      "address": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bedrock featured image</title>
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1c1b18;
+    --muted: #6b665c;
+    --rule: #d8d1c2;
+    --mldsa: #3d5a78;
+    --lms: #b06f2c;
+    --loss: #9b3b2e;
+    --ok: #3f6b4a;
+    --idle: #8a857a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; background: var(--paper); color: var(--ink); }
+  body { position: relative; overflow: hidden; font-family: "Avenir Next", "Helvetica Neue", sans-serif; }
+
+  .strata { position: absolute; left: 0; bottom: 0; width: 1600px; height: 230px; }
+  .strata-label { font-family: Menlo, monospace; font-size: 15px; letter-spacing: .08em; fill: var(--paper); }
+
+  .copy { position: absolute; left: 96px; top: 92px; width: 640px; }
+  .kicker { font-family: Menlo, monospace; font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: Charter, "Iowan Old Style", Georgia, serif; font-weight: 700; font-size: 148px; line-height: 1; letter-spacing: -.02em; margin: 22px 0 26px; }
+  .tagline { font-family: Charter, "Iowan Old Style", Georgia, serif; font-size: 34px; line-height: 1.25; }
+  .lede { margin-top: 22px; font-size: 21px; line-height: 1.5; color: #3b3832; }
+  .roots { margin-top: 26px; display: flex; gap: 14px; font-family: Menlo, monospace; font-size: 15px; }
+  .chip { padding: 7px 12px; border-radius: 4px; color: var(--paper); }
+  .chip.mldsa { background: var(--mldsa); }
+  .chip.lms { background: var(--lms); }
+
+  .card { position: absolute; right: 88px; top: 108px; width: 700px; background: #fbf9f4; border: 1px solid var(--rule); border-radius: 10px; padding: 30px 30px 24px; box-shadow: 0 1px 0 rgba(0,0,0,.03), 0 18px 40px -24px rgba(40,30,10,.25); }
+  .card h2 { font-size: 15px; font-family: Menlo, monospace; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-weight: 600; font-size: 15px; color: var(--muted); text-align: left; padding: 0 10px 12px; }
+  th:first-child { padding-left: 0; }
+  td { padding: 15px 10px; border-top: 1px solid var(--rule); font-size: 18px; vertical-align: top; }
+  td:first-child { padding-left: 0; width: 34%; }
+  .design { font-weight: 600; }
+  .design small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); margin-top: 3px; }
+  tr.bedrock td { background: #f1ebdd; }
+  tr.bedrock td:first-child { box-shadow: inset 4px 0 0 var(--lms); padding-left: 14px; }
+  .loss { color: var(--loss); font-weight: 600; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .idle { color: var(--idle); font-weight: 600; }
+  .sub { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .note { margin-top: 16px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="kicker">Built on QoreChain</div>
+    <h1>Bedrock</h1>
+    <div class="tagline">Keeps an application running when a whole signature family fails.</div>
+    <p class="lede">Two authority roots from independent families. If one family or its verifier fails, the other retires it, and the contract keeps operating with everything it owes intact.</p>
+    <div class="roots">
+      <span class="chip mldsa">ML-DSA-87 · daily use</span>
+      <span class="chip lms">LMS · RFC 8554 · recovery</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Same attacks, three designs · 20-unit treasury</h2>
+    <table>
+      <thead>
+        <tr><th></th><th>One key stolen</th><th>Family forgeable</th><th>Verifier outage</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="design">A<small>one ML-DSA key</small></td>
+          <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
+          <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
+          <td><span class="idle">frozen</span></td>
+        </tr>
+        <tr>
+          <td class="design">B<small>ML-DSA + ML-DSA guardian</small></td>
+          <td><span class="loss">2 lost</span><span class="sub">recovers</span></td>
+          <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
+          <td><span class="idle">frozen</span></td>
+        </tr>
+        <tr class="bedrock">
+          <td class="design">C · Bedrock<small>ML-DSA + LMS</small></td>
+          <td><span class="loss">2 lost</span><span class="sub">recovers</span></td>
+          <td><span class="loss">2 lost</span><span class="sub">recovers</span></td>
+          <td><span class="ok">operates</span><span class="sub">without pqcVerify</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Failures are simulated in local Foundry tests; no algorithm is broken. Against one stolen key, a same-family guardian does as well as Bedrock.</p>
+  </div>
+
+  <svg class="strata" viewBox="0 0 1600 230" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C 260 22, 520 58, 800 40 S 1340 20, 1600 38 L1600 230 L0 230 Z" fill="#e2dacb"/>
+    <path d="M0 78 C 300 62, 560 96, 860 78 S 1360 60, 1600 76 L1600 230 L0 230 Z" fill="#3d5a78"/>
+    <path d="M0 128 C 280 114, 600 144, 900 126 S 1380 110, 1600 124 L1600 230 L0 230 Z" fill="#cfc5b2"/>
+    <path d="M0 160 C 320 148, 620 176, 940 160 S 1400 146, 1600 158 L1600 230 L0 230 Z" fill="#b06f2c"/>
+    <path d="M0 206 C 300 196, 640 218, 980 204 S 1420 194, 1600 204 L1600 230 L0 230 Z" fill="#2a2823"/>
+    <text class="strata-label" x="96" y="108">ML-DSA-87 · lattice</text>
+    <text class="strata-label" x="96" y="189">LMS · hash-based</text>
+  </svg>
+</body>
+</html>

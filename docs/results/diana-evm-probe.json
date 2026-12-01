@@ -1,0 +1,41 @@
+{
+  "network": "diana (QoreChain testnet, chain id 9800)",
+  "block": "11083840",
+  "method": "eth_call of init code at a fixed block; no transactions",
+  "contracts": [
+    "BedrockVault",
+    "LMSVerifier",
+    "MLDSAVerifier"
+  ],
+  "probes": [
+    {
+      "name": "BASEFEE",
+      "opcode": "0x48",
+      "usedByBedrock": false,
+      "ok": true,
+      "result": "0x000000000000000000000000000000000000000000000000000000174876e800"
+    },
+    {
+      "name": "PUSH0",
+      "opcode": "0x5f",
+      "usedByBedrock": true,
+      "ok": true,
+      "result": "0x00"
+    },
+    {
+      "name": "MCOPY",
+      "opcode": "0x5e",
+      "usedByBedrock": true,
+      "ok": true,
+      "result": "0x000000000000000000000000000000000000000000000000000000000000002a"
+    },
+    {
+      "name": "TLOAD/TSTORE",
+      "opcode": "0x5c",
+      "usedByBedrock": false,
+      "ok": true,
+      "result": "0x000000000000000000000000000000000000000000000000000000000000002a"
+    }
+  ],
+  "compatible": true
+}

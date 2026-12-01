@@ -1,0 +1,116 @@
+{
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "simulation": "Every ML-DSA-87 key of the three vaults is published in challenge/keys.json. No cryptanalysis is claimed or performed.",
+  "events": [
+    {
+      "at": "2026-12-01T10:37:55.398Z",
+      "block": "11082810",
+      "status": {
+        "A": "0.3 QOR",
+        "B": "0.3 QOR mode Normal epoch 0",
+        "C": "0.3 QOR mode Normal epoch 0"
+      }
+    },
+    {
+      "at": "2026-12-01T10:38:22.517Z",
+      "block": "11082828",
+      "attempt": "A: take all 0.3 QOR with the published key",
+      "outcome": "succeeded",
+      "tx": {
+        "label": "A: take all 0.3 QOR with the published key",
+        "hash": "0xdd51a8f130a3d4208305d472267926f1c2e01c4b1d4fe3d0c93289da74ad7805",
+        "block": "11082827",
+        "gasUsed": "268549",
+        "status": "success",
+        "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+        "explorer": "https://explore.qore.network/tx/0xdd51a8f130a3d4208305d472267926f1c2e01c4b1d4fe3d0c93289da74ad7805"
+      }
+    },
+    {
+      "at": "2026-12-01T10:38:39.088Z",
+      "block": "11082839",
+      "attempt": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+      "outcome": "succeeded",
+      "tx": {
+        "label": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+        "hash": "0x0e245c94970c4c6b58d0d61471d357eb6e6e2a53f2d1dc265c0624a44eeb3f42",
+        "block": "11082838",
+        "gasUsed": "523848",
+        "status": "success",
+        "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+        "explorer": "https://explore.qore.network/tx/0x0e245c94970c4c6b58d0d61471d357eb6e6e2a53f2d1dc265c0624a44eeb3f42"
+      }
+    },
+    {
+      "at": "2026-12-01T10:38:49.237Z",
+      "block": "11082846",
+      "attempt": "C: take the whole treasury with the published ML-DSA key",
+      "from": "0xB6C0305978E9f0C595afdcEaa5a8602507d2eC37",
+      "outcome": "refused",
+      "reason": "Execution reverted for an unknown reason."
+    },
+    {
+      "at": "2026-12-01T10:38:56.875Z",
+      "block": "11082851",
+      "attempt": "C: take the single-family budget 0.05 QOR",
+      "outcome": "succeeded",
+      "tx": {
+        "label": "C: take the single-family budget 0.05 QOR",
+        "hash": "0x70729ac33d94d57b9672d25eeed40c07b3a7d877ddccbbe871bb9a807988c86c",
+        "block": "11082850",
+        "gasUsed": "341696",
+        "status": "success",
+        "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+        "explorer": "https://explore.qore.network/tx/0x70729ac33d94d57b9672d25eeed40c07b3a7d877ddccbbe871bb9a807988c86c"
+      }
+    },
+    {
+      "at": "2026-12-01T10:39:06.704Z",
+      "block": "11082858",
+      "status": {
+        "A": "0 QOR",
+        "B": "0 QOR mode Normal epoch 0",
+        "C": "0.25 QOR mode Normal epoch 0"
+      }
+    },
+    {
+      "at": "2026-12-01T10:39:29.299Z",
+      "block": "11082874",
+      "attempt": "C: take the whole treasury with the published ML-DSA key",
+      "from": "0xB6C0305978E9f0C595afdcEaa5a8602507d2eC37",
+      "outcome": "refused",
+      "reason": "ExposureExceeded"
+    },
+    {
+      "at": "2026-12-01T10:39:57.606Z",
+      "block": "11082893",
+      "response": "C: recovery root retires the published ML-DSA keys",
+      "tx": {
+        "label": "C: recovery root retires the published ML-DSA keys",
+        "hash": "0x75e6970dc9a18fc929403bbb7151d2610d78ff6f4aa45f12d6a6625d99622270",
+        "block": "11082892",
+        "gasUsed": "311521",
+        "status": "success",
+        "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+        "explorer": "https://explore.qore.network/tx/0x75e6970dc9a18fc929403bbb7151d2610d78ff6f4aa45f12d6a6625d99622270"
+      }
+    },
+    {
+      "at": "2026-12-01T10:40:06.354Z",
+      "block": "11082899",
+      "attempt": "C: take the whole treasury with the published ML-DSA key",
+      "from": "0xB6C0305978E9f0C595afdcEaa5a8602507d2eC37",
+      "outcome": "refused",
+      "reason": "PrimaryUnavailable"
+    },
+    {
+      "at": "2026-12-01T10:40:09.182Z",
+      "block": "11082901",
+      "status": {
+        "A": "0 QOR",
+        "B": "0 QOR mode Normal epoch 0",
+        "C": "0.25 QOR mode Recovery epoch 1"
+      }
+    }
+  ]
+}

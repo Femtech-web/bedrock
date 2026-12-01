@@ -1,0 +1,20 @@
+vault 0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e
+  PASS starts in Normal mode: 0
+1. legitimate state before the incident
+  ok   user deposits 0.2 QOR: 0x0cd51cf2662d5c5f4bc63910ca92dc2c54ae055fa28ec8a7447866adc8600b5e gas 67180 block 11083738
+  ok   user requests withdrawal of 0.05 QOR: 0x268fbafe258ef4433860c284defa7a4f0d0d1f9951365268863d3e036240ebdd gas 123378 block 11083740
+  ok   owner funds treasury 0.5 QOR: 0x29e553fb4c0a050f8979c4b9c5f9f70a1602de9f4b95ec979831042dfee5dc5e gas 22491 block 11083742
+  ok   owner payout 0.02 QOR, ML-DSA-87 via pqcVerify: 0x31643f0b65a1318c482336ccc3ecd3502233bf0ec07fc5eaa7612fcdce48f1ad gas 341547 block 11083744
+error: too many signatures not yet landed on chain
+  const err = new Error(message);
+              ^
+Error: Command failed: .bin/bedrock-lms sign --digest 0x874b440f494809f9a201440d2fe3cf0bbd1eb94b7efc8e498eb2fc6f0f28f9c9 --chain-high-water 0 --dir .secrets/recovery
+error: too many signatures not yet landed on chain
+  status: 1,
+  signal: null,
+  output: [ null, '', 'error: too many signatures not yet landed on chain\n' ],
+  pid: 71530,
+  stdout: '',
+  stderr: 'error: too many signatures not yet landed on chain\n'
+}
+Node.js v22.23.1

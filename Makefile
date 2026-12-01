@@ -1,0 +1,87 @@
+# Bedrock — application-level cryptographic continuity for QoreChain.
+# `make verify` runs every offline check; `make help` lists the rest.
+
+EVM := contracts/evm
+BIN := .bin/bedrock-lms
+RFC := third_party/rfc8554.txt
+CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+
+
+.PHONY: audit-bundle help verify build test test-evm test-signer signer tools rfc-check vectors gas fmt live-probe live-deploy live-drill accounts featured clean
+
+help:
+	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck"
+	@echo "make test-evm      Foundry tests (vectors, properties, core rules, scenarios, invariants, baselines)"
+	@echo "make test-signer   Go keystore tests with the race detector"
+	@echo "make vectors       re-extract RFC 8554 vectors (hash-pinned) and regenerate lms-go corpora"
+	@echo "make gas           LMS gas per parameter set -> docs/results/g1-lms-gas.json"
+	@echo "make accounts      show testnet roles, balances, PQC keys and windows"
+	@echo "make live-probe    read-only: check diana executes every opcode Bedrock's bytecode uses"
+	@echo "make live-deploy   deploy to diana and measure G1/G2 live (needs funded, registered owner + window)"
+	@echo "make live-drill    run the G3 incident drill on diana"
+	@echo "make audit-bundle  regenerate the flattened sources for the QCAI review"
+	@echo "make featured      render docs/assets/featured.png from featured.html (headless Chrome)"
+
+verify: rfc-check test-evm test-signer tools
+	@echo "verify: all offline checks passed"
+
+build: signer
+	cd $(EVM) && forge build
+
+signer:
+	cd signer && go build -o ../$(BIN) ./cmd/bedrock-lms
+
+test: test-evm test-signer
+
+test-evm:
+	cd $(EVM) && forge test
+
+test-signer:
+	cd signer && go vet ./... && go test -race -count=1 ./...
+
+tools:
+	cd tools && pnpm install --frozen-lockfile && pnpm -s typecheck
+
+rfc-check: signer
+	$(BIN) rfc-check --vectors fixtures/rfc8554/vectors.json
+
+vectors: signer
+	python3 -I scripts/validation/rfc8554_vectors.py --rfc $(RFC) --out fixtures/rfc8554/vectors.json
+	$(BIN) rfc-check --vectors fixtures/rfc8554/vectors.json
+	$(BIN) diff-vectors --out fixtures/lmsgo/vectors.json
+	$(BIN) gas-vectors --out fixtures/lmsgo/gas.json
+
+gas:
+	cd $(EVM) && forge test --match-contract LMSGasTest -vv
+
+fmt:
+	cd $(EVM) && forge fmt
+	cd signer && gofmt -w .
+
+accounts:
+	cd tools && pnpm -s accounts list
+
+live-probe: build
+	cd tools && pnpm -s probe
+
+live-deploy: live-probe
+	cd tools && pnpm -s contracts:deploy
+
+live-drill:
+	cd tools && pnpm -s drill
+
+audit-bundle:
+	cd $(EVM) && for c in src/examples/BedrockVault.sol src/examples/BedrockDirectory.sol src/verify/LMSVerifier.sol src/verify/MLDSAVerifier.sol; do \
+		forge flatten $$c -o ../../docs/audit/flattened/$$(basename $$c .sol).flat.sol; done
+	cd $(EVM) && printf '%s\n' '// SPDX-License-Identifier: MIT' 'pragma solidity 0.8.28;' \
+		'import "../src/examples/BedrockVault.sol";' 'import "../src/examples/BedrockDirectory.sol";' \
+		'import "../src/verify/LMSVerifier.sol";' 'import "../src/verify/MLDSAVerifier.sol";' 'import "../src/verify/HSS.sol";' > cache/QcaiInput.sol && \
+		forge flatten cache/QcaiInput.sol -o ../../docs/audit/qcai-input.sol && rm cache/QcaiInput.sol
+
+featured:
+	"$(CHROME)" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1600,900 \
+		--screenshot="$(CURDIR)/docs/assets/featured.png" "file://$(CURDIR)/docs/assets/featured.html" 2>/dev/null
+
+clean:
+	cd $(EVM) && forge clean
+	rm -rf .bin

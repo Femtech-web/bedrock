@@ -1,0 +1,59 @@
+{
+  "network": "qorechain-diana",
+  "measuredAt": "2026-12-01T10:30:34.163Z",
+  "lms": {
+    "parameterSet": "LMS_SHA256_M32_H10 / LMOTS_SHA256_N32_W4",
+    "source": "fixtures/lmsgo/gas.json sets[H10/W4].signatures[0] (lms-go)",
+    "ethCallResult": "0x024ad318",
+    "tx": {
+      "label": "LMS H10/W4 verify (tx)",
+      "hash": "0x8758b0f42ff4e3ddd43b09b679dda2a255c7184e355021015318338013fe0ff0",
+      "block": "11082507",
+      "gasUsed": "248285",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x8758b0f42ff4e3ddd43b09b679dda2a255c7184e355021015318338013fe0ff0"
+    }
+  },
+  "mldsa": {
+    "parameterSet": "ML-DSA-87 via pqcVerify (0x0a01) through MLDSAVerifier",
+    "signer": "@qorechain/sdk pqcSign, owner key registered in x/pqc",
+    "ethCallValid": "0x024ad318",
+    "ethCallTampered": "0xffffffff",
+    "tx": {
+      "label": "ML-DSA-87 verify via pqcVerify (tx)",
+      "hash": "0x3b46a0dbe703f3a227e6df61d1b4ea8fbe6bfe3916857361c4a1f061be5cea34",
+      "block": "11082511",
+      "gasUsed": "230352",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x3b46a0dbe703f3a227e6df61d1b4ea8fbe6bfe3916857361c4a1f061be5cea34"
+    }
+  },
+  "enrollment": "BedrockVault constructor read pqcKeyStatus(owner) and required a proven ML-DSA-87 key equal to the primary key",
+  "manifest": {
+    "version": "bedrock-core/0.1.0",
+    "mode": 0,
+    "epoch": "0",
+    "primaryVerifier": "0x3F4833d078Ad8F9662ED556a41C14F9Ac5cB5279",
+    "primaryKeyHash": "0x69cb06565a07e6fb58d039cd01cf77bef89082b33e3061d94e7fcf82ba862d03",
+    "primaryDualAfter": "0",
+    "recoveryKeyHash": "0x59d2d9d97357c3ccbcec3778d6b2b02f06590f8debef39c242fd563c444c5081",
+    "recoveryNextLeaf": 0,
+    "primaryNonce": "0",
+    "recoveryNonce": "0",
+    "basePolicy": {
+      "periodLimit": "200000000000000000",
+      "cap": "500000000000000000",
+      "periodLength": "86400"
+    },
+    "activePolicy": {
+      "periodLimit": "200000000000000000",
+      "cap": "500000000000000000",
+      "periodLength": "86400"
+    },
+    "primaryAvailable": "200000000000000000",
+    "recoveryAvailable": "200000000000000000",
+    "dualActivationDelay": "300"
+  }
+}

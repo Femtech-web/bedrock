@@ -1,0 +1,47 @@
+{
+  "A_conventional/F_forgeries": {
+    "attackerTakeWei": "20000000000000000000",
+    "legitimatePayoutAfterResponse": false,
+    "ownerControlsAfterResponse": false
+  },
+  "A_conventional/K_keyCompromise": {
+    "attackerTakeWei": "20000000000000000000",
+    "legitimatePayoutAfterResponse": false,
+    "ownerControlsAfterResponse": false
+  },
+  "A_conventional/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": false,
+    "ownerControlsAfterResponse": false
+  },
+  "B_mldsaGuardian/F_forgeries": {
+    "attackerTakeWei": "20000000000000000000",
+    "legitimatePayoutAfterResponse": false,
+    "ownerControlsAfterResponse": false
+  },
+  "B_mldsaGuardian/K_keyCompromise": {
+    "attackerTakeWei": 2000000000000000000,
+    "legitimatePayoutAfterResponse": true,
+    "ownerControlsAfterResponse": true
+  },
+  "B_mldsaGuardian/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": false,
+    "ownerControlsAfterResponse": false
+  },
+  "C_bedrock/F_forgeries": {
+    "attackerTakeWei": 2000000000000000000,
+    "legitimatePayoutAfterResponse": true,
+    "ownerControlsAfterResponse": true
+  },
+  "C_bedrock/K_keyCompromise": {
+    "attackerTakeWei": 2000000000000000000,
+    "legitimatePayoutAfterResponse": true,
+    "ownerControlsAfterResponse": true
+  },
+  "C_bedrock/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "ownerControlsAfterResponse": true
+  }
+}

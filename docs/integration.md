@@ -1,0 +1,87 @@
+# Building on Bedrock
+
+Bedrock has three parts:
+
+- **Bedrock Verify**: an RFC 8554 LMS verifier with an ERC-7913 adapter.
+- **Bedrock Core**: the two-root authority with continuity rules.
+- **Bedrock Drill**: the operator tooling that proves an application can recover.
+
+You can use Verify on its own, or inherit Core and get the whole continuity guarantee.
+
+## 1. Verify only: an LMS signature check
+
+```solidity
+import {LMS} from "bedrock/verify/LMS.sol";
+import {VerifyStatus} from "bedrock/verify/VerifyStatus.sol";
+
+VerifyStatus s = LMS.verify(publicKey, abi.encodePacked(digest), signature);
+require(s == VerifyStatus.Valid);
+```
+
+Or call a deployed `LMSVerifier` through ERC-7913: `verify(key, hash, signature)` returns `0x024ad318` when the signature is valid.
+
+The verifier is stateless. It accepts a valid signature on any leaf, including one used before. If your contract accepts LMS signatures, it must track leaves itself (Core does).
+
+## 2. Core: continuity for your own application
+
+Inherit `BedrockCore`, then follow three rules for every privileged function:
+
+1. **Hash the action** with its own typehash and every parameter that matters.
+2. **Call `_authorize(action, auth)`**. It returns which roots signed (`Primary`, `Recovery` or `Both`). Decide whether that set is enough for this function.
+3. **Charge any value the action commits** with `_charge(signers, amount)`. Single-root commitments are bounded; dual ones are not.
+
+For anything that should take effect later, stamp it with `epoch` and a `readyAt`, and check it with `_isEstablished(epoch, readyAt)` when it is used. An incident then voids it automatically if it had not matured.
+
+```solidity
+contract Treasury is BedrockCore {
+    bytes32 constant GRANT = keccak256("Grant(address to,uint256 amount)");
+
+    constructor(address mldsaVerifier, bytes memory mldsaKey, address owner, bytes memory lmsKey)
+        BedrockCore(mldsaVerifier, mldsaKey, owner, lmsKey, ExposureBudget.Policy(1 ether, 5 ether, 1 days), 2 days)
+    {}
+
+    function grant(address to, uint256 amount, Authorization calldata auth) external {
+        Signers signers = _authorize(keccak256(abi.encode(GRANT, to, amount)), auth);
+        _charge(signers, amount);
+        (bool ok,) = to.call{value: amount}("");
+        require(ok);
+    }
+}
+```
+
+Two complete references live in `contracts/evm/src/examples`:
+
+| Example | Context | Uses |
+|---|---|---|
+| `BedrockVault` | treasury with user deposits, withdrawal requests, obligations and delegations | `_authorize`, `_charge`, `_isEstablished`, epoch-stamped delegations |
+| `BedrockDirectory` | name → value registry; configuration, not value | `_authorize`, delayed single-root updates, immediate dual updates |
+
+### Rules that keep the guarantee intact
+
+- Every path that moves value or creates authority must go through `_authorize`. A path that bypasses it is outside the bound.
+- Never give users' own state an authority path. In Bedrock Vault, user balances and withdrawal requests take no authorization at all.
+- Do not override `_checkRecovery` or `_isRecoveryKey`. They are virtual only for the same-family baseline in `src/baselines`; overriding them gives up the second family.
+- Size `cap` to what you could lose before the recovery root acts, assuming nobody is watching.
+
+## 3. Signing
+
+| Root | Signer | What it signs |
+|---|---|---|
+| Primary | `@qorechain/sdk` `pqcSign(secretKey, digest)` with the key registered in x/pqc | the 32-byte digest from `authorizationDigest(signers, action, deadline)` |
+| Recovery | `bedrock-lms sign --digest <digest> --chain-high-water <recoveryNextLeaf>` | the same digest |
+
+`tools/src/lib/bedrock.ts` (`authorize`) does both, reading the live nonces and leaf from the chain.
+
+## 4. Prove it: the drill
+
+```sh
+make accounts                       # roles, balances, PQC keys, windows
+cd tools
+pnpm window register owner          # once per role
+pnpm window open owner --txs 6 --gas 7000000
+pnpm contracts:deploy               # G1/G2 live measurements
+pnpm manifest write && pnpm manifest check
+pnpm drill                          # G3: compromise, incident, recovery, preserved state
+```
+
+Every run writes its transaction hashes, gas and checks to `docs/results/`.

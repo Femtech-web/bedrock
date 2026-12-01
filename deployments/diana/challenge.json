@@ -1,0 +1,73 @@
+{
+  "A": "0x1baaf227b228993a9b1f791d18c190af5c904334",
+  "B": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8",
+  "C": "0x398035f1899068e331c7c62b885f0bc3d3d925bb",
+  "fundedEach": "300000000000000000",
+  "policy": {
+    "periodLimit": "50000000000000000",
+    "cap": "100000000000000000",
+    "periodLength": "86400"
+  },
+  "transactions": [
+    {
+      "label": "deploy challenge A (single ML-DSA key)",
+      "hash": "0xb46e4456a8f31aff4c0f125ea1aba832b8508beb698e7fe9f0911a28799cc091",
+      "block": "11084023",
+      "gasUsed": "503166",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xb46e4456a8f31aff4c0f125ea1aba832b8508beb698e7fe9f0911a28799cc091",
+      "address": "0x1baaf227b228993a9b1f791d18c190af5c904334"
+    },
+    {
+      "label": "deploy challenge B (ML-DSA primary + ML-DSA guardian)",
+      "hash": "0xdf8d5360185f6a05e8eb38589447dbfbb293be48cebe9969aedb8f67733568cf",
+      "block": "11084027",
+      "gasUsed": "4233314",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xdf8d5360185f6a05e8eb38589447dbfbb293be48cebe9969aedb8f67733568cf",
+      "address": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8"
+    },
+    {
+      "label": "deploy challenge C (Bedrock: ML-DSA + LMS)",
+      "hash": "0x0b35c4fc825a9c99b86b9682a00aae828b0b53be650ff9e7b197f526ae443a36",
+      "block": "11084030",
+      "gasUsed": "4598949",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x0b35c4fc825a9c99b86b9682a00aae828b0b53be650ff9e7b197f526ae443a36",
+      "address": "0x398035f1899068e331c7c62b885f0bc3d3d925bb"
+    },
+    {
+      "label": "fund challenge A with 0.3 QOR",
+      "hash": "0x73e3d74b3806583fbcaa3ddb167231c69a48710edc2b62b7d9492b6949f7196b",
+      "block": "11084034",
+      "gasUsed": "21055",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x73e3d74b3806583fbcaa3ddb167231c69a48710edc2b62b7d9492b6949f7196b",
+      "address": "0x1baaf227b228993a9b1f791d18c190af5c904334"
+    },
+    {
+      "label": "fund challenge B with 0.3 QOR",
+      "hash": "0x8b505d444890391a974e0d75924112aedf6b22d705da85f109e71db039ba02e7",
+      "block": "11084036",
+      "gasUsed": "22491",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x8b505d444890391a974e0d75924112aedf6b22d705da85f109e71db039ba02e7",
+      "address": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8"
+    },
+    {
+      "label": "fund challenge C with 0.3 QOR",
+      "hash": "0xb4b4015fc5a5cac992f9a8683f386aba3345986a55379c28804c9add66cb6410",
+      "block": "11084040",
+      "gasUsed": "22491",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xb4b4015fc5a5cac992f9a8683f386aba3345986a55379c28804c9add66cb6410",
+      "address": "0x398035f1899068e331c7c62b885f0bc3d3d925bb"
+    }
+  ]
+}

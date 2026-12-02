@@ -1,0 +1,143 @@
+{
+ "treasury": "20",
+ "designs": [
+  {
+   "id": "A",
+   "name": "Single ML-DSA key",
+   "detail": "one key controls everything and rotates itself",
+   "lmsPerPayout": 0,
+   "cells": {
+    "K": {
+     "take": "20",
+     "payout": false,
+     "control": false
+    },
+    "F": {
+     "take": "20",
+     "payout": false,
+     "control": false
+    },
+    "O": {
+     "take": "0",
+     "payout": false,
+     "control": false
+    }
+   }
+  },
+  {
+   "id": "B",
+   "name": "ML-DSA + ML-DSA guardian",
+   "detail": "Bedrock's rules, second root from the same family",
+   "lmsPerPayout": 0,
+   "cells": {
+    "K": {
+     "take": "2",
+     "payout": true,
+     "control": true
+    },
+    "F": {
+     "take": "20",
+     "payout": false,
+     "control": false
+    },
+    "O": {
+     "take": "0",
+     "payout": false,
+     "control": false
+    }
+   }
+  },
+  {
+   "id": "D1",
+   "name": "OpenZeppelin multi-signer, 1-of-2",
+   "detail": "MultiSignerERC7913 5.6.1 with an ML-DSA and an LMS signer",
+   "lmsPerPayout": 0,
+   "cells": {
+    "K": {
+     "take": "20",
+     "payout": false,
+     "control": false
+    },
+    "F": {
+     "take": "20",
+     "payout": false,
+     "control": false
+    },
+    "O": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    }
+   }
+  },
+  {
+   "id": "D2",
+   "name": "OpenZeppelin multi-signer, 2-of-2",
+   "detail": "both families sign every operation",
+   "lmsPerPayout": 1,
+   "cells": {
+    "K": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    },
+    "F": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    },
+    "O": {
+     "take": "0",
+     "payout": false,
+     "control": false
+    }
+   }
+  },
+  {
+   "id": "D3",
+   "name": "OpenZeppelin multi-signer, 2-of-3",
+   "detail": "one ML-DSA and two LMS signers",
+   "lmsPerPayout": 1,
+   "cells": {
+    "K": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    },
+    "F": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    },
+    "O": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    }
+   }
+  },
+  {
+   "id": "C",
+   "name": "Bedrock",
+   "detail": "ML-DSA primary, LMS recovery root",
+   "lmsPerPayout": 0,
+   "cells": {
+    "K": {
+     "take": "2",
+     "payout": true,
+     "control": true
+    },
+    "F": {
+     "take": "2",
+     "payout": true,
+     "control": true
+    },
+    "O": {
+     "take": "0",
+     "payout": true,
+     "control": true
+    }
+   }
+  }
+ ]
+}

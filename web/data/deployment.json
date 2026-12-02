@@ -1,0 +1,49 @@
+{
+ "deployedAt": "2026-12-01T11:03:32.893Z",
+ "owner": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+ "vault": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+ "mldsaVerifier": "0xef947e0da1964dbede904f5daebd83c455dfbb58",
+ "lmsVerifier": "0xc1a05dae3d25f7e79b8136db8344703f462c808b",
+ "policy": {
+  "periodLimit": "200000000000000000",
+  "cap": "500000000000000000",
+  "periodLength": "86400"
+ },
+ "delays": {
+  "dualActivation": 300,
+  "withdrawal": 120,
+  "obligation": 900
+ },
+ "transactions": [
+  {
+   "label": "deploy MLDSAVerifier",
+   "hash": "0x3bf3e757396bc741a394c6d601f31ce64af8de57641a45417603b500328c2bce",
+   "block": 11083846,
+   "gasUsed": 281797,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+   "address": "0xef947e0da1964dbede904f5daebd83c455dfbb58"
+  },
+  {
+   "label": "deploy LMSVerifier",
+   "hash": "0xc9bd660dea3ea3b8e05146b13561eaf2fc2ff2c1a7e042d562f042dbe38a42fd",
+   "block": 11083850,
+   "gasUsed": 575866,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+   "address": "0xc1a05dae3d25f7e79b8136db8344703f462c808b"
+  },
+  {
+   "label": "deploy BedrockVault",
+   "hash": "0x2704554b221e0a660d33148417db547f3f1bd42a02af7ab0c369912c5ea3929e",
+   "block": 11083853,
+   "gasUsed": 4607033,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+   "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e"
+  }
+ ],
+ "roles": {
+  "owner": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+  "relayer": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+  "attacker": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37",
+  "user": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "tests": 76,
+ "invariants": [
+  "8",
+  "1,920"
+ ],
+ "lmsgo": {
+  "agree": 371,
+  "total": 371
+ },
+ "mutants": {
+  "ranAt": "2026-12-02T08:10:17+00:00",
+  "caught": 3,
+  "total": 3,
+  "list": [
+   {
+    "mutant": "recovery root not charged",
+    "file": "src/core/BedrockCore.sol",
+    "failing": 9,
+    "suite": "66 tests passed, 9 failed"
+   },
+   {
+    "mutant": "withdrawal paid to the caller",
+    "file": "src/examples/BedrockVault.sol",
+    "failing": 11,
+    "suite": "64 tests passed, 11 failed"
+   },
+   {
+    "mutant": "voided obligations stay binding",
+    "file": "src/core/BedrockCore.sol",
+    "failing": 3,
+    "suite": "72 tests passed, 3 failed"
+   }
+  ]
+ },
+ "drill": "13/13 checks passed",
+ "verifyLive": {
+  "checkedAt": "2026-12-02T09:05:22+00:00",
+  "passed": 84,
+  "failed": 0,
+  "latestBlock": 11138147
+ },
+ "gas": {
+  "lmsLocal": {
+   "min": 157283,
+   "mean": 175858,
+   "max": 199143,
+   "samples": 32,
+   "signatureBytes": 2508
+  },
+  "lmsLive": {
+   "label": "LMS H10/W4 verify (tx)",
+   "hash": "0x744540ecc089c600e6f4d8ba0e1677852b1ffd45a30333d86a6f1459141f7d06",
+   "block": 11083857,
+   "gasUsed": 248285,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  "mldsaLive": {
+   "label": "ML-DSA-87 verify via pqcVerify (tx)",
+   "hash": "0xbe347e0d2991cf52f52b7da72d4c911b8729152d4fe212112d244b7985eb85f0",
+   "block": 11083861,
+   "gasUsed": 230352,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  }
+ },
+ "windows": {
+  "total": 21,
+  "byRole": [
+   {
+    "role": "owner",
+    "windows": 8,
+    "scoped": 3
+   },
+   {
+    "role": "relayer",
+    "windows": 5,
+    "scoped": 5
+   },
+   {
+    "role": "attacker",
+    "windows": 5,
+    "scoped": 5
+   },
+   {
+    "role": "user",
+    "windows": 3,
+    "scoped": 3
+   }
+  ]
+ },
+ "qcai": [
+  75,
+  85
+ ]
+}

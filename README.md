@@ -122,6 +122,7 @@ signer/                      bedrock-lms: lms-go adapter, stateful keystore, vec
 tools/                       accounts, windows, deploy, drill, continuity manifest (TypeScript)
 fixtures/                    RFC 8554 vectors (hash-pinned), lms-go corpora
 docs/                        guarantees, threat model, signer state, ADRs, integration, proposal, results
+web/                         the site: live challenge, drill, comparison, invariant, verify-live in the browser
 ```
 
 ## Documents

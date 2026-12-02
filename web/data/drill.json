@@ -1,0 +1,178 @@
+{
+ "ranAt": "2026-12-01T11:06:59.554Z",
+ "simulation": "The attacker role holds a copy of the owner's ML-DSA-87 key. No cryptanalysis is claimed or performed.",
+ "vault": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+ "relayer": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+ "summary": "13/13 checks passed",
+ "transactions": [
+  {
+   "label": "user deposits 0.2 QOR",
+   "hash": "0xf10e9f3b1cd9587ea0840f0deb88bf2bdd3231cb7239cda9665d32b9d6d138fd",
+   "block": 11083906,
+   "gasUsed": 67180,
+   "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+  },
+  {
+   "label": "user requests withdrawal of 0.05 QOR",
+   "hash": "0xebc0f7830eb3488124d12f643cec3c6a91d9b920ed269dd2c9c7f9144c7cfbc1",
+   "block": 11083910,
+   "gasUsed": 123378,
+   "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+  },
+  {
+   "label": "owner funds treasury 0.5 QOR",
+   "hash": "0x52b4a92791d6b080ebc7718f27030312b9ff03a04f1f770b2e402682ae30d0e9",
+   "block": 11083914,
+   "gasUsed": 22491,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify",
+   "hash": "0x85783d849d3c6ccf46d1bf8c45ecd8d6eca16708137773ca04ac32dd101aebc4",
+   "block": 11083919,
+   "gasUsed": 341595,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once)",
+   "hash": "0xb7f7dd094bea4a8cf6d55e932bda263526c1578bd203172704eda1cc0c3a2b6c",
+   "block": 11083924,
+   "gasUsed": 606855,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "attacker queues obligation 0.1 QOR to itself",
+   "hash": "0xd1cf00042eaf2e4258769ea31423c6c0788a3925399e4e61329ede6b70616b95",
+   "block": 11083929,
+   "gasUsed": 356234,
+   "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37"
+  },
+  {
+   "label": "attacker delegates 0.05 QOR allowance to itself",
+   "hash": "0xbcf8ff9d0639781c4c69a521e5ae5f47db986fcd42f450d4f9370b2c40c72cf1",
+   "block": 11083933,
+   "gasUsed": 296720,
+   "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37"
+  },
+  {
+   "label": "relayer submits LMS-signed incident (Recovery mode)",
+   "hash": "0x2977970d6a0be707af03695f39b96a5ddb26fd614dbb59f129722181aa70dd7d",
+   "block": 11083938,
+   "gasUsed": 302729,
+   "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+  },
+  {
+   "label": "relayer releases the void obligation's reserve",
+   "hash": "0x133f86a4d60c33da496349e2800fac2755783671605e54f023e4884e0fbe4560",
+   "block": 11083943,
+   "gasUsed": 42829,
+   "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+  },
+  {
+   "label": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address",
+   "hash": "0xc9872316e95d2373277ebebeff25e09818a7250b997fa4346a403ee6a5b65c11",
+   "block": 11083946,
+   "gasUsed": 314246,
+   "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+  },
+  {
+   "label": "relayer completes the user's pending withdrawal",
+   "hash": "0x5dcb1bffbb0f91ca9388200b32591248c77ba0b3484d6eb8a1db11e1d05a9a32",
+   "block": 11083998,
+   "gasUsed": 43173,
+   "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+  },
+  {
+   "label": "relayer settles the pre-incident obligation to the user",
+   "hash": "0xd05181f2929a279cbc05c4616b78ce67d33cc2f16f23387927d0abeb587c68ce",
+   "block": 11084000,
+   "gasUsed": 49764,
+   "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+  }
+ ],
+ "checks": [
+  {
+   "check": "starts in Normal mode",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "check": "dual-signed obligation is binding",
+   "expected": "true",
+   "actual": "true",
+   "pass": true
+  },
+  {
+   "check": "attacker obligation is pending, not binding",
+   "expected": "false",
+   "actual": "false",
+   "pass": true
+  },
+  {
+   "check": "over-budget payout refused (simulated call)",
+   "expected": "ExposureExceeded",
+   "actual": "ExposureExceeded",
+   "pass": true
+  },
+  {
+   "check": "recovery-key replacement refused (simulated call)",
+   "expected": "DualRequired",
+   "actual": "DualRequired",
+   "pass": true
+  },
+  {
+   "check": "mode is Recovery",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "check": "epoch advanced",
+   "expected": "1",
+   "actual": "1",
+   "pass": true
+  },
+  {
+   "check": "attacker obligation is void",
+   "expected": "true",
+   "actual": "true",
+   "pass": true
+  },
+  {
+   "check": "attacker delegation refused (simulated call)",
+   "expected": "DelegationInvalid",
+   "actual": "DelegationInvalid",
+   "pass": true
+  },
+  {
+   "check": "pre-signed ML-DSA payout refused (simulated call)",
+   "expected": "PrimaryUnavailable",
+   "actual": "PrimaryUnavailable",
+   "pass": true
+  },
+  {
+   "check": "retired ML-DSA root cannot reverse the incident (simulated call)",
+   "expected": "PrimaryUnavailable",
+   "actual": "PrimaryUnavailable",
+   "pass": true
+  },
+  {
+   "check": "user balance untouched",
+   "expected": "150000000000000000",
+   "actual": "150000000000000000",
+   "pass": true
+  },
+  {
+   "check": "user received withdrawal + obligation",
+   "expected": "100000000000000000",
+   "actual": "100000000000000000",
+   "pass": true
+  }
+ ],
+ "finalManifest": {
+  "mode": 1,
+  "epoch": 1,
+  "recoveryNextLeaf": 3
+ }
+}

@@ -7,7 +7,7 @@ RFC := third_party/rfc8554.txt
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 
-.PHONY: audit-bundle help verify verify-live build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
+.PHONY: audit-bundle help verify verify-live web build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
 
 help:
 	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck"
@@ -23,6 +23,7 @@ help:
 	@echo "make live-drill    run the G3 incident drill on diana"
 	@echo "make audit-bundle  regenerate the flattened sources for the QCAI review"
 	@echo "make featured      render docs/assets/featured.png from featured.html (headless Chrome)"
+	@echo "make web           check web/data matches docs/results, typecheck and build the static site into web/out"
 
 verify: rfc-check test-evm test-signer tools
 	@echo "verify: all offline checks passed"
@@ -61,6 +62,10 @@ verify-live:
 	cd tools && pnpm install --frozen-lockfile
 	python3 -I scripts/validation/verify-live.py
 	cd tools && pnpm -s manifest check
+
+web:
+	cd web && pnpm install --frozen-lockfile
+	cd web && pnpm -s check-data && pnpm -s typecheck && pnpm -s build
 
 gas:
 	cd $(EVM) && forge test --match-contract LMSGasTest -vv

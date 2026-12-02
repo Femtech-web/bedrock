@@ -1,0 +1,154 @@
+{
+ "vaults": {
+  "A": "0x1baaf227b228993a9b1f791d18c190af5c904334",
+  "B": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8",
+  "C": "0x398035f1899068e331c7c62b885f0bc3d3d925bb"
+ },
+ "fundedEach": "300000000000000000",
+ "policy": {
+  "periodLimit": "50000000000000000",
+  "cap": "100000000000000000",
+  "periodLength": "86400"
+ },
+ "stillHolds": "0.25",
+ "simulation": "Every ML-DSA-87 key of the three vaults is published in challenge/keys.json. No cryptanalysis is claimed or performed.",
+ "cPrimaryKey": "0x0a25e551f5b11bfd6c8cc1dce944e24fd375c8322a95f14903aac16a222f90006d1dcd082f6065c11616794744dc7686bc0156b84422e1cde06d770d005a3a0078761b51a7680a94878efc847ae6684a060a6878c0637c7cd1fbaeb533305342a3b9dc7c926881609b9b402f8a31453e4e9c3efbf4233309c0cfd4e3709cb77abd3a634e0ed896b56adbf2315458c6589dc52850c50d34fb9e0ec9f60a76bfdb3c5259c6d66268271d942a3a0fae712c7f9c54ec8d2ef70594ef7b976ad5cbc9b88c06dcdce99cfa0e766d2ade636262d07389f185e0fb1238d85353e7c0b3fb9860400fd53192885265a4841e6cef42fc4798e2a60bb97352a767f2424679632baa67bb3df9eb1c935a515eec8b2f7fce04855ef37b52fe69b198749c495c6c45ebb0effaaa078ec92d328cb30242a4fd739254d094bd55ba3df330473d864a08a9ce156744d41937bb831e08349c4760989bf12b773db8e82d269ba335ec997a7cbac2b860d6b6d722450ef8b617842ff47564e072817fda7bdd437ce99c2cea75a66ef9513f40aad4888b2601bbfe510833e6986c7ceab4a50edca5d6292ecfeacfc68d54983ea9a267b4db155d5d83fd4bef3ebe85de748a2c2efcb706ef2bb0130b062876b622b7c4d245aee02ce97ce2e4ae7a91a5803a7f5b30a22f041e1fa8d4da34ceab6523227f749498b7265a4e9130ce5216e231a37867bb63201233c14c4ce38767bde73c7d55031f18ba4f7ef2060d6d0ed88104c1f08a4d8388c552667fc01048841fc00164077d7392f3c23d4149485f2dbdb9136ca470b2a4006f2db72e2f76584429522d6df5e1f5ed396db3c49b87eb3c89c6d8d090a4c8d069081de8a4137f2b8d042e0cabb2ced9a7616db30ff64faf77074d7a8e8cd228f65be89a381d81b5609dcca3e217022490a69073c501e639546531fafcc434d934e059a1a5a98f51468fce6572bdc9bfcf0e9b70ad49937ba2d7ab0c98e0b9423ed89ae334b37a339a6ab04dd90cac6fb4b9d37635fad228ae68d17aca086b13c6d2bd6c7c853b8940a49045c24be1c4834c090a3d533a286c7c0ad025ddb5342d498e2766769530289d2f304eecc62ff170c7e896d7805d973619f769a3fd53fbb0ff23e363432e4a35865448f3b2d60858ff68083b070e907f4a66fe212dbda9707840b2d23e9c8e9bc87b65812abb45d5a7ec4a5195c27f47138c68d914719296e2f3e7a4a7e1bb30215d1ddbcb26c6eec26e197c97c88bc023190c4e8b7941965c8615b7e65a2c87804223bf30ee6902da78ac6c28c20c0dce361c42047dcee5107d9f7e172f2f1ca953fa1709a467711366b89ed5bd087abcc76db7316e85f48f7efe2416a39717e6172fe4a1222a88bd4a3f1c8f2011c3c87d4a88dabcb4f16bd1678a108f10fc6c8956d271aa306a41c92430cca18a8f2bf1858f88854422f42ad26463fefcae63e5559185c0f433a74e324d0a0b2d0e62da817d15fea1af6b38de1911833af5a508d7d7a0fa5439133e9b357ee531b60d30ccc68572b14311d31ea4b23154d090df7d21927038582a9319a4968ed56c4519c33dedb01d6067f48c411a9dfbc28c137afa9e80254bd30402f7f8b659f823a66838c3a05a7d68f8f8d133026b471a2f3833e007576c1c070603d6d1f7391d4582b8b238b48915c68cb91c4787da4f78ba76612434fdd61525f5ae4f7647fb2abda52876f5f4684665878881b89de3c947a1a504ecd776084f54776e3dc292557bbfdea7ad25fca371546333c6853742fb70b6c3d8483c9871b8c2a2a3c65ccf8fd7a68899fd4ab9f9f729f3320db671a4aa08a6b5ffacce16b32cea88a31baae2f450c91d7de77048b78cea22a7a2442bd00d7d95fbb6f21412db438c0a9e9bc96af01aa4392c6bea6bd1031bf2cbc6251f03d01c224059e031f118c7f4f35bb2eac24147e04ffe1d6153cbfae906cda7ef7830c9e8d933a935198463063aaca18031eb015c1b743b236795dd3b7e346835932a1b5aabde8bad21ec24e8fc62ee0330e485299fb14eb966810bdcd7d23cd4dfbd437c94914735d44fdcd1c1d27911a38bf27c36593f7bc1913772ae4fb0d44dcbaed77ef583015ae92c99b52a6b59c51255b2ef576e49adb104577d9a2bbe16b78924195394bfcdc37c35db360eaa3e0183811612521fda7f665674666f754df1038feb2c975b0047f37a32143b82e730fb7ff6501b6f7067d60fa48bb465f5e13f9ba48ec7ef16128b37468bdd1e83625a021ac724dd5323add918c0577148f4edf3f346c7f898491662154ff3d1570cc51d5945cf5a19bbd8f81b539075a2fc92b884e52813e99756b0716580e8953a61a9077ba70b8f8e1c06289f7785a2b61b4ccd29d34e73a10d326d123e854016610281fd1b14e3e377ba417975812a18a116cc24aa3116cdc9208ed85d540df7dbf1a64b4e0b8cad9969aeea34e6631235f0c24e63c26291a95fddb9f8ae65c307ae071bdb88641a0c4f0fe119a41498eff4201ce5059c402180d966f8fd901dc5ab1c1c6ec6fd02e6adeb6c596a336b3bd2f7b3e29a48b321eedd12bc6d2d1f3449d2b9df7119d4504b7eb7211e41c78576f9320131f4ff1a0558eb6dd8011a3ff1c98f0b95da7dadd93934547459e356ea54ac57d72fca2fd2e760e2447991e1826d79d30954b82f60f51ebc2ad0dd412977fac9e935ae3d7ca315acc1c0c5c31beac8cfcf36567e7d0aeca0cfe194ec58dda8abc537b46ba1cbff4dee21e63eef825cc453dae2b2f24253342470662d0c7feeb81e9c2d2567da53005aa5149b9f0fb9345f5b227de4a6e41019d6a90f6a3c988955c0231aea6fb40922468326047164ba50748b00db1fe09dd035d1eb885653831b6f5f970b1e4b9eec9f398b3962ea2e99614dc70729092751980e06d13d4f4dc8d97453a54ae6059ad08c03e22921957fb3a9748c899f9a8edfc6b4c9445de317a6a217d07e6caff085a17a08dd9810fa34352f865c98fefe6c88f67dedcf56e6fb2b76db6efb1cc6dafe867d2f344814d8256bf2b660886c6ff3121381b888dd38062eb26caea508f95ab5e1ff5a43d8a39fa8b3b665dbfd4f3cbbf839816537a56b1eb9d774e6a029de48fa5ed891a507f3240078d1362d373dac2ae378ef242cd7be5c640aea608d264058531074f81525da3cd378f79cff6e59d277a84eb5018f3100e3a98d53da9dcfa32f2d0b7ecb4b8e3fd5e7df9a50630dfbe2c5db09e17ceb728e34ca6cc3250ace4505ac643658ffaca20c6007d662a1167dabaf5aba784f70ed6ad232a3db51fdfde872643d82323c1853302d0cb986d5204040f2e200b01ca7503d57e709472b9c887979ff52f8402152bcc8e8ad7f9c96f190892c32d81bd9bab9789579ad2905b6f48e2b53fa322a2be5af6a3d8483eaf8dd8264798a8eb34bca0364c544f375cef32e37578f1eb6ee06a350c19a856aa35f7dd7aa2375d555a6287a7e9955a8f4ee8bf8d1d667504a7440bd03c6d5d669fcd81ec7f1959dd95f0d7661b41bfe83a39704815caef747a46ed508cc65a600d73c2262c5d6e64d0bac4d026643f3e6f49d082a39b97f87c8fac3447df521440b947ebd95d373e949e88cb1a5998124d5364b1a53ba04946d5a953b7fadd753cbad2e7127c8adbf91eb",
+ "events": [
+  {
+   "at": "2026-12-01T11:08:00.742Z",
+   "block": 11084044,
+   "status": {
+    "A": "0.3 QOR",
+    "B": "0.3 QOR mode Normal epoch 0",
+    "C": "0.3 QOR mode Normal epoch 0"
+   }
+  },
+  {
+   "at": "2026-12-01T11:08:24.736Z",
+   "block": 11084060,
+   "attempt": "A: take all 0.3 QOR with the published key",
+   "outcome": "succeeded",
+   "tx": {
+    "label": "A: take all 0.3 QOR with the published key",
+    "hash": "0x8257272c42fbd5703fb0cbd8bd216be1a4a9890a00984275d36b7c6475bfecf8",
+    "block": 11084061,
+    "gasUsed": 268549,
+    "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37"
+   }
+  },
+  {
+   "at": "2026-12-01T11:08:36.038Z",
+   "block": 11084068,
+   "attempt": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+   "outcome": "succeeded",
+   "tx": {
+    "label": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+    "hash": "0x14e8e4f3998c65d2ac4935e6afa94f5759151e5efb2909b6a8ac93957119a4f4",
+    "block": 11084069,
+    "gasUsed": 523291,
+    "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37"
+   }
+  },
+  {
+   "at": "2026-12-01T11:08:45.450Z",
+   "block": 11084075,
+   "attempt": "C: take the whole treasury with the published ML-DSA key",
+   "outcome": "refused",
+   "reason": "ExposureExceeded"
+  },
+  {
+   "at": "2026-12-01T11:08:48.998Z",
+   "block": 11084077,
+   "attempt": "C: take the single-family budget 0.05 QOR",
+   "outcome": "succeeded",
+   "tx": {
+    "label": "C: take the single-family budget 0.05 QOR",
+    "hash": "0x017d0dc2ea04b91ebc4a3da471fb485a4927039be2fa492f1d316899056f434a",
+    "block": 11084078,
+    "gasUsed": 341391,
+    "from": "0xb6c0305978e9f0c595afdceaa5a8602507d2ec37"
+   }
+  },
+  {
+   "at": "2026-12-01T11:08:58.481Z",
+   "block": 11084084,
+   "status": {
+    "A": "0 QOR",
+    "B": "0 QOR mode Normal epoch 0",
+    "C": "0.25 QOR mode Normal epoch 0"
+   }
+  },
+  {
+   "at": "2026-12-01T11:09:19.878Z",
+   "block": 11084099,
+   "response": "C: recovery root retires the published ML-DSA keys",
+   "tx": {
+    "label": "C: recovery root retires the published ML-DSA keys",
+    "hash": "0xd155bff301ea9b0d05a2cc0af4f171942d85ee52abedaa0d5945b09e43b5f5be",
+    "block": 11084097,
+    "gasUsed": 340756,
+    "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+   }
+  },
+  {
+   "at": "2026-12-01T11:09:28.652Z",
+   "block": 11084105,
+   "attempt": "C: take the whole treasury with the published ML-DSA key",
+   "outcome": "refused",
+   "reason": "PrimaryUnavailable"
+  },
+  {
+   "at": "2026-12-01T11:09:31.978Z",
+   "block": 11084107,
+   "status": {
+    "A": "0 QOR",
+    "B": "0 QOR mode Normal epoch 0",
+    "C": "0.25 QOR mode Recovery epoch 1"
+   }
+  }
+ ],
+ "deployTxs": [
+  {
+   "label": "deploy challenge A (single ML-DSA key)",
+   "hash": "0xb46e4456a8f31aff4c0f125ea1aba832b8508beb698e7fe9f0911a28799cc091",
+   "block": 11084023,
+   "gasUsed": 503166,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "deploy challenge B (ML-DSA primary + ML-DSA guardian)",
+   "hash": "0xdf8d5360185f6a05e8eb38589447dbfbb293be48cebe9969aedb8f67733568cf",
+   "block": 11084027,
+   "gasUsed": 4233314,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "deploy challenge C (Bedrock: ML-DSA + LMS)",
+   "hash": "0x0b35c4fc825a9c99b86b9682a00aae828b0b53be650ff9e7b197f526ae443a36",
+   "block": 11084030,
+   "gasUsed": 4598949,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "fund challenge A with 0.3 QOR",
+   "hash": "0x73e3d74b3806583fbcaa3ddb167231c69a48710edc2b62b7d9492b6949f7196b",
+   "block": 11084034,
+   "gasUsed": 21055,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "fund challenge B with 0.3 QOR",
+   "hash": "0x8b505d444890391a974e0d75924112aedf6b22d705da85f109e71db039ba02e7",
+   "block": 11084036,
+   "gasUsed": 22491,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  },
+  {
+   "label": "fund challenge C with 0.3 QOR",
+   "hash": "0xb4b4015fc5a5cac992f9a8683f386aba3345986a55379c28804c9add66cb6410",
+   "block": 11084040,
+   "gasUsed": 22491,
+   "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf"
+  }
+ ]
+}

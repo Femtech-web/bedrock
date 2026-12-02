@@ -1,0 +1,233 @@
+{
+ "quote": "Two ML-DSA keys are redundancy. ML-DSA plus a hash-based key is diversity.",
+ "howItWorks": [
+  {
+   "title": "Bounded single-family power.",
+   "body": "Either root alone can commit at most `periodLimit` per window and `cap` until both roots sign a checkpoint. A thief of the ML-DSA key who is never noticed takes the cap, not the treasury.",
+   "items": []
+  },
+  {
+   "title": "Only the recovery root declares incidents.",
+   "body": "The primary has no way to stale, block or out-spend it: nonces are separate per root, tightening is undone by the incident, and each root has its own budget.",
+   "items": []
+  },
+  {
+   "title": "Epoch invalidation.",
+   "body": "Grants are stamped with the epoch. An incident ends the epoch, so anything that had not matured is void in O(1). Users' balances and withdrawal requests have no authority path at all.",
+   "items": []
+  },
+  {
+   "title": "Recovery without the failed verifier.",
+   "body": "In Recovery mode, any primary signature is refused before verification, and the application runs under the LMS root.",
+   "items": []
+  }
+ ],
+ "limits": [
+  {
+   "title": "The LMS key is the root of trust.",
+   "body": "Whoever controls it, by stealing it or through a defect in our LMS verifier, gains full power after `DUAL_ACTIVATION_DELAY`. Keep it offline.",
+   "items": []
+  },
+  {
+   "title": "Consensus is out of scope.",
+   "body": "QoreChain validators sign with ed25519; no application can survive a break there.",
+   "items": []
+  },
+  {
+   "title": "Network admission still depends on ML-DSA.",
+   "body": "Every EVM sender on diana needs a registered ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is independent at the application level only.",
+   "items": []
+  },
+  {
+   "title": "The software LMS signer does not meet NIST SP 800-208",
+   "body": ", which requires hardware for stateful keys. A full rollback of its directory cannot be detected.",
+   "items": []
+  },
+  {
+   "title": "Not audited.",
+   "body": "QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md). Neither AI review nor passing tests is an audit.",
+   "items": []
+  }
+ ],
+ "why": [
+  "QoreChain made post-quantum signatures native: ML-DSA-87 keys in x/pqc, hybrid-signed EVM windows, a verification precompile. That is a strong base. It also means every account and every contract rests on one signature family and one verifier.",
+  "That dependency is concrete. On diana, `pqcVerify` returned `false` for a valid signature over an empty message at block 10,654,790 and `true` at 10,654,810. Rivet found it. `pnpm empty-message` replays the before and after read-only, with a positive and a negative control ([result](https://github.com/Femtech-web/bedrock/blob/main/docs/results/pqcverify-empty-message.json)). No cryptography was broken; a verifier behaved differently than expected. Bedrock is designed for that kind of event, and for the rarer ones behind it. It treats the failure of a whole family or its verifier as an operational incident with a tested procedure."
+ ],
+ "roots": [
+  [
+   "Primary",
+   "ML-DSA-87 (FIPS 204), or any ERC-7913 signer",
+   "`MLDSAVerifier`, which calls QoreChain's `pqcVerify` precompile (0x0a01)",
+   "verifier address + key hash"
+  ],
+  [
+   "Recovery",
+   "LMS, RFC 8554 (`LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`)",
+   "`LMS` library compiled into the contract, using only the SHA-256 precompile (0x02)",
+   "key hash, next leaf"
+  ]
+ ],
+ "invariant": {
+  "lead": "For every reachable state, and for any adversary who controls the primary family (one of its keys, or forgeries or refusals by its verifier) but not the recovery root:",
+  "clauses": [
+   "That adversary's total value commitment between two dual-signed checkpoints is at most the policy cap.",
+   "The recovery root can always retire the adversary's family.",
+   "Retirement voids every authority grant that had not yet become binding.",
+   "Retirement leaves every user entitlement and every binding commitment intact.",
+   "After retirement, the application keeps operating under the surviving family.",
+   "The retired family can never act again."
+  ],
+  "asymmetry": "The roots are deliberately asymmetric. The recovery root is the root of trust: it signs rarely, its key stays offline, and its family rests only on SHA-256. An adversary who controls it is outside the invariant. That covers theft of its key, a break of SHA-256, or a defect in Bedrock's LMS verifier; see the non-guarantees.",
+  "properties": [
+   {
+    "id": "P1",
+    "title": "Bounded single-family exposure",
+    "body": "Value committed by a single root (payouts, obligations, delegations) is charged to that root's own budget: at most `periodLimit` per window and at most `cap` between dual checkpoints. Windows restart at the first charge after the previous window ends, so any interval of `periodLength` sees at most 2 × `periodLimit`; `cap` is the hard bound. Only both roots together can reset the caps.",
+    "enforced": "`ExposureBudget.charge`, `BedrockCore._charge`, `checkpoint`",
+    "evidence": "`invariant_singleFamilyExposureBounded`; `test_primaryAloneCannotExceedCapAcrossPeriods`; `test_longOwnerAbsenceIsBoundedByCap` (a year of absence yields exactly the cap)"
+   },
+   {
+    "id": "P2",
+    "title": "Recovery liveness",
+    "body": "From any reachable state, a valid recovery-root signature can declare an incident. No action by the primary alone can stale, block or out-spend it: nonces are separate per root, tightening is undone by the incident, and the recovery budget is separate.",
+    "enforced": "`_authorize` (per-root nonces), `declareIncident` (restores base policy)",
+    "evidence": "`invariant_recoveryRootCanAlwaysDeclare`; `test_primaryActivityNeverStalesRecoverySignature`; `test_primaryCannotStarveRecoveryByTightening`; `test_recoveryAloneHasItsOwnBudget`"
+   },
+   {
+    "id": "P3",
+    "title": "Pending authority is voided",
+    "body": "A commitment stamped with epoch *e* and maturing at `readyAt` is binding iff it matured before epoch *e* ended, or *e* is current and it has matured. Delegations are valid only in their own epoch. An incident ends the epoch.",
+    "enforced": "`_isEstablished`, `BedrockVault.isVoid`, `operatorPayout`",
+    "evidence": "S1, S2; `invariant_reservesMatchObligations`; mutation \"void obligations stay binding\" is caught"
+   },
+   {
+    "id": "P4",
+    "title": "Legitimate state is preserved",
+    "body": "User balances and withdrawal requests have no authority path at all. Claims are permissionless and pay the owner. Binding obligations survive incidents.",
+    "enforced": "`BedrockVault` user functions take no authorization",
+    "evidence": "`invariant_userEntitlementsExact`; `invariant_solvent`; S1–S3 `_assertLegitimateStateIntact`"
+   },
+   {
+    "id": "P5",
+    "title": "Operation continues without the failed verifier",
+    "body": "In Recovery mode, any authorization carrying a primary signature is refused before verification. The recovery root alone can pay, schedule and restore within its budget.",
+    "enforced": "`_authorize` (`PrimaryUnavailable`)",
+    "evidence": "`test_S2_recoveryModeMakesNoCallToPrimaryVerifier` (zero calls to the verifier); S2, S3"
+   },
+   {
+    "id": "P6",
+    "title": "No reverse authority",
+    "body": "A retired primary cannot sign anything that verifies: the epoch inside the digest changed, the key hash was replaced or cleared, and in Recovery mode primary signatures are refused outright. Only the recovery root declares incidents.",
+    "enforced": "`declareIncident`, `_digest`",
+    "evidence": "`test_S8_retiredAuthorityCannotReverse`; `test_primaryCannotDeclareIncident`"
+   },
+   {
+    "id": "P7",
+    "title": "Root integrity",
+    "body": "The recovery key changes only with both roots (Normal) or the recovery root (Recovery). Loosening policy and resetting caps need both roots. A newly installed primary counts toward \"both\" only after `DUAL_ACTIVATION_DELAY`.",
+    "enforced": "`rotateRecoveryKey`, `setPolicy`, `checkpoint`, `primaryDualAfter`",
+    "evidence": "`invariant_recoveryRootFixed`; S5; `test_successorCountsTowardDualOnlyAfterDelay`"
+   },
+   {
+    "id": "P8",
+    "title": "Replay and binding",
+    "body": "Each authorization is single use, bound to the action, contract, chain, epoch, signer set and deadline. Recovery leaves strictly increase on chain.",
+    "enforced": "`_digest`, `_checkRecovery`",
+    "evidence": "`test_authorizationIsSingleUse`; `test_signatureBoundTo*`; `test_recoveryLeafCannotBeReused`; S4"
+   },
+   {
+    "id": "P9",
+    "title": "Monotone counters, consistent mode",
+    "body": "The epoch and the recovery leaf never decrease. Recovery mode holds exactly when no primary verifier is set.",
+    "enforced": "`declareIncident`, `_checkRecovery`",
+    "evidence": "`invariant_monotoneCounters`, `invariant_modeConsistent`"
+   },
+   {
+    "id": "P10",
+    "title": "Verifier correctness",
+    "body": "The LMS verifier accepts exactly what RFC 8554 accepts on the supported parameter sets, and never reverts on malformed input.",
+    "enforced": "`LMS`, `HSS`",
+    "evidence": "RFC 8554 Test Cases 1 and 2; 371/371 verdicts agree with lms-go; six fuzzed properties"
+   }
+  ]
+ },
+ "strength": [
+  {
+   "title": "Property-based testing, not formal verification.",
+   "body": "The invariants run as Foundry invariant tests: 48 random sequences of 40 calls each with `fail-on-revert`. The handler covers deposits, withdrawals, payouts by every signer set, over-budget attempts, obligations, settlement, release, delegations, tightening, checkpoints, incidents of both kinds, and time jumps. A passing run is evidence, not proof.",
+   "items": []
+  },
+  {
+   "title": "Mutation checks.",
+   "body": "`make mutants` applies three deliberate defects one at a time, and the suite catches each ([results](https://github.com/Femtech-web/bedrock/blob/main/docs/results/mutants.json)):",
+   "items": [
+    "the recovery root not charged;",
+    "a withdrawal paid to the caller;",
+    "voided obligations staying binding. Only the scenario tests catch this one; the invariants do not model epoch voiding."
+   ]
+  },
+  {
+   "title": "Independent oracles.",
+   "body": "The verifier is checked against data Bedrock did not produce: the RFC's own test vectors, and the verdicts of Trail of Bits' lms-go. The test-only LMS signer is itself checked by reproducing RFC Test Case 2's published key from its published seed.",
+   "items": []
+  },
+  {
+   "title": "Not audited.",
+   "body": "Bedrock is new code. The two-stage QCAI review is recorded in [AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md). Nothing here should be read as a production audit.",
+   "items": []
+  }
+ ],
+ "nonGuarantees": [
+  {
+   "title": "Consensus.",
+   "body": "QoreChain validators sign blocks with ed25519. A break of that layer is outside any application's reach, and Bedrock does not claim to survive it.",
+   "items": []
+  },
+  {
+   "title": "Network admission.",
+   "body": "On diana, every EVM transaction needs a sender with a registered ML-DSA-87 key and an EVM window opened with a hybrid signature. Bedrock's recovery is independent at the application level: any account can relay it, and the relayer holds no authority. It is not independent of x/pqc at the network level. See [threat-model.md](https://github.com/Femtech-web/bedrock/blob/main/docs/threat-model.md#network-level-admission).",
+   "items": []
+  },
+  {
+   "title": "Recovery-root compromise.",
+   "body": "The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](https://github.com/Femtech-web/bedrock/blob/main/docs/signer-state.md).",
+   "items": []
+  },
+  {
+   "title": "Single-key compromise is not unique to Bedrock.",
+   "body": "An independent ML-DSA guardian contains one stolen key just as well (baseline B). Bedrock's advantage is specific to a failure of the whole family or its verifier.",
+   "items": []
+  },
+  {
+   "title": "Bedrock is not the lowest-loss design.",
+   "body": "A multi-signer that needs both families on every operation loses nothing to a stolen or forged ML-DSA key (baselines D2 and D3). It needs an LMS signature on every payout instead. Bedrock bounds the loss while routine payouts need ML-DSA alone.",
+   "items": []
+  },
+  {
+   "title": "Software signer state.",
+   "body": "The keystore prevents leaf reuse across crashes, concurrent use and lost state. It cannot detect a full rollback of its directory. NIST SP 800-208 requires hardware for this reason, and the software signer does not meet that requirement.",
+   "items": []
+  }
+ ],
+ "integration": "contract Treasury is BedrockCore {\n    bytes32 constant GRANT = keccak256(\"Grant(address to,uint256 amount)\");\n\n    constructor(address mldsaVerifier, bytes memory mldsaKey, address owner, bytes memory lmsKey)\n        BedrockCore(mldsaVerifier, mldsaKey, owner, lmsKey, ExposureBudget.Policy(1 ether, 5 ether, 1 days), 2 days)\n    {}\n\n    function grant(address to, uint256 amount, Authorization calldata auth) external {\n        Signers signers = _authorize(keccak256(abi.encode(GRANT, to, amount)), auth);\n        _charge(signers, amount);\n        (bool ok,) = to.call{value: amount}(\"\");\n        require(ok);\n    }\n}",
+ "pqcUse": [
+  {
+   "call": "`pqcVerify` (0x0a01)",
+   "where": "`MLDSAVerifier.verify`, the primary root's ERC-7913 verifier",
+   "protects": "every primary-root authorization: payouts, obligations, delegations, policy and checkpoints. The signed message is always the 32-byte EIP-712 digest. Wrong-sized keys or signatures never reach the precompile; a revert, missing precompile, short, long or non-canonical return is a rejection. `BedrockCore` in turn accepts the adapter's answer only as the exact zero-padded ERC-7913 selector",
+   "tests": "`test/verify/MLDSAVerifier.t.sol` (5 tests, 2 fuzzed; 2 planted defects caught); `test_F3_onlyTheCanonicalVerifierAnswerIsAccepted`; live: `docs/results/g1-g2-live.json`"
+  },
+  {
+   "call": "`pqcKeyStatus` (0x0a02)",
+   "where": "`BedrockCore` constructor, when `registryAccount` is set",
+   "protects": "the primary key must equal the account's ML-DSA-87 key registered in x/pqc with proven possession, so the contract cannot be deployed against a key the owner never registered",
+   "tests": "`test_enrollmentRequiresProvenRegisteredKey`"
+  },
+  {
+   "call": "none (by design)",
+   "where": "`LMS` library, the recovery root",
+   "protects": "the recovery root verifies RFC 8554 LMS with the SHA-256 precompile only, so it keeps working if `pqcVerify` misbehaves. In Recovery mode a primary signature is refused before any call to `pqcVerify`",
+   "tests": "`test/verify/LMSVectors.t.sol`, `LMSProperties.t.sol`, `test_S2_recoveryModeMakesNoCallToPrimaryVerifier`, `test_S3_verifierRejectsValidSignatures`"
+  }
+ ]
+}

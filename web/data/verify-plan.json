@@ -1,0 +1,521 @@
+{
+ "rpc": "https://evm-testnet.qore.host",
+ "recorded": [
+  {
+   "hash": "0x8257272c42fbd5703fb0cbd8bd216be1a4a9890a00984275d36b7c6475bfecf8",
+   "source": "docs/results/challenge-live.json",
+   "label": "A: take all 0.3 QOR with the published key",
+   "gasUsed": "268549",
+   "block": "11084061"
+  },
+  {
+   "hash": "0x14e8e4f3998c65d2ac4935e6afa94f5759151e5efb2909b6a8ac93957119a4f4",
+   "source": "docs/results/challenge-live.json",
+   "label": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+   "gasUsed": "523291",
+   "block": "11084069"
+  },
+  {
+   "hash": "0x017d0dc2ea04b91ebc4a3da471fb485a4927039be2fa492f1d316899056f434a",
+   "source": "docs/results/challenge-live.json",
+   "label": "C: take the single-family budget 0.05 QOR",
+   "gasUsed": "341391",
+   "block": "11084078"
+  },
+  {
+   "hash": "0xd155bff301ea9b0d05a2cc0af4f171942d85ee52abedaa0d5945b09e43b5f5be",
+   "source": "docs/results/challenge-live.json",
+   "label": "C: recovery root retires the published ML-DSA keys",
+   "gasUsed": "340756",
+   "block": "11084097"
+  },
+  {
+   "hash": "0x744540ecc089c600e6f4d8ba0e1677852b1ffd45a30333d86a6f1459141f7d06",
+   "source": "docs/results/g1-g2-live.json",
+   "label": "LMS H10/W4 verify (tx)",
+   "gasUsed": "248285",
+   "block": "11083857"
+  },
+  {
+   "hash": "0xbe347e0d2991cf52f52b7da72d4c911b8729152d4fe212112d244b7985eb85f0",
+   "source": "docs/results/g1-g2-live.json",
+   "label": "ML-DSA-87 verify via pqcVerify (tx)",
+   "gasUsed": "230352",
+   "block": "11083861"
+  },
+  {
+   "hash": "0xf10e9f3b1cd9587ea0840f0deb88bf2bdd3231cb7239cda9665d32b9d6d138fd",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "user deposits 0.2 QOR",
+   "gasUsed": "67180",
+   "block": "11083906"
+  },
+  {
+   "hash": "0xebc0f7830eb3488124d12f643cec3c6a91d9b920ed269dd2c9c7f9144c7cfbc1",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "user requests withdrawal of 0.05 QOR",
+   "gasUsed": "123378",
+   "block": "11083910"
+  },
+  {
+   "hash": "0x52b4a92791d6b080ebc7718f27030312b9ff03a04f1f770b2e402682ae30d0e9",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "owner funds treasury 0.5 QOR",
+   "gasUsed": "22491",
+   "block": "11083914"
+  },
+  {
+   "hash": "0x85783d849d3c6ccf46d1bf8c45ecd8d6eca16708137773ca04ac32dd101aebc4",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify",
+   "gasUsed": "341595",
+   "block": "11083919"
+  },
+  {
+   "hash": "0xb7f7dd094bea4a8cf6d55e932bda263526c1578bd203172704eda1cc0c3a2b6c",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once)",
+   "gasUsed": "606855",
+   "block": "11083924"
+  },
+  {
+   "hash": "0xd1cf00042eaf2e4258769ea31423c6c0788a3925399e4e61329ede6b70616b95",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "attacker queues obligation 0.1 QOR to itself",
+   "gasUsed": "356234",
+   "block": "11083929"
+  },
+  {
+   "hash": "0xbcf8ff9d0639781c4c69a521e5ae5f47db986fcd42f450d4f9370b2c40c72cf1",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "attacker delegates 0.05 QOR allowance to itself",
+   "gasUsed": "296720",
+   "block": "11083933"
+  },
+  {
+   "hash": "0x2977970d6a0be707af03695f39b96a5ddb26fd614dbb59f129722181aa70dd7d",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "relayer submits LMS-signed incident (Recovery mode)",
+   "gasUsed": "302729",
+   "block": "11083938"
+  },
+  {
+   "hash": "0x133f86a4d60c33da496349e2800fac2755783671605e54f023e4884e0fbe4560",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "relayer releases the void obligation's reserve",
+   "gasUsed": "42829",
+   "block": "11083943"
+  },
+  {
+   "hash": "0xc9872316e95d2373277ebebeff25e09818a7250b997fa4346a403ee6a5b65c11",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address",
+   "gasUsed": "314246",
+   "block": "11083946"
+  },
+  {
+   "hash": "0x5dcb1bffbb0f91ca9388200b32591248c77ba0b3484d6eb8a1db11e1d05a9a32",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "relayer completes the user's pending withdrawal",
+   "gasUsed": "43173",
+   "block": "11083998"
+  },
+  {
+   "hash": "0xd05181f2929a279cbc05c4616b78ce67d33cc2f16f23387927d0abeb587c68ce",
+   "source": "docs/results/g3-live-drill.json",
+   "label": "relayer settles the pre-incident obligation to the user",
+   "gasUsed": "49764",
+   "block": "11084000"
+  },
+  {
+   "hash": "0x7d7af54deb4be8a9be9147fbd0c8225f60d428bffd980ae525acb39b97bd1761",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "deploy challenge A (single ML-DSA key)",
+   "gasUsed": "503178",
+   "block": "11082791"
+  },
+  {
+   "hash": "0xa21f65e63e8f181bb24d4ddab945e730ee33f45456bdbd71144f686711fb1fce",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "deploy challenge B (ML-DSA primary + ML-DSA guardian)",
+   "gasUsed": "4248791",
+   "block": "11082794"
+  },
+  {
+   "hash": "0x9446bac4a365ff526273043e9f98f07c8a0e4a5d5af21fe7678a832b7cdb6622",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "deploy challenge C (Bedrock: ML-DSA + LMS)",
+   "gasUsed": "4591666",
+   "block": "11082798"
+  },
+  {
+   "hash": "0x03204cd03d755f4c3e388e5a7639f6a739fd64285cb79ff8651799893072f81b",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "fund challenge A with 0.3 QOR",
+   "gasUsed": "21055",
+   "block": "11082800"
+  },
+  {
+   "hash": "0x6c11e8adc903ef6bae158c05abc7ece381b049dbfd61539c70d29d3038376941",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "fund challenge B with 0.3 QOR",
+   "gasUsed": "22491",
+   "block": "11082802"
+  },
+  {
+   "hash": "0x87ba7128d20c469e0cb5fbb64c0cac7eabc93086c7d30c6da262995942b81f85",
+   "source": "docs/results/run-1/challenge-deployment.json",
+   "label": "fund challenge C with 0.3 QOR",
+   "gasUsed": "22491",
+   "block": "11082806"
+  },
+  {
+   "hash": "0xdd51a8f130a3d4208305d472267926f1c2e01c4b1d4fe3d0c93289da74ad7805",
+   "source": "docs/results/run-1/challenge-live.json",
+   "label": "A: take all 0.3 QOR with the published key",
+   "gasUsed": "268549",
+   "block": "11082827"
+  },
+  {
+   "hash": "0x0e245c94970c4c6b58d0d61471d357eb6e6e2a53f2d1dc265c0624a44eeb3f42",
+   "source": "docs/results/run-1/challenge-live.json",
+   "label": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys",
+   "gasUsed": "523848",
+   "block": "11082838"
+  },
+  {
+   "hash": "0x70729ac33d94d57b9672d25eeed40c07b3a7d877ddccbbe871bb9a807988c86c",
+   "source": "docs/results/run-1/challenge-live.json",
+   "label": "C: take the single-family budget 0.05 QOR",
+   "gasUsed": "341696",
+   "block": "11082850"
+  },
+  {
+   "hash": "0x75e6970dc9a18fc929403bbb7151d2610d78ff6f4aa45f12d6a6625d99622270",
+   "source": "docs/results/run-1/challenge-live.json",
+   "label": "C: recovery root retires the published ML-DSA keys",
+   "gasUsed": "311521",
+   "block": "11082892"
+  },
+  {
+   "hash": "0x278de2efa1fe14f8b334e45d9b29110a71f836dec5ec24e61f7060bc595d432e",
+   "source": "docs/results/run-1/deployment.json",
+   "label": "deploy MLDSAVerifier",
+   "gasUsed": "3500000",
+   "block": "11082499"
+  },
+  {
+   "hash": "0xc667fd30a023616e15dc3f9b11bf34f342f8dcb8ecc856e00ed6c6385da21d7c",
+   "source": "docs/results/run-1/deployment.json",
+   "label": "deploy LMSVerifier",
+   "gasUsed": "3500000",
+   "block": "11082500"
+  },
+  {
+   "hash": "0x4ae92049e034284edfdbda320325deb390c1792552610d0ad675a7407a283f87",
+   "source": "docs/results/run-1/deployment.json",
+   "label": "deploy BedrockVault",
+   "gasUsed": "4599762",
+   "block": "11082503"
+  },
+  {
+   "hash": "0x8758b0f42ff4e3ddd43b09b679dda2a255c7184e355021015318338013fe0ff0",
+   "source": "docs/results/run-1/g1-g2-live.json",
+   "label": "LMS H10/W4 verify (tx)",
+   "gasUsed": "248285",
+   "block": "11082507"
+  },
+  {
+   "hash": "0x3b46a0dbe703f3a227e6df61d1b4ea8fbe6bfe3916857361c4a1f061be5cea34",
+   "source": "docs/results/run-1/g1-g2-live.json",
+   "label": "ML-DSA-87 verify via pqcVerify (tx)",
+   "gasUsed": "230352",
+   "block": "11082511"
+  },
+  {
+   "hash": "0xa29dfe28d8985a930e1efc5edc15c0a83c89e4150efd57e8d97b5365ac70e95a",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "user deposits 0.2 QOR",
+   "gasUsed": "67180",
+   "block": "11082604"
+  },
+  {
+   "hash": "0x0c5e4ec5bd66bd6746baf0b328c214e3f17a1d93efd58f40ce029266c5d699e1",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "user requests withdrawal of 0.05 QOR",
+   "gasUsed": "123378",
+   "block": "11082606"
+  },
+  {
+   "hash": "0x22dca699679859f6fed85dce5afb1dca47913c47b0588c19ed70dbf8ce76d0ea",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "owner funds treasury 0.5 QOR",
+   "gasUsed": "30000",
+   "block": "11082609"
+  },
+  {
+   "hash": "0xcab6511716d36744c3181e4ac1b9176099691eff4e137d439584f86120942b93",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify",
+   "gasUsed": "341480",
+   "block": "11082612"
+  },
+  {
+   "hash": "0x063abe61f694d0bfc94da2c7a9af77cab358ce1b3363a196db5b090356c4c874",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once)",
+   "gasUsed": "627797",
+   "block": "11082617"
+  },
+  {
+   "hash": "0x92e800ba4f71f5e1a0792bed45e33c17677b685e74b01b8dbb1c52bb06815749",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "attacker queues obligation 0.1 QOR to itself",
+   "gasUsed": "356155",
+   "block": "11082622"
+  },
+  {
+   "hash": "0xb2d2905600dc270de8d1b98d01f1d080c1593f2f2909586c86f3bdcc11070996",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "attacker delegates 0.05 QOR allowance to itself",
+   "gasUsed": "296557",
+   "block": "11082626"
+  },
+  {
+   "hash": "0xfc0779d2d8750793b72d0e97b4af3c2649c6308cc468f893a512b9a7c9007c0c",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "relayer submits LMS-signed incident (Recovery mode)",
+   "gasUsed": "323666",
+   "block": "11082632"
+  },
+  {
+   "hash": "0xaecc913fe1b8e93f8f987dcc25a017268083b519d4d0a76225802f334eb15d1e",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "relayer releases the void obligation's reserve",
+   "gasUsed": "42829",
+   "block": "11082635"
+  },
+  {
+   "hash": "0xe568002099363a421db28088047b28ae923dfa9692630d99afbf54f4a30a18e5",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address",
+   "gasUsed": "314294",
+   "block": "11082638"
+  },
+  {
+   "hash": "0x47e74f299f65275cc1c54014097573c4972e15735624172fb51717fe14e2fa0f",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "relayer completes the user's pending withdrawal",
+   "gasUsed": "43173",
+   "block": "11082693"
+  },
+  {
+   "hash": "0x425085ff3babbfa272e3e8133a47d7446088ba1d268dab567832f7cb09397746",
+   "source": "docs/results/run-1/g3-live-drill.json",
+   "label": "relayer settles the pre-incident obligation to the user",
+   "gasUsed": "49764",
+   "block": "11082695"
+  },
+  {
+   "hash": "0x647998de2e8ea0b1536f20a4074cdbc6777e6785bffdd3d3a85988052ac98654",
+   "source": "docs/results/run-2a-aborted/deployment.json",
+   "label": "deploy MLDSAVerifier",
+   "gasUsed": "281797",
+   "block": "11083669"
+  },
+  {
+   "hash": "0xf2ec971a9bd8119d257078cec471c208a3aa40a320f99b5b35ca4165a43a6aa4",
+   "source": "docs/results/run-2a-aborted/deployment.json",
+   "label": "deploy LMSVerifier",
+   "gasUsed": "575866",
+   "block": "11083673"
+  },
+  {
+   "hash": "0x1d014e47df5b07ea0d29f2ddf60c771d162b70aaa8129529a86dba60750d0ba6",
+   "source": "docs/results/run-2a-aborted/deployment.json",
+   "label": "deploy BedrockVault",
+   "gasUsed": "4607045",
+   "block": "11083678"
+  },
+  {
+   "hash": "0xc45ae4f0c104cff6b1ca47cb36cefe136ce2768874a6d2a73ca50065c40dce3f",
+   "source": "docs/results/run-2a-aborted/g1-g2-live.json",
+   "label": "LMS H10/W4 verify (tx)",
+   "gasUsed": "248285",
+   "block": "11083682"
+  },
+  {
+   "hash": "0x16ff8fd1f6a5e0e17be16066baae5754a74b611b374f8cd079b997c3d64933ef",
+   "source": "docs/results/run-2a-aborted/g1-g2-live.json",
+   "label": "ML-DSA-87 verify via pqcVerify (tx)",
+   "gasUsed": "230352",
+   "block": "11083687"
+  },
+  {
+   "hash": "0xb46e4456a8f31aff4c0f125ea1aba832b8508beb698e7fe9f0911a28799cc091",
+   "source": "deployments/diana/challenge.json",
+   "label": "deploy challenge A (single ML-DSA key)",
+   "gasUsed": "503166",
+   "block": "11084023"
+  },
+  {
+   "hash": "0xdf8d5360185f6a05e8eb38589447dbfbb293be48cebe9969aedb8f67733568cf",
+   "source": "deployments/diana/challenge.json",
+   "label": "deploy challenge B (ML-DSA primary + ML-DSA guardian)",
+   "gasUsed": "4233314",
+   "block": "11084027"
+  },
+  {
+   "hash": "0x0b35c4fc825a9c99b86b9682a00aae828b0b53be650ff9e7b197f526ae443a36",
+   "source": "deployments/diana/challenge.json",
+   "label": "deploy challenge C (Bedrock: ML-DSA + LMS)",
+   "gasUsed": "4598949",
+   "block": "11084030"
+  },
+  {
+   "hash": "0x73e3d74b3806583fbcaa3ddb167231c69a48710edc2b62b7d9492b6949f7196b",
+   "source": "deployments/diana/challenge.json",
+   "label": "fund challenge A with 0.3 QOR",
+   "gasUsed": "21055",
+   "block": "11084034"
+  },
+  {
+   "hash": "0x8b505d444890391a974e0d75924112aedf6b22d705da85f109e71db039ba02e7",
+   "source": "deployments/diana/challenge.json",
+   "label": "fund challenge B with 0.3 QOR",
+   "gasUsed": "22491",
+   "block": "11084036"
+  },
+  {
+   "hash": "0xb4b4015fc5a5cac992f9a8683f386aba3345986a55379c28804c9add66cb6410",
+   "source": "deployments/diana/challenge.json",
+   "label": "fund challenge C with 0.3 QOR",
+   "gasUsed": "22491",
+   "block": "11084040"
+  },
+  {
+   "hash": "0x3bf3e757396bc741a394c6d601f31ce64af8de57641a45417603b500328c2bce",
+   "source": "deployments/diana/latest.json",
+   "label": "deploy MLDSAVerifier",
+   "gasUsed": "281797",
+   "block": "11083846"
+  },
+  {
+   "hash": "0xc9bd660dea3ea3b8e05146b13561eaf2fc2ff2c1a7e042d562f042dbe38a42fd",
+   "source": "deployments/diana/latest.json",
+   "label": "deploy LMSVerifier",
+   "gasUsed": "575866",
+   "block": "11083850"
+  },
+  {
+   "hash": "0x2704554b221e0a660d33148417db547f3f1bd42a02af7ab0c369912c5ea3929e",
+   "source": "deployments/diana/latest.json",
+   "label": "deploy BedrockVault",
+   "gasUsed": "4607033",
+   "block": "11083853"
+  }
+ ],
+ "cites": [
+  {
+   "doc": "README.md",
+   "hash": "0x85783d849d3c6ccf46d1bf8c45ecd8d6eca16708137773ca04ac32dd101aebc4",
+   "stated": 341595
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x2977970d6a0be707af03695f39b96a5ddb26fd614dbb59f129722181aa70dd7d",
+   "stated": 302729
+  },
+  {
+   "doc": "README.md",
+   "hash": "0xc9872316e95d2373277ebebeff25e09818a7250b997fa4346a403ee6a5b65c11",
+   "stated": 314246
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x5dcb1bffbb0f91ca9388200b32591248c77ba0b3484d6eb8a1db11e1d05a9a32",
+   "stated": 43173
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x8257272c42fbd5703fb0cbd8bd216be1a4a9890a00984275d36b7c6475bfecf8",
+   "stated": null
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x14e8e4f3998c65d2ac4935e6afa94f5759151e5efb2909b6a8ac93957119a4f4",
+   "stated": null
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x017d0dc2ea04b91ebc4a3da471fb485a4927039be2fa492f1d316899056f434a",
+   "stated": null
+  },
+  {
+   "doc": "README.md",
+   "hash": "0xd155bff301ea9b0d05a2cc0af4f171942d85ee52abedaa0d5945b09e43b5f5be",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "hash": "0x8257272c42fbd5703fb0cbd8bd216be1a4a9890a00984275d36b7c6475bfecf8",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "hash": "0x14e8e4f3998c65d2ac4935e6afa94f5759151e5efb2909b6a8ac93957119a4f4",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "hash": "0x017d0dc2ea04b91ebc4a3da471fb485a4927039be2fa492f1d316899056f434a",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "hash": "0xd155bff301ea9b0d05a2cc0af4f171942d85ee52abedaa0d5945b09e43b5f5be",
+   "stated": null
+  }
+ ],
+ "links": [
+  {
+   "doc": "README.md",
+   "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+   "stated": 4607033
+  },
+  {
+   "doc": "challenge/README.md",
+   "address": "0x1baaf227b228993a9b1f791d18c190af5c904334",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "address": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8",
+   "stated": null
+  },
+  {
+   "doc": "challenge/README.md",
+   "address": "0x398035f1899068e331c7c62b885f0bc3d3d925bb",
+   "stated": null
+  }
+ ],
+ "challenge": {
+  "vaults": {
+   "A": "0x1baaf227b228993a9b1f791d18c190af5c904334",
+   "B": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8",
+   "C": "0x398035f1899068e331c7c62b885f0bc3d3d925bb"
+  },
+  "expected": {
+   "A": "0",
+   "B": "0",
+   "C": "250000000000000000"
+  },
+  "primaryKey": "0x0a25e551f5b11bfd6c8cc1dce944e24fd375c8322a95f14903aac16a222f90006d1dcd082f6065c11616794744dc7686bc0156b84422e1cde06d770d005a3a0078761b51a7680a94878efc847ae6684a060a6878c0637c7cd1fbaeb533305342a3b9dc7c926881609b9b402f8a31453e4e9c3efbf4233309c0cfd4e3709cb77abd3a634e0ed896b56adbf2315458c6589dc52850c50d34fb9e0ec9f60a76bfdb3c5259c6d66268271d942a3a0fae712c7f9c54ec8d2ef70594ef7b976ad5cbc9b88c06dcdce99cfa0e766d2ade636262d07389f185e0fb1238d85353e7c0b3fb9860400fd53192885265a4841e6cef42fc4798e2a60bb97352a767f2424679632baa67bb3df9eb1c935a515eec8b2f7fce04855ef37b52fe69b198749c495c6c45ebb0effaaa078ec92d328cb30242a4fd739254d094bd55ba3df330473d864a08a9ce156744d41937bb831e08349c4760989bf12b773db8e82d269ba335ec997a7cbac2b860d6b6d722450ef8b617842ff47564e072817fda7bdd437ce99c2cea75a66ef9513f40aad4888b2601bbfe510833e6986c7ceab4a50edca5d6292ecfeacfc68d54983ea9a267b4db155d5d83fd4bef3ebe85de748a2c2efcb706ef2bb0130b062876b622b7c4d245aee02ce97ce2e4ae7a91a5803a7f5b30a22f041e1fa8d4da34ceab6523227f749498b7265a4e9130ce5216e231a37867bb63201233c14c4ce38767bde73c7d55031f18ba4f7ef2060d6d0ed88104c1f08a4d8388c552667fc01048841fc00164077d7392f3c23d4149485f2dbdb9136ca470b2a4006f2db72e2f76584429522d6df5e1f5ed396db3c49b87eb3c89c6d8d090a4c8d069081de8a4137f2b8d042e0cabb2ced9a7616db30ff64faf77074d7a8e8cd228f65be89a381d81b5609dcca3e217022490a69073c501e639546531fafcc434d934e059a1a5a98f51468fce6572bdc9bfcf0e9b70ad49937ba2d7ab0c98e0b9423ed89ae334b37a339a6ab04dd90cac6fb4b9d37635fad228ae68d17aca086b13c6d2bd6c7c853b8940a49045c24be1c4834c090a3d533a286c7c0ad025ddb5342d498e2766769530289d2f304eecc62ff170c7e896d7805d973619f769a3fd53fbb0ff23e363432e4a35865448f3b2d60858ff68083b070e907f4a66fe212dbda9707840b2d23e9c8e9bc87b65812abb45d5a7ec4a5195c27f47138c68d914719296e2f3e7a4a7e1bb30215d1ddbcb26c6eec26e197c97c88bc023190c4e8b7941965c8615b7e65a2c87804223bf30ee6902da78ac6c28c20c0dce361c42047dcee5107d9f7e172f2f1ca953fa1709a467711366b89ed5bd087abcc76db7316e85f48f7efe2416a39717e6172fe4a1222a88bd4a3f1c8f2011c3c87d4a88dabcb4f16bd1678a108f10fc6c8956d271aa306a41c92430cca18a8f2bf1858f88854422f42ad26463fefcae63e5559185c0f433a74e324d0a0b2d0e62da817d15fea1af6b38de1911833af5a508d7d7a0fa5439133e9b357ee531b60d30ccc68572b14311d31ea4b23154d090df7d21927038582a9319a4968ed56c4519c33dedb01d6067f48c411a9dfbc28c137afa9e80254bd30402f7f8b659f823a66838c3a05a7d68f8f8d133026b471a2f3833e007576c1c070603d6d1f7391d4582b8b238b48915c68cb91c4787da4f78ba76612434fdd61525f5ae4f7647fb2abda52876f5f4684665878881b89de3c947a1a504ecd776084f54776e3dc292557bbfdea7ad25fca371546333c6853742fb70b6c3d8483c9871b8c2a2a3c65ccf8fd7a68899fd4ab9f9f729f3320db671a4aa08a6b5ffacce16b32cea88a31baae2f450c91d7de77048b78cea22a7a2442bd00d7d95fbb6f21412db438c0a9e9bc96af01aa4392c6bea6bd1031bf2cbc6251f03d01c224059e031f118c7f4f35bb2eac24147e04ffe1d6153cbfae906cda7ef7830c9e8d933a935198463063aaca18031eb015c1b743b236795dd3b7e346835932a1b5aabde8bad21ec24e8fc62ee0330e485299fb14eb966810bdcd7d23cd4dfbd437c94914735d44fdcd1c1d27911a38bf27c36593f7bc1913772ae4fb0d44dcbaed77ef583015ae92c99b52a6b59c51255b2ef576e49adb104577d9a2bbe16b78924195394bfcdc37c35db360eaa3e0183811612521fda7f665674666f754df1038feb2c975b0047f37a32143b82e730fb7ff6501b6f7067d60fa48bb465f5e13f9ba48ec7ef16128b37468bdd1e83625a021ac724dd5323add918c0577148f4edf3f346c7f898491662154ff3d1570cc51d5945cf5a19bbd8f81b539075a2fc92b884e52813e99756b0716580e8953a61a9077ba70b8f8e1c06289f7785a2b61b4ccd29d34e73a10d326d123e854016610281fd1b14e3e377ba417975812a18a116cc24aa3116cdc9208ed85d540df7dbf1a64b4e0b8cad9969aeea34e6631235f0c24e63c26291a95fddb9f8ae65c307ae071bdb88641a0c4f0fe119a41498eff4201ce5059c402180d966f8fd901dc5ab1c1c6ec6fd02e6adeb6c596a336b3bd2f7b3e29a48b321eedd12bc6d2d1f3449d2b9df7119d4504b7eb7211e41c78576f9320131f4ff1a0558eb6dd8011a3ff1c98f0b95da7dadd93934547459e356ea54ac57d72fca2fd2e760e2447991e1826d79d30954b82f60f51ebc2ad0dd412977fac9e935ae3d7ca315acc1c0c5c31beac8cfcf36567e7d0aeca0cfe194ec58dda8abc537b46ba1cbff4dee21e63eef825cc453dae2b2f24253342470662d0c7feeb81e9c2d2567da53005aa5149b9f0fb9345f5b227de4a6e41019d6a90f6a3c988955c0231aea6fb40922468326047164ba50748b00db1fe09dd035d1eb885653831b6f5f970b1e4b9eec9f398b3962ea2e99614dc70729092751980e06d13d4f4dc8d97453a54ae6059ad08c03e22921957fb3a9748c899f9a8edfc6b4c9445de317a6a217d07e6caff085a17a08dd9810fa34352f865c98fefe6c88f67dedcf56e6fb2b76db6efb1cc6dafe867d2f344814d8256bf2b660886c6ff3121381b888dd38062eb26caea508f95ab5e1ff5a43d8a39fa8b3b665dbfd4f3cbbf839816537a56b1eb9d774e6a029de48fa5ed891a507f3240078d1362d373dac2ae378ef242cd7be5c640aea608d264058531074f81525da3cd378f79cff6e59d277a84eb5018f3100e3a98d53da9dcfa32f2d0b7ecb4b8e3fd5e7df9a50630dfbe2c5db09e17ceb728e34ca6cc3250ace4505ac643658ffaca20c6007d662a1167dabaf5aba784f70ed6ad232a3db51fdfde872643d82323c1853302d0cb986d5204040f2e200b01ca7503d57e709472b9c887979ff52f8402152bcc8e8ad7f9c96f190892c32d81bd9bab9789579ad2905b6f48e2b53fa322a2be5af6a3d8483eaf8dd8264798a8eb34bca0364c544f375cef32e37578f1eb6ee06a350c19a856aa35f7dd7aa2375d555a6287a7e9955a8f4ee8bf8d1d667504a7440bd03c6d5d669fcd81ec7f1959dd95f0d7661b41bfe83a39704815caef747a46ed508cc65a600d73c2262c5d6e64d0bac4d026643f3e6f49d082a39b97f87c8fac3447df521440b947ebd95d373e949e88cb1a5998124d5364b1a53ba04946d5a953b7fadd753cbad2e7127c8adbf91eb"
+ },
+ "cli": {
+  "checkedAt": "2026-12-02T09:05:22+00:00",
+  "passed": 84,
+  "failed": 0,
+  "latestBlock": 11138147
+ }
+}

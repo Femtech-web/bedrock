@@ -14,17 +14,19 @@ If the ML-DSA keys are stolen, or that family or its verifier fails, the LMS roo
 
 | | |
 |---|---|
-| **Live site** | [bedrock-rose.vercel.app](https://bedrock-rose.vercel.app): the live challenge, the recorded drill, and every live claim re-checked in your browser |
+| **Demo video** | [youtu.be/JmxKH4CF3IA](https://youtu.be/JmxKH4CF3IA) |
+| **Live site** | [bedrock-rose.vercel.app](https://bedrock-rose.vercel.app): the live challenge, the recorded drill, every live claim re-checked in your browser, and [a vault you can use from QoreX](https://bedrock-rose.vercel.app/use) after its daily key was retired |
 | **SDK and CLI** | [`bedrock-continuity`](https://www.npmjs.com/package/bedrock-continuity) on npm · `npm install bedrock-continuity viem` |
 | **Paper** | [Application-level cryptographic continuity under correlated signature-family failure](docs/paper.md) |
-| **Status** | Version 0.1.0 on QoreChain's diana testnet · not audited · MIT |
+| **Status** | Version 0.1.0 on QoreChain's diana testnet · `make verify` [passes on GitHub Actions](https://github.com/Femtech-web/bedrock/actions/workflows/verify.yml) · not audited · MIT |
 
 ## For judges: three minutes
 
 1. **See the result.** Open the [live challenge](https://bedrock-rose.vercel.app/challenge). Three vaults had every ML-DSA secret key published. The two without Bedrock were emptied. Bedrock's vault lost only its 0.05 QOR budget, then its LMS root locked the published key out. The balances on the page are read from diana as you watch.
 2. **Check it.** Open [Verify](https://bedrock-rose.vercel.app/verify). Your browser re-reads every recorded transaction, cited gas figure and challenge state from diana's public RPC, sending nothing. Or run `make verify-live`.
 3. **Read what it claims.** [docs/guarantees.md](docs/guarantees.md) states the invariant as ten properties. Each property names the code that enforces it and the test that checks it. [What Bedrock does not claim](#limits) is listed just as plainly.
-4. **Run everything else.** `make verify` runs the RFC vectors, the 112 Foundry tests, the signer tests under `-race` and the SDK on a local chain.
+4. **Run everything else.** `make verify` runs the RFC vectors, the 112 Foundry tests, the signer tests under `-race` and the SDK on a local chain. The same suite runs on a clean runner in the [verify workflow](https://github.com/Femtech-web/bedrock/actions/workflows/verify.yml).
+5. **Use it, if you have QoreX.** The drill vault has been in Recovery mode since 2026-12-01. On [/use](https://bedrock-rose.vercel.app/use), with QoreX on testnet and its Ethereum (coin 60) account, deposit test QOR, request a withdrawal and claim it. None of these needs either root.
 
 ## Why
 
@@ -239,6 +241,7 @@ sdk/                         bedrock-continuity: SDK, CLI and Bedrock Check (Typ
 fixtures/                    RFC 8554 vectors (hash-pinned), lms-go corpora
 docs/                        paper, guarantees, threat model, signer state, ADRs, integration, proposal, results
 web/                         the site: challenge, drill, comparison, research, browser verification, QoreX vault page
+.github/workflows/verify.yml make verify on a clean runner, started by hand
 ```
 
 ## Documents

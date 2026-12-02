@@ -117,7 +117,7 @@ export default function ChallengePage() {
                 <p className="font-mono text-[0.7rem] text-idle">
                   {i + 1} · {time(first.at)} UTC
                 </p>
-                <h3 className="mt-2 text-[1.1rem] leading-snug">{s.title}</h3>
+                <h3 className="mt-2 text-[1.15rem] leading-snug">{s.title}</h3>
                 <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{s.body}</p>
                 {txs.length > 0 && (
                   <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
@@ -172,7 +172,7 @@ export default function ChallengePage() {
           </div>
         </div>
         <div className="lg:pt-10">
-          <h3 className="text-[1.25rem]">What counts as a counterexample</h3>
+          <h3 className="text-[1.2rem]">What counts as a counterexample</h3>
           <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-2">
             Any one of these on vault C: its treasury ({challenge.stillHolds} QOR, not counting anyone&rsquo;s own deposit) shrinks without a signature from
             its LMS recovery key; it accepts any authorization signed with its published ML-DSA key; or its mode, epoch or keys change without its LMS key.

@@ -40,10 +40,37 @@ function Value({ design, scenario, cell }: { design: Design; scenario: "K" | "F"
 export function Matrix({ ids, lmsColumn = true }: { ids?: string[]; lmsColumn?: boolean }) {
   const order = ids ?? ["A", "B", "D1", "D2", "D3", "C"];
   const rows = order.map((id) => baselines.designs.find((d) => d.id === id)!);
+  const stacked = [...rows.filter((d) => d.id === "C"), ...rows.filter((d) => d.id !== "C")];
   return (
     <>
-    <p className="mb-2 font-mono text-[0.7rem] text-muted md:hidden">Swipe the table sideways to see every failure →</p>
-    <div className="panel overflow-x-auto">
+    <ul className="space-y-3 md:hidden">
+      {stacked.map((d) => (
+        <li key={d.id} className={`panel p-5 ${d.id === "C" ? "shadow-[inset_3px_0_0_var(--lms)]" : ""}`}>
+          <p className="flex items-baseline gap-2">
+            <span className="font-mono text-[0.75rem] text-muted">{d.id}</span>
+            <span className="font-medium text-ink">{d.name}</span>
+          </p>
+          <p className="mt-0.5 text-[0.8rem] text-muted">{d.detail}</p>
+          <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[0.9rem]">
+            {SCENARIOS.map((s) => (
+              <div key={s.id}>
+                <dt className="text-[0.75rem] text-idle">{s.title}</dt>
+                <dd className="mt-0.5">
+                  <Value design={d} scenario={s.id} cell={d.cells[s.id]} />
+                </dd>
+              </div>
+            ))}
+            {lmsColumn && (
+              <div>
+                <dt className="text-[0.75rem] text-idle">Routine payout needs</dt>
+                <dd className={`mt-0.5 ${d.lmsPerPayout ? "text-ink" : "text-ink-2"}`}>{d.lmsPerPayout ? `ML-DSA + ${d.lmsPerPayout} LMS signature` : "ML-DSA alone"}</dd>
+              </div>
+            )}
+          </dl>
+        </li>
+      ))}
+    </ul>
+    <div className="panel hidden overflow-x-auto md:block">
       <table className="w-full min-w-[44rem] border-collapse text-left text-[0.92rem]">
         <caption className="sr-only">Attacker take, out of a {baselines.treasury} QOR treasury, for each design under each failure</caption>
         <thead>

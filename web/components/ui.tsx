@@ -9,14 +9,14 @@ export function Kicker({ children, className = "" }: { children: ReactNode; clas
 
 export function SectionHead({ index, kicker, title, children, id }: { index?: string; kicker: string; title: ReactNode; children?: ReactNode; id?: string }) {
   return (
-    <header id={id} className="max-w-3xl">
+    <header id={id} className="max-w-3xl scroll-mt-28">
       <Kicker>
         {index && <span className="text-idle">{index}</span>}
         {index && <span className="mx-2 text-rule">/</span>}
         {kicker}
       </Kicker>
-      <h2 className="mt-4 text-[2rem] leading-[1.1] sm:text-[2.6rem]">{title}</h2>
-      {children && <div className="mt-5 space-y-4 text-[1.06rem] leading-relaxed text-ink-2">{children}</div>}
+      <h2 className="mt-4 text-[1.7rem] leading-[1.12] sm:text-[2.15rem]">{title}</h2>
+      {children && <div className="mt-5 space-y-4 text-[1.02rem] leading-relaxed text-ink-2">{children}</div>}
     </header>
   );
 }
@@ -25,11 +25,11 @@ export function PageHead({ kicker, title, children }: { kicker: string; title: R
   return (
     <header className="max-w-3xl pt-12 pb-10 sm:pt-16">
       <Kicker className="rise">{kicker}</Kicker>
-      <h1 className="rise mt-4 text-[2.6rem] leading-[1.04] sm:text-[3.6rem]" style={{ ["--d" as string]: "60ms" }}>
+      <h1 className="rise mt-4 text-[2.25rem] leading-[1.06] sm:text-[2.9rem]" style={{ ["--d" as string]: "60ms" }}>
         {title}
       </h1>
       {children && (
-        <div className="rise mt-6 text-[1.1rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "120ms" }}>
+        <div className="rise mt-6 text-[1.06rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "120ms" }}>
           {children}
         </div>
       )}

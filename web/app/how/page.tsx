@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import docs from "@/data/docs.json";
 import evidence from "@/data/evidence.json";
 import { Md } from "@/components/Md";
+import { Toc } from "@/components/Toc";
 import { Ext, Family, Kicker, PageHead, Source, SubNav } from "@/components/ui";
 import { RESEARCH } from "@/lib/nav";
 import { source } from "@/lib/site";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description: "Bedrock's two roots, its continuity invariant property by property, what it uses from QoreChain, and what it does not guarantee.",
 };
 
-const TOC = [
+const TOC: [string, string][] = [
   ["roots", "Two roots"],
   ["why", "Why a second family"],
   ["invariant", "The invariant"],
@@ -26,7 +27,7 @@ function H({ id, kicker, children }: { id: string; kicker: string; children: Rea
   return (
     <header id={id} className="scroll-mt-28">
       <Kicker>{kicker}</Kicker>
-      <h2 className="mt-2 text-[1.9rem] leading-tight sm:text-[2.2rem]">{children}</h2>
+      <h2 className="mt-4 text-[1.7rem] leading-[1.12] sm:text-[2.15rem]">{children}</h2>
     </header>
   );
 }
@@ -51,15 +52,7 @@ export default function HowPage() {
 
       <div className="grid gap-12 lg:grid-cols-[13rem_1fr] lg:gap-16">
         <nav aria-label="On this page" className="hidden lg:block">
-          <ol className="sticky top-28 space-y-2 border-l border-rule text-[0.88rem]">
-            {TOC.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`} className="-ml-px block border-l border-transparent pl-4 text-muted hover:border-ink hover:text-ink">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <Toc items={TOC} />
         </nav>
 
         <div className="min-w-0 space-y-24">
@@ -71,7 +64,7 @@ export default function HowPage() {
               {docs.roots.map(([root, family, verified, stored]) => (
                 <div key={root} className="panel p-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[1.4rem]">{root}</h3>
+                    <h3 className="text-[1.2rem]">{root}</h3>
                     <Family family={root === "Recovery" ? "lms" : "mldsa"} />
                   </div>
                   <dl className="mt-4 space-y-3 text-[0.92rem]">

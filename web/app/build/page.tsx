@@ -80,7 +80,11 @@ export default function BuildPage() {
       <PageHead kicker="Build" title="Add a recovery root to your contract.">
         <p>
           Bedrock is a Solidity core your contract inherits, an RFC 8554 LMS verifier, and a TypeScript SDK and CLI that prepare, check and submit what
-          each root signs. Version 0.1.0, on QoreChain&rsquo;s diana testnet. Not audited.
+          each root signs. Version 0.1.0, for QoreChain&rsquo;s diana testnet: read the{" "}
+          <a href="#assumptions" className="link">
+            assumptions
+          </a>{" "}
+          before relying on it.
         </p>
       </PageHead>
 
@@ -196,7 +200,7 @@ UNSUPPORTED  stolen recovery key   not provided`}</CodeBlock>
       </section>
 
       <section className="mt-24">
-        <SectionHead index="04" kicker="Assumptions" title="Rules that keep the guarantee intact." />
+        <SectionHead id="assumptions" index="04" kicker="Assumptions" title="Rules that keep the guarantee intact." />
         <ul className="mt-10 grid grid-cols-1 gap-x-10 gap-y-7 md:grid-cols-2">
           {RULES.map(([t, b]) => (
             <li key={t} className="border-t border-rule pt-4">

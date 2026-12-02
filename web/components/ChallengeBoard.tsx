@@ -163,7 +163,7 @@ export function ChallengeBoard({
                 <span className="font-mono text-[0.75rem] text-muted">Vault {k}</span>
                 <Dots families={DESIGN[k].families} />
               </div>
-              <h3 className="mt-3 text-[1.25rem] leading-snug">{DESIGN[k].name}</h3>
+              <h3 className="mt-3 text-[1.15rem] leading-snug">{DESIGN[k].name}</h3>
               <p className="mt-1 text-[0.88rem] text-muted">{DESIGN[k].keys}</p>
               <div className="mt-7 flex items-baseline gap-1.5">
                 <span className={`num font-display text-[3rem] leading-none font-light tracking-[-0.03em] ${h === 0n ? "text-loss" : "text-ink"}`}>{h === null ? "—" : qor(h)}</span>
@@ -191,20 +191,47 @@ export function ChallengeBoard({
   );
 }
 
-/** One line for the hero: the challenge outcome, read live when diana answers. */
-export function ChallengeLine({ vaults, fundedEach, recorded }: { vaults: Record<Key, string>; fundedEach: string; recorded: Record<Key, string> }) {
+/** The challenge outcome for the hero, read live when diana answers. */
+export function ChallengeStrip({ vaults, fundedEach, recorded }: { vaults: Record<Key, string>; fundedEach: string; recorded: Record<Key, string> }) {
   const { live } = useChallenge(vaults);
-  const v = (k: Key) => qor(live ? live.balances[k] : BigInt(recorded[k]));
+  const funded = BigInt(fundedEach);
+  const held = (k: Key) => (live ? live.balances[k] : BigInt(recorded[k]));
+  const COLS: { k: Key; name: string }[] = [
+    { k: "A", name: "Single key" },
+    { k: "B", name: "ML-DSA guardian" },
+    { k: "C", name: "Bedrock" },
+  ];
   return (
-    <Link href="/challenge" className="group mt-8 flex max-w-xl flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-rule-soft pt-4 text-[0.88rem] text-muted">
-      <span className="font-mono text-[0.68rem] tracking-[0.12em] text-idle uppercase">{live ? "Live on diana" : "Recorded"}</span>
-      <span>
-        Every daily key published. A <span className="text-loss">{v("A")}</span> · B <span className="text-loss">{v("B")}</span> · Bedrock{" "}
-        <span className="text-ink">{v("C")}</span> of {qor(BigInt(fundedEach))} QOR{" "}
-        <span aria-hidden="true" className="inline-block text-ink-2 transition-transform group-hover:translate-x-0.5">
-          →
+    <div className="mt-8 max-w-xl border-t border-rule pt-5">
+      <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-[0.68rem] tracking-[0.1em] text-idle uppercase">
+        <span>Every daily signing key published</span>
+        <span className="flex items-center gap-1.5 normal-case tracking-normal">
+          {live && <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />}
+          {live ? "live on diana" : "recorded · diana testnet"}
         </span>
-      </span>
-    </Link>
+      </p>
+      <dl className="mt-4 grid grid-cols-3 gap-4">
+        {COLS.map(({ k, name }) => {
+          const h = held(k);
+          const kept = h > 0n;
+          return (
+            <div key={k} className={k === "C" ? "border-l border-lms pl-4" : ""}>
+              <dt className="text-[0.8rem] text-muted">{name}</dt>
+              <dd className="mt-1">
+                <span className={`font-display text-[1.75rem] leading-none font-light tracking-[-0.03em] ${kept ? "text-ink" : "text-loss"}`}>{qor(h)}</span>
+                <span className="text-[0.8rem] text-muted"> / {qor(funded)}</span>
+                <span className={`mt-1 block font-mono text-[0.68rem] uppercase ${kept ? "text-ok" : "text-loss"}`}>{kept ? "held" : "emptied"}</span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+      <p className="mt-4 text-[0.88rem] leading-relaxed text-muted">
+        Test QOR. Bedrock paid out only its {qor(funded - BigInt(recorded.C))} QOR exposure budget before its LMS root retired the published key.{" "}
+        <Link href="/challenge" className="link whitespace-nowrap text-ink-2">
+          See the experiment
+        </Link>
+      </p>
+    </div>
   );
 }

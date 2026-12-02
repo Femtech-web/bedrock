@@ -79,7 +79,7 @@ export default function ComparePage() {
         <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {READINGS.map((r, i) => (
             <div key={i} className={`border-l-2 pl-6 ${i === READINGS.length - 1 ? "border-lms" : "border-rule"}`}>
-              <h3 className="font-display text-[1.3rem] leading-snug">{r.who}</h3>
+              <h3 className="font-display text-[1.2rem] leading-snug">{r.who}</h3>
               <p className="mt-2 text-[0.97rem] leading-relaxed text-muted">{r.body}</p>
             </div>
           ))}

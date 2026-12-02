@@ -196,7 +196,7 @@ export default function VerifyPage() {
 
           <Disclose id="limits" open summary="Limitations and open checks" meta={<Status kind="incomplete">{`${open.length} open · ${review.notEstablished.length} not established`}</Status>}>
             <p className="mb-6 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
-              Bedrock is not audited. A solver timeout or an unfinished run is neither a proof nor a counterexample.
+              A solver timeout or an unfinished run is neither a proof nor a counterexample. Nothing listed here is established.
             </p>
             <ul className="divide-y divide-rule-soft">
               {open.map((r) => (

@@ -3,7 +3,7 @@ import drill from "@/data/drill.json";
 import docs from "@/data/docs.json";
 import evidence from "@/data/evidence.json";
 import exposure from "@/data/exposure.json";
-import { ChallengeBoard, ChallengeLine } from "@/components/ChallengeBoard";
+import { ChallengeBoard, ChallengeStrip } from "@/components/ChallengeBoard";
 import { Hero3D } from "@/components/Hero3D";
 import { Md } from "@/components/Md";
 import { Button, CodeBlock, Kicker, SectionHead, Status } from "@/components/ui";
@@ -32,24 +32,24 @@ export default function Home() {
   ];
   return (
     <>
-      <section className="shell grid grid-cols-1 items-center gap-6 pt-12 pb-20 sm:pt-16 lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pt-20 lg:pb-28">
+      <section className="shell grid grid-cols-1 items-center gap-6 pt-10 pb-20 sm:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pt-14 lg:pb-24">
         <div>
           <Kicker className="rise">Post-quantum continuity · built on QoreChain</Kicker>
-          <h1 className="rise mt-6 text-[2.7rem] leading-[1.02] sm:text-[3.8rem] lg:text-[4.3rem]" style={{ ["--d" as string]: "60ms" }}>
+          <h1 className="rise mt-5 text-[2.6rem] leading-[1.03] sm:text-[3.5rem] lg:text-[3.8rem]" style={{ ["--d" as string]: "60ms" }}>
             Digital ownership should outlive the cryptography that protects it.
           </h1>
-          <p className="rise mt-7 max-w-xl text-[1.15rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "120ms" }}>
+          <p className="rise mt-6 max-w-xl text-[1.1rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "120ms" }}>
             Bedrock gives a smart contract a second, independent line of authority. If its daily keys are stolen or their cryptography fails, a recovery
             key from a different signature family retires them, and users keep everything they own.
           </p>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "180ms" }}>
+          <div className="rise mt-8 flex flex-wrap gap-3" style={{ ["--d" as string]: "180ms" }}>
             <Button href="/challenge">See the live experiment</Button>
             <Button href="/verify" variant="ghost">
               Verify it yourself
             </Button>
           </div>
           <div className="rise" style={{ ["--d" as string]: "200ms" }}>
-            <ChallengeLine vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} />
+            <ChallengeStrip vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} />
           </div>
         </div>
         <div className="rise mx-auto w-full max-w-[26rem] lg:max-w-none" style={{ ["--d" as string]: "240ms" }}>
@@ -67,7 +67,7 @@ export default function Home() {
           <ul className="mt-14 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-3">
             {FAILURES.map((f) => (
               <li key={f.title} className="border-t border-rule pt-5">
-                <h3 className="text-[1.25rem]">{f.title}</h3>
+                <h3 className="text-[1.2rem]">{f.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{f.body}</p>
               </li>
             ))}
@@ -91,7 +91,7 @@ export default function Home() {
             {STEPS.map((s) => (
               <li key={s.n}>
                 <p className="font-mono text-[0.75rem] text-idle">{s.n}</p>
-                <h3 className="mt-3 text-[1.25rem]">{s.title}</h3>
+                <h3 className="mt-3 text-[1.2rem]">{s.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.body}</p>
               </li>
             ))}
@@ -194,7 +194,7 @@ export default function Home() {
           <div id="limits" className="mt-24 grid grid-cols-1 gap-10 border-t border-rule pt-12 lg:grid-cols-[0.6fr_1.4fr]">
             <div>
               <Kicker>Limits</Kicker>
-              <h3 className="mt-4 text-[1.7rem] leading-tight">What Bedrock does not claim.</h3>
+              <h3 className="mt-4 text-[1.45rem] leading-tight">What Bedrock does not claim.</h3>
             </div>
             <ul className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
               {docs.limits.map((l) => (

@@ -68,7 +68,7 @@ export default function DrillPage() {
               <div key={p.title} className="grid gap-5 lg:grid-cols-[17rem_1fr] lg:gap-10">
                 <div>
                   <p className="font-mono text-[0.75rem] text-idle">0{i + 1}</p>
-                  <h3 className="mt-1 text-[1.4rem] leading-snug">{p.title}</h3>
+                  <h3 className="mt-1 text-[1.2rem] leading-snug">{p.title}</h3>
                   <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{p.note}</p>
                 </div>
                 <ul className={`panel divide-y divide-rule-soft self-start overflow-hidden `}>

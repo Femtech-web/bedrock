@@ -34,24 +34,15 @@ export function Receipts({ hashes, children }: { hashes: string[]; children: Rea
 }
 
 /** Whether diana's receipt matches the recorded status, gas and block. */
+/** Silent when the receipt matches: the section's summary reports the count once. Only a mismatch is flagged on its row. */
 export function ReceiptCheck({ hash, gas, block }: { hash: string; gas: number; block: number }) {
-  const { receipts, failed } = useContext(Ctx);
-  if (failed) return <span className="font-mono text-[0.7rem] text-idle">not checked</span>;
-  if (!receipts.has(hash))
-    return (
-      <span className="inline-flex items-center gap-1.5 font-mono text-[0.7rem] text-idle">
-        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-idle" aria-hidden="true" />
-        checking
-      </span>
-    );
+  const { receipts } = useContext(Ctx);
+  if (!receipts.has(hash)) return null;
   const r = receipts.get(hash);
-  const ok = !!r && r.status === "0x1" && r.gasUsed === gas && r.block === block;
+  if (r && r.status === "0x1" && r.gasUsed === gas && r.block === block) return null;
   return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[0.68rem] ${ok ? "bg-ok-soft text-ok" : "bg-loss-soft text-loss"}`}
-      title={r ? `status ${r.status}, gas ${r.gasUsed}, block ${r.block}` : "not found"}
-    >
-      {ok ? "✓ on chain" : r ? "differs" : "not found"}
+    <span className="inline-flex items-center rounded-full bg-loss-soft px-2 py-0.5 font-mono text-[0.68rem] text-loss" title={r ? `status ${r.status}, gas ${r.gasUsed}, block ${r.block}` : "not found"}>
+      {r ? "differs from the record" : "not found on diana"}
     </span>
   );
 }

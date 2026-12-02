@@ -14,7 +14,7 @@ export function NavLinks() {
             <a
               href={n.href}
               aria-current={active ? "page" : undefined}
-              className={`block rounded-full px-2 py-1.5 text-[0.85rem] whitespace-nowrap transition-colors lg:px-3 lg:text-[0.9rem] ${active ? "bg-ink text-paper" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
+              className={`block rounded-full px-2 py-1.5 text-[0.85rem] whitespace-nowrap transition-colors lg:px-3 lg:text-[0.9rem] ${active ? "bg-raised text-ink shadow-[inset_0_-1px_0_var(--brand)]" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
             >
               {"short" in n ? (
                 <>

@@ -1,0 +1,194 @@
+{
+ "review": "Separate review of the LMS verifier and the contracts",
+ "date": "2026-12-02",
+ "kind": "AI-assisted review. Not a professional audit.",
+ "independence": "Three AI reviewers, one per area, worked from RFC 8554, the threat model and the guarantees rather than from the existing tests. The main session, also AI, completed their work. The same model family wrote Bedrock and reviewed it.",
+ "contractSourceChanged": false,
+ "statuses": {
+  "onchain": "Verified on chain: recorded transactions and state, re-read from diana",
+  "local": "Reproduced locally: rerun with the repository's commands; nothing on chain",
+  "reference": "Matched independent reference: agrees with an implementation Bedrock did not write",
+  "builder": "Builder-reported: stated by us, not checked by anyone else",
+  "timeout": "Solver timeout: no answer in time; neither a proof nor a counterexample",
+  "incomplete": "Incomplete: the run did not finish; no verdict",
+  "unsupported": "Unsupported: Bedrock does not provide this property",
+  "unestablished": "Not independently established: no independent evidence yet"
+ },
+ "results": [
+  {
+   "area": "LMS verifier",
+   "check": "Verdicts against Trail of Bits' lms-go",
+   "status": "reference",
+   "outcome": "9,245 of 9,245 agree",
+   "scope": "30 fresh vectors over all 20 supported parameter pairs (H5 to H25, W1 to W8), with structured mutations. Every vector has lms-go's one-time signature on a random authentication path; H25 is checked at its last leaf only. No full H25 key was generated.",
+   "command": "forge test --match-path test/review/CryptoReview.t.sol",
+   "source": "contracts/evm/test/review/CryptoReview.t.sol"
+  },
+  {
+   "area": "LMS verifier",
+   "check": "Typecodes, leaf bounds, path order, identifier binding, the ERC-7913 adapter, calldata and memory safety, HSS to 8 levels, fuzzed corruption",
+   "status": "local",
+   "outcome": "22 of 22 tests pass",
+   "command": "forge test --match-path test/review/CryptoReview.t.sol",
+   "source": "contracts/evm/test/review/CryptoReview.t.sol"
+  },
+  {
+   "area": "Contracts",
+   "check": "Hostile verifiers, re-entry through every function that sends QOR, one cap across single-root routes, forced ether, a beneficiary that refuses QOR, a stolen recovery key",
+   "status": "local",
+   "outcome": "11 of 11 tests pass; findings R2, R3, R4",
+   "command": "forge test --match-path test/review/SecurityReview.t.sol",
+   "source": "contracts/evm/test/review/SecurityReview.t.sol"
+  },
+  {
+   "area": "Exposure budget",
+   "check": "The per-state counterexample, and fuzzed histories of charges and tightenings",
+   "status": "local",
+   "outcome": "2 of 2 tests pass (20,000 fuzz runs once, 512 per make verify); finding R1; the history bounds hold",
+   "command": "forge test --match-path test/review/BudgetReview.t.sol",
+   "source": "contracts/evm/test/review/BudgetReview.t.sol"
+  },
+  {
+   "area": "Core, symbolic",
+   "check": "7 Halmos checks: one call to any entry point from any state, with any arguments, signer set and verifier verdicts",
+   "status": "local",
+   "outcome": "7 of 7 hold within the bound",
+   "bound": "one call",
+   "command": "halmos --root contracts/evm --match-contract '^BedrockCoreSymbolic$'",
+   "source": "contracts/evm/test/review/symbolic/BedrockCoreSymbolic.t.sol"
+  },
+  {
+   "area": "Core, symbolic",
+   "check": "3 reachability probes, expected to find their success paths",
+   "status": "local",
+   "outcome": "3 of 3 found them, so the checks above are not vacuous",
+   "command": "halmos --root contracts/evm --match-contract '^BedrockCoreReachability$' --function probe_",
+   "source": "contracts/evm/test/review/symbolic/BedrockCoreSymbolic.t.sol"
+  },
+  {
+   "area": "Vault, symbolic",
+   "check": "Another caller never changes a user's balance or withdrawal record",
+   "status": "local",
+   "outcome": "1 of 1 holds within the bound",
+   "bound": "one call",
+   "command": "halmos --root contracts/evm --match-contract '^BedrockVaultSymbolic$'",
+   "source": "contracts/evm/test/review/symbolic/BedrockVaultSymbolic.t.sol"
+  },
+  {
+   "area": "Budget, symbolic",
+   "check": "One charge is exact; a tighter policy never has more available in the same state",
+   "status": "local",
+   "outcome": "2 of 2 hold",
+   "bound": "one charge",
+   "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(chargeStep|tighterNeverMoreAvailable)' --loop 5",
+   "source": "contracts/evm/test/review/symbolic/ExposureBudgetSymbolic.t.sol"
+  },
+  {
+   "area": "Budget, symbolic",
+   "check": "Cap and two-limits-per-interval over three charges",
+   "status": "incomplete",
+   "outcome": "No verdict at commit time (14:15 UTC). After 34 minutes, capHoldsOverThreeCharges had sent 655 path queries to the solver, 6 of them past the 300 s limit; twoLimitsPerIntervalThreeCharges had not started. The run continues.",
+   "bound": "three charges",
+   "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(capHoldsOverThreeCharges|twoLimitsPerIntervalThreeCharges)' --loop 5 --solver-timeout-assertion 300s",
+   "source": "contracts/evm/test/review/symbolic/ExposureBudgetSymbolic.t.sol",
+   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+  },
+  {
+   "area": "Budget, symbolic",
+   "check": "Cap over four charges, cap with a tightening, two limits per interval",
+   "status": "incomplete",
+   "outcome": "No verdict at commit time (14:15 UTC). capHoldsOverFourCharges had sent 28 path queries, 5 of them past the 300 s limit; the other two checks had not started. The run continues.",
+   "bound": "four charges",
+   "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(capHoldsOverFourCharges|capHoldsWithTightening|twoLimitsPerInterval)$' --loop 5 --solver-timeout-assertion 300s",
+   "source": "contracts/evm/test/review/symbolic/ExposureBudgetSymbolic.t.sol",
+   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+  },
+  {
+   "area": "Budget, model checker",
+   "check": "solc CHC: over any number of charges and tightenings, the total stays within the original cap and each period within the current limit",
+   "status": "incomplete",
+   "outcome": "No result at commit time (14:15 UTC): z3 Spacer had run for 34 minutes with no time limit. The run continues.",
+   "bound": "any number of transactions",
+   "command": "solc --model-checker-engine chc --model-checker-targets assert --model-checker-timeout 0 test/review/symbolic/chc/ExposureBudgetChc.sol",
+   "source": "contracts/evm/test/review/symbolic/chc/ExposureBudgetChc.sol",
+   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+  },
+  {
+   "area": "Test suite",
+   "check": "Planted defects, rerun after the review's tests were added",
+   "status": "local",
+   "outcome": "3 of 3 caught",
+   "command": "make mutants",
+   "source": "docs/results/mutants.json"
+  }
+ ],
+ "findings": [
+  {
+   "id": "R1",
+   "title": "Tightening is checked state by state, not along a history",
+   "severity": "Informational",
+   "decision": "Documented; no code change. The bounds hold under any tightening history.",
+   "evidence": [
+    "test_tighterIsPerStateNotPerHistory",
+    "testFuzz_tighteningHistoriesKeepTheOriginalBounds",
+    "check_tighterNeverMoreAvailable"
+   ]
+  },
+  {
+   "id": "R2",
+   "title": "A binding obligation to an address that refuses QOR keeps its reserve",
+   "severity": "Informational",
+   "decision": "Documented. Beneficiary-directed settlement is planned for the next version. A compromised root can lock at most its own cap this way.",
+   "evidence": [
+    "test_bindingObligationToNonReceiverKeepsItsReserve"
+   ]
+  },
+  {
+   "id": "R3",
+   "title": "A stolen recovery key can lock the owner out in one transaction",
+   "severity": "Clarifies a stated non-guarantee",
+   "decision": "Documented, with production safeguards. A k-of-n LMS recovery root is the leading candidate for the next version. Recovery is not made to depend on the primary.",
+   "evidence": [
+    "test_stolenRecoveryKey_lockoutTakesOneTransaction"
+   ]
+  },
+  {
+   "id": "R4",
+   "title": "A hostile primary verifier costs bounded gas, then fails closed",
+   "severity": "Informational",
+   "decision": "No change. Recovery-only calls never reach the verifier.",
+   "evidence": [
+    "test_hostileVerifier_burnsGas_recoveryIncidentNeverCallsIt",
+    "test_hostileVerifier_returnBomb_failsClosedAtBoundedCost"
+   ]
+  }
+ ],
+ "notEstablished": [
+  {
+   "property": "A professional cryptographic and smart-contract audit",
+   "status": "unestablished",
+   "note": "None has been performed. Needed before production use."
+  },
+  {
+   "property": "The ML-DSA path under adversarial input to the real pqcVerify precompile",
+   "status": "unestablished",
+   "note": "Mocked in the review. The live runs exercise it only with the signatures they sent."
+  },
+  {
+   "property": "A full H25 key end to end",
+   "status": "unestablished",
+   "note": "H25 is checked at its last leaf with a random authentication path only."
+  },
+  {
+   "property": "Protection if the hash family itself fails",
+   "status": "unsupported",
+   "note": "A SHA-256 break or an LMS verifier defect affects every deployment's recovery root. Users can still withdraw what they own."
+  },
+  {
+   "property": "Stopping the holder of a stolen recovery key",
+   "status": "unsupported",
+   "note": "Finding R3. Watchers see the takeover; the owner cannot block it."
+  }
+ ],
+ "source": "docs/AUDIT.md#separate-review-of-the-verifier-and-contracts-2026-12-02"
+}

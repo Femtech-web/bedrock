@@ -190,7 +190,7 @@
   },
   {
    "title": "Recovery-root compromise.",
-   "body": "The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. The delay is not a response window: retiring the primary and rotating the recovery key fit in one transaction, after which the owner's copy of the key matches nothing (`test_stolenRecoveryKey_lockoutTakesOneTransaction`). Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](https://github.com/Femtech-web/bedrock/blob/main/docs/signer-state.md).",
+   "body": "The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. The delay is not a response window: retiring the primary and rotating the recovery key fit in one transaction, after which the owner's copy of the key matches nothing (`test_stolenRecoveryKey_lockoutTakesOneTransaction`). Recommended safeguards, and the k-of-n recovery root planned for the next version, are in [AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md#reassessment-of-the-findings). Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](https://github.com/Femtech-web/bedrock/blob/main/docs/signer-state.md).",
    "items": []
   },
   {

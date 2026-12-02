@@ -46,7 +46,7 @@ export default function DrillPage() {
         {CAST.map((c) => (
           <div key={c.role} className="bg-card p-5">
             <p className="flex items-center justify-between">
-              <span className="font-serif text-[1.2rem] capitalize">{c.role}</span>
+              <span className="font-display text-[1.2rem] capitalize">{c.role}</span>
               <Address address={deployment.roles[c.role as keyof typeof deployment.roles]} className="text-[0.72rem] text-muted" />
             </p>
             <p className="mt-2 text-[0.88rem] leading-relaxed text-muted">{c.about}</p>

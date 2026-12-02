@@ -57,7 +57,7 @@ export default function ComparePage() {
         {SCENARIOS.map((s) => (
           <div key={s.id} className="border-t-2 border-mldsa/70 pt-4">
             <p className="font-mono text-[0.75rem] text-mldsa">{s.id}</p>
-            <h2 className="mt-1.5 font-serif text-[1.2rem]">{s.title}</h2>
+            <h2 className="mt-1.5 font-display text-[1.2rem]">{s.title}</h2>
             <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">{ABOUT[s.id]}</p>
           </div>
         ))}
@@ -77,14 +77,14 @@ export default function ComparePage() {
         <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
           {READINGS.map((r, i) => (
             <div key={i} className={`border-l-2 pl-6 ${i === READINGS.length - 1 ? "border-lms" : "border-rule"}`}>
-              <h3 className="font-serif text-[1.3rem] leading-snug">{r.who}</h3>
+              <h3 className="font-display text-[1.3rem] leading-snug">{r.who}</h3>
               <p className="mt-2 text-[0.97rem] leading-relaxed text-muted">{r.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-24">
+      <section id="exposure" className="mt-24 scroll-mt-28">
         <SectionHead kicker="Live on diana · repeated across periods" title="A period limit refills. A cap does not.">
           <p>
             The table above runs once. Here, a stolen key keeps coming back, and nobody responds. Two vaults, identical except for the cap, share one

@@ -7,6 +7,7 @@ import {BedrockVault} from "../../src/examples/BedrockVault.sol";
 import {IERC7913SignatureVerifier} from "../../src/interfaces/IERC7913SignatureVerifier.sol";
 import {BedrockFixture} from "../utils/BedrockFixture.sol";
 import {LMSTestSigner} from "../utils/LMSTestSigner.sol";
+import {MockPrimaryVerifier} from "../utils/Mocks.sol";
 import {AtomicLockout, HostileVerifier, ReentrantReceiver, RevertingReceiver} from "./ReviewHelpers.sol";
 
 /// Reads the vault's treasury from inside every callback it receives.
@@ -77,6 +78,24 @@ contract SecurityReviewTest is BedrockFixture {
         vault.payout(bob, 1 ether, p);
         g -= gasleft();
         assertLt(g, 1_000_000, "256 KiB of returndata is paid for, then refused");
+
+        // The recovery root replaces the verifier without calling it, and the successor pays at once.
+        MockPrimaryVerifier honest = new MockPrimaryVerifier();
+        bytes memory successorKey = abi.encodePacked(keccak256("successor"));
+        bytes32 reason = "verifier-floods";
+        IBedrock.Authorization memory r =
+            _recovery(vault.incidentAction(address(honest), keccak256(successorKey), reason));
+        vm.expectCall(address(verifier), abi.encodeWithSelector(IERC7913SignatureVerifier.verify.selector), 0);
+        vault.declareIncident(address(honest), keccak256(successorKey), reason, r);
+        IBedrock.Authorization memory s;
+        s.deadline = uint64(block.timestamp + 1 hours);
+        s.primaryKey = successorKey;
+        s.primarySignature = honest.sign(
+            successorKey,
+            vault.authorizationDigest(IBedrock.Signers.Primary, vault.payoutAction(bob, 1 ether), s.deadline)
+        );
+        vault.payout(bob, 1 ether, s);
+        assertEq(bob.balance, 1 ether);
     }
 
     // --- Re-entry through each function that sends QOR ----------------------

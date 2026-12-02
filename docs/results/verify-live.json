@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T12:49:51+00:00",
+  "checkedAt": "2026-12-02T14:12:08+00:00",
   "rpc": "https://evm-testnet.qore.host",
-  "latestBlock": 11147360,
+  "latestBlock": 11150736,
   "passed": 109,
   "failed": 0,
   "checks": [

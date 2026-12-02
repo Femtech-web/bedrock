@@ -18,7 +18,7 @@ export function SiteFooter() {
         <div className="max-w-md">
           <div className="flex items-center gap-2.5">
             <Mark className="h-5 w-5" />
-            <span className="font-serif text-lg">Bedrock</span>
+            <span className="font-display text-lg">Bedrock</span>
           </div>
           <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">
             Application-level cryptographic continuity for QoreChain. Built for the Build Before Q-Day fest.

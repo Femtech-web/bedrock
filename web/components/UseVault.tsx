@@ -159,7 +159,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
           )}
           {wallet && !account && (
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <button type="button" onClick={connect} className="rounded-full bg-ink px-5 py-2.5 text-[0.95rem] font-medium text-paper hover:bg-ink-2">
+              <button type="button" onClick={connect} className="rounded-md bg-brand px-5 py-2.5 text-[0.95rem] font-medium text-paper hover:bg-ink-2">
                 Connect QoreX
               </button>
               <span className="text-[0.88rem] text-muted">Switch QoreX to testnet (diana) first.</span>
@@ -204,7 +204,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                 type="button"
                 disabled={!ready || wei <= 0n}
                 onClick={() => send(`deposit ${amount} QOR`, encodeFunctionData({ abi: VAULT_ABI, functionName: "deposit" }), wei)}
-                className="rounded-full bg-ink px-4 py-2 text-[0.9rem] font-medium text-paper hover:bg-ink-2 disabled:opacity-40"
+                className="rounded-md bg-brand px-4 py-2 text-[0.9rem] font-medium text-paper hover:bg-[#8fe6cf] disabled:opacity-40"
               >
                 Deposit
               </button>
@@ -249,7 +249,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                           type="button"
                           disabled={!ready}
                           onClick={() => send(`claim withdrawal #${w.id}`, encodeFunctionData({ abi: VAULT_ABI, functionName: "claimWithdrawal", args: [BigInt(w.id)] }))}
-                          className="rounded-full bg-ink px-3 py-1 text-[0.82rem] font-medium text-paper hover:bg-ink-2 disabled:opacity-40"
+                          className="rounded-md bg-brand px-3 py-1 text-[0.82rem] font-medium text-paper hover:bg-[#8fe6cf] disabled:opacity-40"
                         >
                           Claim
                         </button>
@@ -298,15 +298,15 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
             <dl className="mt-4 grid grid-cols-3 gap-4">
               <div>
                 <dt className="text-[0.78rem] text-muted">mode</dt>
-                <dd className="font-serif text-[1.3rem] text-lms">{MODE[chain.mode] ?? chain.mode}</dd>
+                <dd className="font-display text-[1.3rem] text-lms">{MODE[chain.mode] ?? chain.mode}</dd>
               </div>
               <div>
                 <dt className="text-[0.78rem] text-muted">epoch</dt>
-                <dd className="num font-serif text-[1.3rem]">{String(chain.epoch)}</dd>
+                <dd className="num font-display text-[1.3rem]">{String(chain.epoch)}</dd>
               </div>
               <div>
                 <dt className="text-[0.78rem] text-muted">deposits</dt>
-                <dd className="num font-serif text-[1.3rem] whitespace-nowrap">
+                <dd className="num font-display text-[1.3rem] whitespace-nowrap">
                   {qor(chain.deposits)} <span className="font-sans text-[0.75rem] text-muted">QOR</span>
                 </dd>
               </div>

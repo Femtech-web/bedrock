@@ -8,6 +8,7 @@ import { createBedrock, type Signatures } from "./client.js";
 import { reason } from "./digest.js";
 import { checkReceipts, recordedTransactions } from "./evidence.js";
 import { checkInstruction, type Instruction } from "./instruction.js";
+import { inspectContinuity } from "./report.js";
 import { type Operation, type SignerName } from "./types.js";
 import { createVault } from "./vault.js";
 
@@ -26,6 +27,9 @@ const USAGE = `bedrock-continuity <command> [options]
              v is hex or @file; @file may be bedrock-lms JSON output (publicKey / signature)
              the sending account's key is read from BEDROCK_SUBMITTER_KEY, never from a flag
   receipts <results.json>                       re-read every recorded transaction in a results file
+  report   <contract> [--evidence <results.json>]...
+                                                what can be established about its continuity, and how:
+                                                read, recognized, evidence, unknown or unsupported; never a score
 
   --rpc <url>   default https://evm-testnet.qore.host (diana), or BEDROCK_RPC
   --json        machine-readable output`;
@@ -54,6 +58,7 @@ const { values: o, positionals: pos } = parseArgs({
     "recovery-key": { type: "string" },
     "recovery-signature": { type: "string" },
     "dry-run": { type: "boolean" },
+    evidence: { type: "string", multiple: true },
     help: { type: "boolean", short: "h" },
   },
 });
@@ -176,6 +181,18 @@ async function main() {
     const r = await b.submit(ins, sigs, wallet);
     if (!r.ok) fail(`${r.stage}: ${r.message}${r.hash ? ` (${r.hash})` : ""}`);
     return print(`sent ${r.ok && r.hash} · block ${r.ok && r.blockNumber} · gas ${r.ok && r.gasUsed}`, r);
+  }
+
+  if (cmd === "report") {
+    const evidence = (o.evidence ?? []).map((f) => ({ name: f, json: JSON.parse(readFileSync(f, "utf8")) as unknown }));
+    const r = await inspectContinuity(c, getAddress(need(a1, "contract address")), { evidence });
+    const width = Math.max(...r.properties.map((p) => p.property.length));
+    const lines = [
+      `${r.address} on chain ${r.chainId} at block ${r.block}${r.recognizedAs ? ` · ${r.recognizedAs}` : ""}`,
+      "",
+      ...r.properties.map((p) => `${p.basis.toUpperCase().padEnd(11)} ${p.property.padEnd(width)}  ${p.value}${p.detail ? `\n${" ".repeat(13 + width)}${p.detail}` : ""}`),
+    ];
+    return print(lines.join("\n"), r);
   }
 
   if (cmd === "receipts") {

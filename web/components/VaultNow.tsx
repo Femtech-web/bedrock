@@ -56,7 +56,7 @@ export function VaultNow({ vault }: { vault: string }) {
             {items.map(([k, v]) => (
               <div key={k}>
                 <dt className="text-[0.78rem] text-muted">{k}</dt>
-                <dd className={`num mt-0.5 font-serif text-[1.25rem] leading-tight whitespace-nowrap ${k === "mode" ? "text-lms" : "text-ink"}`}>{v}</dd>
+                <dd className={`num mt-0.5 font-display text-[1.25rem] leading-tight whitespace-nowrap ${k === "mode" ? "text-lms" : "text-ink"}`}>{v}</dd>
               </div>
             ))}
           </dl>

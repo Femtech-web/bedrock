@@ -6,13 +6,13 @@ import { REPO } from "@/lib/site";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper/85 backdrop-blur-md">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded focus:bg-ink focus:px-3 focus:py-1 focus:text-paper">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded focus:bg-brand focus:px-3 focus:py-1 focus:text-paper">
         Skip to content
       </a>
       <div className="shell flex h-16 items-center gap-6">
         <a href="/" className="flex items-center gap-2.5" aria-label="Bedrock, home">
           <Mark />
-          <span className="font-serif text-[1.35rem] leading-none tracking-tight">Bedrock</span>
+          <span className="font-display text-[1.2rem] leading-none font-semibold tracking-[-0.01em] [font-stretch:112%]">Bedrock</span>
         </a>
         <nav aria-label="Main" className="hidden flex-1 lg:block">
           <NavLinks />
@@ -29,7 +29,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <nav aria-label="Main" className="shell overflow-x-auto pb-2.5 lg:hidden">
+      <nav aria-label="Main" className="shell overflow-x-auto pb-2.5 [scrollbar-width:none] [mask-image:linear-gradient(90deg,black_82%,transparent)] lg:hidden">
         <NavLinks />
       </nav>
     </header>

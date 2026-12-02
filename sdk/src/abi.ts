@@ -2937,3 +2937,85 @@ export const bedrockVaultAbi = [
     "inputs": []
   }
 ] as const;
+
+/** The published contracts' runtime code with immutables zeroed (sha256), for recognizing unmodified deployments. */
+export const knownCode = [
+  {
+    "contract": "BedrockVault",
+    "version": "bedrock-core/0.1.0",
+    "size": 20078,
+    "immutables": [
+      [
+        1023,
+        32
+      ],
+      [
+        1730,
+        32
+      ],
+      [
+        2702,
+        32
+      ],
+      [
+        3695,
+        32
+      ],
+      [
+        7630,
+        32
+      ],
+      [
+        9878,
+        32
+      ],
+      [
+        10623,
+        32
+      ]
+    ],
+    "sha256": "0x8943e71bb2866c47886220f8a457382a5fed539225c0e8252b27ba38f87f6d09"
+  },
+  {
+    "contract": "BedrockDirectory",
+    "version": "bedrock-core/0.1.0",
+    "size": 13112,
+    "immutables": [
+      [
+        1372,
+        32
+      ],
+      [
+        1411,
+        32
+      ],
+      [
+        3926,
+        32
+      ],
+      [
+        4814,
+        32
+      ],
+      [
+        5559,
+        32
+      ]
+    ],
+    "sha256": "0xf9b456d5cf75de986f835a485c6f9c4eb6a57fa544822fb092e07e025133bca1"
+  },
+  {
+    "contract": "MLDSAVerifier",
+    "version": "ML-DSA-87 via pqcVerify",
+    "size": 1064,
+    "immutables": [],
+    "sha256": "0x2ab42c7d0f68762116a45fba6fbb0abb5503685ebbff79353db22326d205b4ec"
+  },
+  {
+    "contract": "LMSVerifier",
+    "version": "LMS (RFC 8554)",
+    "size": 2429,
+    "immutables": [],
+    "sha256": "0xa9322d3de7ae1fd07439e57625649f35e6d908e9c68240a90aed4c95cd295d0d"
+  }
+] as const;

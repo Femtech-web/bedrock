@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { createPublicClient, http, type Address, type Hex, type PublicClient } from "viem";
-import { checkReceipts, createVault, diana, explain, recordedTransactions } from "../src/index.js";
+import { checkReceipts, createVault, diana, explain, inspectContinuity, recordedTransactions } from "../src/index.js";
 
 const ROOT = resolve(import.meta.dirname, "../..");
 const json = (p: string) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -42,4 +42,19 @@ test("challenge vault C refuses its published primary key before verification", 
   } catch (e) {
     assert.equal(explain(e)?.name, "PrimaryUnavailable");
   }
+});
+
+test("report recognizes the drill vault, re-reads its evidence, and establishes nothing about other code", async () => {
+  const r = await inspectContinuity(client, drill.vault as Address, { evidence: [{ name: "g3-live-drill.json", json: drill }] });
+  const basis = Object.fromEntries(r.properties.map((p) => [p.property, p.basis]));
+  assert.equal(r.recognizedAs, "BedrockVault (bedrock-core/0.1.0)");
+  assert.equal(basis["code"], "recognized");
+  assert.equal(basis["family diversity"], "recognized");
+  assert.equal(basis["evidence g3-live-drill.json"], "evidence");
+  assert.equal(basis["recovery if the hash family fails"], "unsupported");
+
+  const a = await inspectContinuity(client, challenge.A as Address);
+  assert.deepEqual(a.properties.map((p) => [p.property, p.basis]), [["Bedrock interface", "unknown"]]);
+  const none = await inspectContinuity(client, drill.relayer as Address);
+  assert.deepEqual(none.properties.map((p) => p.basis), ["unknown"]);
 });

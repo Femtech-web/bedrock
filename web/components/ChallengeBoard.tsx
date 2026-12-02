@@ -6,7 +6,7 @@ import { int, qor, short } from "@/lib/format";
 import { addressUrl } from "@/lib/site";
 
 type Key = "A" | "B" | "C";
-type Live = { balances: Record<Key, bigint>; mode: number; epoch: bigint; block: number };
+type Live = { balances: Record<Key, bigint>; mode: number; epoch: bigint; recoveryAvailable: bigint; block: number };
 
 const DESIGN: Record<Key, { name: string; keys: string; families: ("mldsa" | "lms")[] }> = {
   A: { name: "Single ML-DSA key", keys: "its only key is published", families: ["mldsa"] },
@@ -28,6 +28,7 @@ export function useChallenge(vaults: Record<Key, string>) {
           viewCall(vaults.C, "mode"),
           viewCall(vaults.C, "epoch"),
           { method: "eth_blockNumber", params: [] },
+          viewCall(vaults.C, "available", [2]),
         ]);
         if (r.some((x) => x.error)) throw new Error("read failed");
         if (!alive) return;
@@ -36,6 +37,7 @@ export function useChallenge(vaults: Record<Key, string>) {
           mode: Number(decodeView("mode", r[3].result)),
           epoch: decodeView("epoch", r[4].result),
           block: Number(r[5].result),
+          recoveryAvailable: decodeView("available", r[6].result),
         });
         setFailed(false);
       } catch {
@@ -133,7 +135,7 @@ export function ChallengeBoard({
                     </p>
                   </div>
                   <p className="shrink-0 text-right">
-                    <span className={`num font-serif text-[1.5rem] leading-none ${h === 0n ? "text-loss" : "text-ink"}`}>{h === null ? "—" : qor(h)}</span>
+                    <span className={`num font-display text-[1.5rem] leading-none ${h === 0n ? "text-loss" : "text-ink"}`}>{h === null ? "—" : qor(h)}</span>
                     <span className="num text-[0.8rem] text-muted"> / {qor(funded)} QOR</span>
                   </p>
                 </div>
@@ -162,16 +164,27 @@ export function ChallengeBoard({
                 <span className="font-mono text-[0.78rem] text-muted">Vault {k}</span>
                 <Dots families={DESIGN[k].families} />
               </div>
-              <h3 className="mt-3 font-serif text-[1.3rem] leading-snug">{DESIGN[k].name}</h3>
+              <h3 className="mt-3 font-display text-[1.3rem] leading-snug">{DESIGN[k].name}</h3>
               <p className="mt-1 text-[0.88rem] text-muted">{DESIGN[k].keys}</p>
               <div className="mt-6 flex items-baseline gap-1.5">
-                <span className={`num font-serif text-[2.6rem] leading-none ${h === 0n ? "text-loss" : "text-ink"}`}>{h === null ? "—" : qor(h)}</span>
+                <span className={`num font-display text-[2.6rem] leading-none ${h === 0n ? "text-loss" : "text-ink"}`}>{h === null ? "—" : qor(h)}</span>
                 <span className="num text-[0.9rem] text-muted">/ {qor(funded)} QOR</span>
               </div>
               <div className="mt-4">
                 <Bar funded={funded} held={h} loading={loading} />
               </div>
               <p className={`mt-3 font-mono text-[0.72rem] tracking-wide uppercase ${isC ? "text-ok" : "text-loss"}`}>{status(k)}</p>
+              {isC && (
+                <p className="mt-2 text-[0.82rem] text-muted">
+                  {live ? (
+                    <>
+                      ML-DSA root retired · LMS root may still commit <span className="num text-ink-2">{qor(live.recoveryAvailable)} QOR</span> now (period and cap)
+                    </>
+                  ) : (
+                    "remaining allowance: unavailable until diana answers"
+                  )}
+                </p>
+              )}
               <a href={addressUrl(vaults[k])} target="_blank" rel="noreferrer" title={vaults[k]} className="link mt-auto pt-5 font-mono text-[0.75rem] text-muted">
                 {short(vaults[k], 10, 8)} on the explorer
               </a>

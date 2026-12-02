@@ -15,6 +15,7 @@ Every file here is produced by a command in this repository. Local and live resu
 | `windows-live.json` | **live, diana** (read-only) | `pnpm window history` | every role's ML-DSA-87 key registration and EVM window, read from the chain's transaction index, with each scoped window's targets named |
 | `pqcverify-empty-message.json` | **live, diana** (read-only) | `pnpm empty-message` | Rivet's empty-message finding replayed by `eth_call` at blocks 10,654,790 and 10,654,810 and the latest block, with a positive and a negative control |
 | `mutants.json` | local (Foundry) | `make mutants` | three deliberate defects, each applied alone; which tests catch it |
+| `review-2026-12-02.json` | local (Foundry, Halmos, solc CHC) | see each entry's `command` | the separate AI-assisted review: every check with its status, outcome and bound, findings R1–R4 with decisions, and what it did not establish. Not an audit |
 | `verify-live.json` | **live, diana** (read-only) | `make verify-live` | every transaction recorded here and every one the docs cite, re-read from the chain: status, gas and block; the docs' gas figures; the challenge vaults' balances, mode, and a primary signature refused now |
 
 Conventions:

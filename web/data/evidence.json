@@ -1,5 +1,5 @@
 {
- "tests": 111,
+ "tests": 112,
  "invariants": [
   "8",
   "1,920"
@@ -9,7 +9,7 @@
   "total": 371
  },
  "mutants": {
-  "ranAt": "2026-12-02T08:10:17+00:00",
+  "ranAt": "2026-12-02T13:33:38+00:00",
   "caught": 3,
   "total": 3,
   "list": [
@@ -17,28 +17,28 @@
     "mutant": "recovery root not charged",
     "file": "src/core/BedrockCore.sol",
     "failing": 9,
-    "suite": "66 tests passed, 9 failed"
+    "suite": "103 tests passed, 9 failed"
    },
    {
     "mutant": "withdrawal paid to the caller",
     "file": "src/examples/BedrockVault.sol",
-    "failing": 11,
-    "suite": "64 tests passed, 11 failed"
+    "failing": 15,
+    "suite": "97 tests passed, 15 failed"
    },
    {
     "mutant": "voided obligations stay binding",
     "file": "src/core/BedrockCore.sol",
     "failing": 3,
-    "suite": "72 tests passed, 3 failed"
+    "suite": "109 tests passed, 3 failed"
    }
   ]
  },
  "drill": "13/13 checks passed",
  "verifyLive": {
-  "checkedAt": "2026-12-02T12:49:51+00:00",
+  "checkedAt": "2026-12-02T14:12:08+00:00",
   "passed": 109,
   "failed": 0,
-  "latestBlock": 11147360
+  "latestBlock": 11150736
  },
  "gas": {
   "lmsLocal": {

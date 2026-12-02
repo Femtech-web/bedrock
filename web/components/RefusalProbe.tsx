@@ -43,7 +43,7 @@ export function RefusalProbe({ vault, primaryKey }: { vault: string; primaryKey:
           type="button"
           onClick={run}
           disabled={busy}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[0.95rem] font-medium text-paper transition-colors hover:bg-ink-2 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-2.5 text-[0.95rem] font-medium text-paper transition-colors hover:bg-[#8fe6cf] disabled:opacity-60"
         >
           {busy && <span className="h-3.5 w-3.5 animate-[spin_0.8s_linear_infinite] rounded-full border-2 border-paper/40 border-t-paper" aria-hidden="true" />}
           {busy ? "Asking diana…" : result ? "Ask again" : "Ask vault C to pay"}

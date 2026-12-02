@@ -4,11 +4,13 @@ import drill from "@/data/drill.json";
 import deployment from "@/data/deployment.json";
 import docs from "@/data/docs.json";
 import evidence from "@/data/evidence.json";
+import exposure from "@/data/exposure.json";
 import { ChallengeBoard } from "@/components/ChallengeBoard";
+import { ContinuityHero } from "@/components/ContinuityHero";
 import { Matrix } from "@/components/Matrix";
 import { Md } from "@/components/Md";
 import { Strata } from "@/components/Strata";
-import { Button, Command, Family, Kicker, SectionHead, Source } from "@/components/ui";
+import { Button, Command, Ext, Family, Kicker, SectionHead, Source, Status } from "@/components/ui";
 import { int, qor } from "@/lib/format";
 import { source } from "@/lib/site";
 
@@ -21,83 +23,176 @@ const FAILURES = [
   { id: "O", title: "The verifier fails", body: "The verifier rejects valid signatures. Nothing is stolen, but nothing signed with ML-DSA goes through." },
 ];
 
+const DRILL_BEATS = [
+  ["bg-loss", "the attacker queued a 0.1 QOR obligation and an allowance to itself"],
+  ["bg-lms", "an LMS-signed incident retired the ML-DSA root; the obligation became void and the allowance unusable"],
+  ["bg-ok", "the user\u2019s pending withdrawal and the pre-incident obligation paid out"],
+];
+
+/** Cumulative QOR taken from P (period limit only) and B (period limit and cap), per period of the recorded run. */
+function CapChart() {
+  const periods = exposure.periods;
+  const cum = (k: "P" | "B") => periods.reduce<number[]>((a, p) => [...a, (a.at(-1) ?? 0) + p[k]], []);
+  const p = cum("P");
+  const b = cum("B");
+  const max = Math.max(...p);
+  const cap = Number(exposure.cap) / 1e18;
+  const W = 260, H = 150, L = 8, R = 52, T = 14, B = 22;
+  const x = (i: number) => L + (i * (W - L - R)) / (periods.length - 1);
+  const y = (v: number) => T + (1 - v / max) * (H - T - B);
+  const line = (vs: number[]) => vs.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join(" ");
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="block w-full self-center font-mono" role="img" aria-label={`Cumulative QOR taken. P, period limit only: ${p.map((v) => v.toFixed(2)).join(", ")}. B, with a ${cap} QOR cap: ${b.map((v) => v.toFixed(2)).join(", ")}, then refused.`}>
+      <text x={L} y="9" fontSize="8.5" fill="var(--muted)">cumulative QOR taken, by period</text>
+      <line x1={L} x2={W - R + 6} y1={y(0)} y2={y(0)} stroke="var(--rule)" strokeWidth="1" />
+      <line x1={L} x2={W - R + 6} y1={y(cap)} y2={y(cap)} stroke="var(--ink-2)" strokeDasharray="3 3" strokeWidth="1" opacity="0.6" />
+      <text x={L} y={y(cap) - 4} fontSize="8.5" fill="var(--muted)">cap {cap}</text>
+      <path d={line(p)} fill="none" stroke="var(--loss)" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d={line(b)} fill="none" stroke="var(--ok)" strokeWidth="1.8" strokeLinejoin="round" />
+      {p.map((v, i) => <circle key={`p${i}`} cx={x(i)} cy={y(v)} r="2.4" fill="var(--loss)" />)}
+      {b.map((v, i) => periods[i].refusedB ? <path key={`b${i}`} d={`M${x(i) - 3} ${y(v) - 3}l6 6M${x(i) + 3} ${y(v) - 3}l-6 6`} stroke="var(--ok)" strokeWidth="1.4" /> : <circle key={`b${i}`} cx={x(i)} cy={y(v)} r="2.4" fill="var(--ok)" />)}
+      <text x={W - R + 8} y={y(p.at(-1)!) + 3} fontSize="9" fill="var(--loss)">P {p.at(-1)!.toFixed(2)}</text>
+      <text x={W - R + 8} y={y(b.at(-1)!) + 12} fontSize="9" fill="var(--ok)">B {b.at(-1)!.toFixed(2)}</text>
+      {periods.map((q, i) => <text key={q.period} x={x(i)} y={H - 6} textAnchor="middle" fontSize="8.5" fill="var(--idle)">{q.period}</text>)}
+    </svg>
+  );
+}
+
 const PATHS = [
-  { who: "Using it", title: "Deposit and withdraw after the daily key is retired", body: "The drill vault, live, with QoreX on testnet.", href: "/use" },
-  { who: "Judging it", title: "Re-check every live claim in your browser", body: `${evidence.verifyLive.passed + evidence.verifyLive.failed} checks against diana, nothing sent. A three-minute path is in the README.`, href: "/verify" },
-  { who: "Building on it", title: "Install the contracts and the SDK", body: "forge install or npm install bedrock-continuity; prepare, check offline, submit, watch.", href: source("sdk/README.md") },
-  { who: "Reviewing the cryptography", title: "The LMS verifier, its vectors and its limits", body: `RFC 8554 test cases, ${evidence.lmsgo.agree} / ${evidence.lmsgo.total} verdicts agreeing with lms-go, the signer's state model and its review.`, href: source("docs/paper.md") },
-  { who: "Trying to break it", title: "The public challenge and its rules", body: "Published ML-DSA keys, what counts as a counterexample, how to report one.", href: "/challenge" },
-  { who: "QoreChain engineers", title: "Native signature-family diversity", body: "What the chain could add so recovery need not depend on one family.", href: source("docs/native-diversity-proposal.md") },
+  { n: "01", title: "Try the live challenge", body: "Published ML-DSA keys, three vaults, one still holding.", href: "/challenge" },
+  { n: "02", title: "Verify the evidence", body: "Re-read every live claim from diana in your browser.", href: "/verify" },
+  { n: "03", title: "Build with Bedrock", body: "Contracts, a typed SDK, a CLI and Bedrock Check, from source.", href: "/build" },
+  { n: "04", title: "Research and threat model", body: "The invariant, the paper and what it does not claim.", href: "/how" },
 ];
 
 export default function Home() {
   const [quoteA, quoteB] = docs.quote.replace(/-/g, "\u2011").split(". ");
   return (
     <>
-      <section className="shell grid gap-12 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.12fr_1fr] lg:gap-16 lg:pb-20">
-        <div>
-          <Kicker className="rise">Built on QoreChain · Post-quantum dApp</Kicker>
-          <h1 className="rise mt-5 text-[2.45rem] leading-[1.04] sm:text-[3.4rem] lg:text-[3.85rem]" style={{ ["--d" as string]: "60ms" }}>
-            Digital ownership should outlive the cryptography that protects it.
-          </h1>
-          <p className="rise mt-6 max-w-xl text-[1.2rem] leading-relaxed text-ink" style={{ ["--d" as string]: "110ms" }}>
-            Bedrock lets a blockchain application keep its users&rsquo; rights and keep operating when its main signing authority can no longer be
-            trusted.
-          </p>
-          <p className="rise mt-5 max-w-xl font-serif text-[1.35rem] leading-snug text-muted" style={{ ["--d" as string]: "150ms" }}>
-            {quoteA}. {quoteB.replace(/diversity\.?$/, "")}
-            <em className="text-lms">diversity</em>.
-          </p>
-          <p className="rise mt-5 max-w-xl text-[1rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "190ms" }}>
-            A Bedrock contract on QoreChain has two authority roots from independent signature families: ML-DSA-87 through{" "}
-            <code className="inline-code">pqcVerify</code> for daily use, and an RFC 8554 hash-based LMS key, kept offline, for recovery. If the ML-DSA
-            keys or their verifier fail, the LMS root retires them. The contract keeps operating, and users&rsquo; balances, withdrawal requests and
-            matured obligations stay intact.
-          </p>
-          <div className="rise mt-6 flex flex-wrap gap-2" style={{ ["--d" as string]: "230ms" }}>
-            <Family family="mldsa">ML-DSA-87 · daily use</Family>
-            <Family family="lms">LMS · RFC 8554 · recovery</Family>
+      <section className="relative overflow-hidden">
+        <div className="contours pointer-events-none absolute inset-0 [mask-image:linear-gradient(180deg,black,transparent_85%)]" aria-hidden="true" />
+        <div className="shell relative grid grid-cols-1 gap-12 pt-12 pb-14 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-16">
+          <div className="flex flex-col">
+            <Kicker className="rise">
+              <span className="eyebrow-rule mr-3 text-brand" aria-hidden="true" />
+              Built on QoreChain · Post-quantum dApp
+            </Kicker>
+            <h1 className="rise mt-5 text-[2.4rem] leading-[1.03] sm:text-[3.3rem] lg:text-[3.6rem]" style={{ ["--d" as string]: "60ms" }}>
+              Digital ownership should outlive the cryptography that protects it.
+            </h1>
+            <p className="rise mt-6 max-w-xl text-[1.15rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "110ms" }}>
+              Bedrock gives a QoreChain contract two authority roots from independent signature families. When the daily ML-DSA-87 root can no longer
+              be trusted, an offline hash-based LMS root retires it. The contract keeps operating, and users keep everything they own.
+            </p>
+            <p className="rise mt-6 max-w-xl border-l-2 border-lms/70 pl-4 font-serif text-[1.3rem] leading-snug text-ink" style={{ ["--d" as string]: "150ms" }}>
+              {quoteA}. {quoteB.replace(/diversity\.?$/, "")}
+              <em className="text-lms">diversity</em>.
+            </p>
+            <nav aria-label="Start here" className="rise mt-9" style={{ ["--d" as string]: "200ms" }}>
+              <ul className="grid grid-cols-1 border-t border-rule sm:grid-cols-2">
+                {PATHS.map((p, i) => (
+                  <li key={p.n} className={`border-b border-rule ${i % 2 === 0 ? "sm:border-r sm:pr-5" : "sm:pl-5"}`}>
+                    <a href={p.href} className="group flex items-start gap-3 py-4">
+                      <span className="pt-[3px] font-mono text-[0.7rem] text-brand">{p.n}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center justify-between gap-2 text-[1rem] font-medium text-ink">
+                          {p.title}
+                          <span aria-hidden="true" className="text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand">→</span>
+                        </span>
+                        <span className="mt-0.5 block text-[0.85rem] leading-snug text-muted">{p.body}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
-          <div className="rise mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: "260ms" }}>
-            <Button href="/challenge">See the live challenge</Button>
-            <Button href="/verify" variant="ghost">
-              Check every claim
-            </Button>
+          <div className="rise lg:pt-2" style={{ ["--d" as string]: "260ms" }}>
+            <ContinuityHero />
           </div>
         </div>
-
-        <aside className="rise panel self-start p-6 sm:p-7" style={{ ["--d" as string]: "320ms" }} aria-labelledby="challenge-title">
-          <Kicker>The open challenge · diana testnet</Kicker>
-          <h2 id="challenge-title" className="mt-3 text-[1.45rem] leading-snug">
-            Every ML-DSA secret key of these three vaults is published.
-          </h2>
-          <p className="mt-2 text-[0.92rem] leading-relaxed text-muted">
-            Anyone can sign as their ML-DSA keys. A and B were emptied. Bedrock paid out only its budget, then its LMS root retired the published key.
-          </p>
-          <div className="mt-6">
-            <ChallengeBoard vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} />
-          </div>
-          <a href="/challenge" className="link mt-5 inline-block text-[0.9rem]">
-            How the first attempt went, and how to try it →
-          </a>
-        </aside>
       </section>
 
-      <section className="shell pb-16" aria-labelledby="paths-title">
-        <h2 id="paths-title" className="kicker">
-          Start where you are
-        </h2>
-        <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-          {PATHS.map((p) => (
-            <li key={p.who} className="bg-card">
-              <a href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="group block h-full p-5 hover:bg-sunk/60">
-                <p className="font-mono text-[0.72rem] text-lms">{p.who}</p>
-                <p className="mt-1.5 text-[1rem] text-ink group-hover:underline">{p.title}</p>
-                <p className="mt-1 text-[0.86rem] leading-relaxed text-muted">{p.body}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section className="border-y border-rule bg-sunk/60" aria-labelledby="proof-title">
+        <div className="shell py-12 sm:py-14">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h2 id="proof-title" className="kicker">
+              <span className="text-brand">Not an illustration</span> · the same mechanism on diana testnet
+            </h2>
+            <a href="/verify" className="link text-[0.85rem] text-ink-2">
+              Re-check all of it →
+            </a>
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.1fr]">
+            <article className="panel p-5 sm:p-6" aria-labelledby="proof-challenge">
+              <Status kind="live" />
+              <h3 id="proof-challenge" className="mt-3 font-sans text-[1rem] font-semibold tracking-normal">
+                Live compromise: the ML-DSA keys are public
+              </h3>
+              <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">
+                Anyone can sign as these vaults&rsquo; ML-DSA keys. A and B were emptied. Bedrock paid out its budget, then its LMS root retired the key.
+              </p>
+              <div className="mt-5">
+                <ChallengeBoard vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} />
+              </div>
+            </article>
+
+            <div className="grid gap-4">
+              <article className="panel grid grid-cols-1 gap-x-6 gap-y-2 p-5 sm:grid-cols-[1fr_1.05fr] sm:p-6" aria-labelledby="proof-cap">
+                <div className="flex flex-col">
+                  <Status kind="onchain" />
+                  <h3 id="proof-cap" className="mt-3 font-sans text-[1rem] font-semibold tracking-normal">
+                    Exposure guarantee
+                  </h3>
+                  <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">
+                    One copied key, five periods, nobody responding. A period limit alone kept paying out; the cumulative cap stopped at{" "}
+                    {qor(exposure.cap)} QOR and refused the rest.
+                  </p>
+                  <p className="mt-auto pt-4 font-mono text-[0.7rem] text-muted">
+                    recorded {exposure.ranAt.slice(0, 10)} ·{" "}
+                    <a href="/compare#exposure" className="link">
+                      ledger
+                    </a>
+                  </p>
+                </div>
+                <CapChart />
+              </article>
+
+              <article className="panel flex flex-col p-5 sm:p-6" aria-labelledby="proof-drill">
+                <Status kind="onchain" />
+                <h3 id="proof-drill" className="mt-3 font-sans text-[1rem] font-semibold tracking-normal">
+                  Recovery drill
+                </h3>
+                <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">An attacker held the ML-DSA key. An unrelated relayer delivered the LMS-signed incident.</p>
+                <ol className="mt-4 space-y-2 text-[0.86rem]">
+                  {DRILL_BEATS.map(([tone, text]) => (
+                    <li key={text} className="flex gap-2.5">
+                      <span aria-hidden="true" className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${tone}`} />
+                      <span className="text-ink-2">{text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-auto pt-4 font-mono text-[0.7rem] text-muted">
+                  recorded {drill.ranAt.slice(0, 10)} · {evidence.drill.replace(" passed", "")} · {drill.transactions.length} transactions ·{" "}
+                  <a href="/drill" className="link">
+                    timeline
+                  </a>
+                </p>
+              </article>
+            </div>
+          </div>
+          <p className="mt-5 text-[0.82rem] text-muted">
+            Live reads come from your browser. Recorded runs were re-read from diana by <code className="inline-code">make verify-live</code>,{" "}
+            {evidence.verifyLive.passed} / {evidence.verifyLive.passed + evidence.verifyLive.failed} checks, on {evidence.verifyLive.checkedAt.slice(0, 10)}. Also:{" "}
+            <a href="/use" className="link text-ink-2">
+              use the drill vault with QoreX
+            </a>{" "}
+            ·{" "}
+            <Ext href={source("docs/native-diversity-proposal.md")} className="text-ink-2">
+              native diversity, for QoreChain engineers
+            </Ext>
+          </p>
+        </div>
       </section>
 
       <Strata />
@@ -108,7 +203,7 @@ export default function Home() {
             <Md text={docs.why[0]} />
           </p>
         </SectionHead>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
           {FAILURES.map((f) => (
             <div key={f.id} className="border-t-2 border-mldsa/70 pt-5">
               <p className="font-mono text-[0.75rem] text-mldsa">{f.id}</p>
@@ -132,7 +227,7 @@ export default function Home() {
             </p>
           </SectionHead>
 
-          <ol className="mt-12 grid gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-stretch">
+          <ol className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr] lg:items-stretch">
             <li className="panel p-6">
               <p className="kicker">Normal mode</p>
               <ul className="mt-4 space-y-3 text-[0.93rem]">
@@ -195,7 +290,7 @@ export default function Home() {
             </li>
           </ol>
 
-          <div className="mt-12 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
             {docs.howItWorks.map((b) => (
               <div key={b.title}>
                 <h3 className="font-sans text-[1rem] font-semibold tracking-normal">{b.title.replace(/\.$/, "")}</h3>
@@ -223,7 +318,7 @@ export default function Home() {
         <div className="mt-10">
           <Matrix />
         </div>
-        <div className="mt-6 grid gap-6 text-[0.95rem] leading-relaxed text-muted md:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 text-[0.95rem] leading-relaxed text-muted md:grid-cols-2">
           <p>
             <span className="font-medium text-ink">Where others match or beat Bedrock.</span> An ML-DSA guardian (B) contains one stolen key exactly as
             well. A multi-signer that needs both families on every payout (D2, D3) loses nothing, at the cost of an LMS signature on every payout.
@@ -243,20 +338,29 @@ export default function Home() {
 
       <section className="border-y border-rule bg-sunk/50">
         <div className="shell py-20 sm:py-24">
-          <SectionHead index="04" kicker="Evidence" title="Every figure links to the record that produced it." />
-          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHead index="04" kicker="Evidence" title="Every figure links to the record that produced it.">
+            <p>
+              Each one also says how it was established: re-read on chain, reproduced locally, or matched against an implementation we did not write.{" "}
+              <a href="/verify#statuses" className="link">
+                What each status means
+              </a>
+              .
+            </p>
+          </SectionHead>
+          <dl className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { value: `${evidence.lmsgo.agree} / ${evidence.lmsgo.total}`, label: "LMS verdicts agree with Trail of Bits' independent lms-go", path: "fixtures/lmsgo/vectors.json" },
-              { value: evidence.drill.replace(" checks passed", "").replace("/", " / "), label: `drill checks on diana, over ${drill.transactions.length} real transactions`, path: "docs/results/g3-live-drill.json" },
-              { value: `${evidence.verifyLive.passed} / ${evidence.verifyLive.passed + evidence.verifyLive.failed}`, label: "live claims re-read from diana by make verify-live, sending nothing", path: "docs/results/verify-live.json" },
-              { value: `${evidence.mutants.caught} / ${evidence.mutants.total}`, label: "planted defects caught by the test suite", path: "docs/results/mutants.json" },
-              { value: String(evidence.tests), label: `Foundry tests, including ${evidence.invariants[0]} invariants over ${evidence.invariants[1]} random calls each`, path: "contracts/evm/test/" },
-              { value: int(evidence.gas.lmsLive.gasUsed), label: `gas for an LMS verification in a diana transaction (ML-DSA-87 through pqcVerify: ${int(evidence.gas.mldsaLive.gasUsed)})`, path: "docs/results/g1-g2-live.json" },
+              { value: `${evidence.lmsgo.agree} / ${evidence.lmsgo.total}`, label: "LMS verdicts agree with Trail of Bits' independent lms-go", path: "fixtures/lmsgo/vectors.json", kind: "reference" as const },
+              { value: evidence.drill.replace(" checks passed", "").replace("/", " / "), label: `drill checks on diana, over ${drill.transactions.length} real transactions`, path: "docs/results/g3-live-drill.json", kind: "onchain" as const },
+              { value: `${evidence.verifyLive.passed} / ${evidence.verifyLive.passed + evidence.verifyLive.failed}`, label: "live claims re-read from diana by make verify-live, sending nothing", path: "docs/results/verify-live.json", kind: "onchain" as const },
+              { value: `${evidence.mutants.caught} / ${evidence.mutants.total}`, label: "planted defects caught by the test suite", path: "docs/results/mutants.json", kind: "local" as const },
+              { value: String(evidence.tests), label: `Foundry tests, including ${evidence.invariants[0]} invariants over ${evidence.invariants[1]} random calls each`, path: "contracts/evm/test/", kind: "local" as const },
+              { value: int(evidence.gas.lmsLive.gasUsed), label: `gas for an LMS verification in a diana transaction (ML-DSA-87 through pqcVerify: ${int(evidence.gas.mldsaLive.gasUsed)})`, path: "docs/results/g1-g2-live.json", kind: "onchain" as const },
             ].map((s) => (
               <div key={s.path} className="flex flex-col bg-card p-6">
                 <dt className="order-2 mt-2 text-[0.92rem] leading-snug text-muted">{s.label}</dt>
-                <dd className="num order-1 font-serif text-[2.5rem] leading-none text-ink">{s.value}</dd>
-                <dd className="order-3 mt-auto pt-4">
+                <dd className="num order-1 font-display text-[2.5rem] leading-none text-ink">{s.value}</dd>
+                <dd className="order-3 mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
+                  <Status kind={s.kind} />
                   <Source path={s.path} />
                 </dd>
               </div>
@@ -266,7 +370,7 @@ export default function Home() {
       </section>
 
       <section className="shell py-20 sm:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.1fr]">
           <SectionHead index="05" kicker="Limits" title="What Bedrock does not claim.">
             <p>A skeptical reader should start here. Each limit is stated in the repository, next to the claim it bounds.</p>
           </SectionHead>
@@ -285,22 +389,24 @@ export default function Home() {
       </section>
 
       <section className="shell">
-        <div className="relative overflow-hidden rounded-2xl bg-bedrock px-6 py-14 text-on-dark sm:px-12">
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
+        <div className="contours relative overflow-hidden rounded-[14px] border border-rule bg-bedrock px-6 py-14 sm:px-12">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/60 to-transparent" aria-hidden="true" />
+          <div className="relative grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr] lg:items-center">
             <div>
-              <p className="kicker text-on-dark/60">Run it yourself</p>
-              <h2 className="mt-3 text-[2.1rem] leading-tight text-on-dark sm:text-[2.5rem]">Don&rsquo;t take this page&rsquo;s word for it.</h2>
-              <p className="mt-4 max-w-md text-on-dark/70">
+              <p className="kicker text-brand">Run it yourself</p>
+              <h2 className="mt-3 text-[2.1rem] leading-tight sm:text-[2.5rem]">Don&rsquo;t take this page&rsquo;s word for it.</h2>
+              <p className="mt-4 max-w-md text-ink-2">
                 One command runs every offline check. Another re-reads every live claim from diana and sends nothing. This site can run the live checks in
                 your browser.
               </p>
-              <div className="mt-7">
-                <a href="/verify" className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-[0.95rem] font-medium text-ink transition-opacity hover:opacity-90">
-                  Verify in your browser <span aria-hidden="true">→</span>
-                </a>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Button href="/verify">Verify in your browser</Button>
+                <Button href="/build" variant="ghost">
+                  Build with Bedrock
+                </Button>
               </div>
             </div>
-            <div className="rounded-xl border border-on-dark/15 bg-on-dark/[0.04] px-5 py-2 [&_code]:text-on-dark [&_span]:text-on-dark/60">
+            <div className="rounded-[10px] border border-rule bg-paper/70 px-5 py-2">
               <Command note="RFC vectors, Foundry tests, signer under -race">make verify</Command>
               <Command note="every live claim, read-only">make verify-live</Command>
               <Command note="deployed code matches this source">pnpm manifest check</Command>

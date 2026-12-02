@@ -29,7 +29,7 @@ Bedrock is infrastructure:
 - **Bedrock Verify**: an RFC 8554 verifier behind an ERC-7913 interface.
 - **Bedrock Core**: two-root authority with continuity rules, inherited by any contract.
 - **Bedrock Drill**: tooling that demonstrates recovery live.
-- **Bedrock SDK**: [`bedrock-continuity`](sdk/README.md), a TypeScript library and CLI. It inspects any Bedrock contract and prepares what each root must sign. It checks those instructions offline before signing, delivers them through any account, and watches for incidents.
+- **Bedrock SDK**: [`bedrock-continuity`](sdk/README.md), a TypeScript library and CLI (not yet on npm; built from source). It inspects any Bedrock contract and prepares what each root must sign. It checks those instructions offline before signing, delivers them through any account, and watches for incidents. Its `report` command (Bedrock Check) says what can be established about a contract's continuity and how: read from the contract, recognized from its code, shown by recorded evidence, unknown, or unsupported.
 - **Bedrock Vault** and **Bedrock Directory**: two reference applications.
 
 ## Why
@@ -125,7 +125,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
 ## Quick start
 
 ```sh
-make verify        # RFC vectors via lms-go, 111 Foundry tests, signer tests under -race, tool typecheck, SDK on a local chain
+make verify        # RFC vectors via lms-go, 112 Foundry tests, signer tests under -race, tool typecheck, SDK on a local chain
 ```
 
 Requirements: Foundry, Go ≥ 1.24, Node ≥ 20 with pnpm, Python 3.

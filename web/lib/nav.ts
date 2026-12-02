@@ -5,4 +5,5 @@ export const NAV = [
   { href: "/compare", label: "Compare" },
   { href: "/how", label: "How it works", short: "How" },
   { href: "/verify", label: "Verify" },
+  { href: "/build", label: "Build" },
 ];

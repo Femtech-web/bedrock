@@ -295,6 +295,8 @@ for (const doc of DOCS) {
     }
   }
 }
+write("review.json", json("docs/results/review-2026-12-02.json"));
+
 write("verify-plan.json", {
   rpc: verifyLive.rpc,
   recorded: [...recorded].map(([hash, r]) => ({ hash, ...r })),

@@ -88,7 +88,7 @@ export function ExposureLedger() {
       </ul>
       {e.response && (
         <div className="mt-14">
-          <h3 className="font-serif text-[1.5rem] leading-snug">Then B&rsquo;s owner responds.</h3>
+          <h3 className="font-display text-[1.5rem] leading-snug">Then B&rsquo;s owner responds.</h3>
           <p className="mt-2 max-w-3xl text-[0.97rem] leading-relaxed text-muted">
             One LMS signature installs a new ML-DSA key. The new key starts with the cap the copied key spent, so its budget returns only when both roots sign
             a checkpoint, after the activation delay. P is left as it was, with a user withdrawing in full while the copied key is still live there.

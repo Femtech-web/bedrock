@@ -12,9 +12,15 @@ It never holds the LMS private key. Recovery signatures come from the stateful `
 
 ## Install
 
+Not yet published to npm. Until it is, build the package from the repository and install the tarball:
+
 ```sh
-npm install bedrock-continuity viem
+git clone https://github.com/Femtech-web/bedrock && cd bedrock/sdk
+pnpm install && pnpm pack        # builds dist/ and bundles the Solidity sources
+cd /path/to/your-project && npm install /path/to/bedrock/sdk/bedrock-continuity-0.1.0.tgz viem
 ```
+
+[`scripts/fresh-project.sh`](scripts/fresh-project.sh) does exactly this in an empty project outside the repository, then uses the library, the CLI and the Solidity sources against diana (read-only). Once the package is published, `npm install bedrock-continuity viem` will replace the first three lines.
 
 To use the Solidity sources from the package (Hardhat, or Foundry with `node_modules`):
 
@@ -106,6 +112,27 @@ import { checkReceipts, recordedTransactions, codeHash } from "bedrock-continuit
 const results = await checkReceipts(client, recordedTransactions(json)); // status, gas and block against the record
 ```
 
+## Check a contract
+
+`inspectContinuity` (CLI: `report`) says what can be established about one contract's continuity, and how. It never scores. Each property carries its basis:
+
+| Basis | Meaning |
+|---|---|
+| `read` | returned by the contract's own view functions; says nothing about what its code does |
+| `recognized` | the runtime code is an unmodified build of the published source (immutables zeroed), so its tests and reviews apply |
+| `evidence` | recorded transactions in a results file you supplied, re-read from the chain and matched |
+| `unknown` | cannot be established from the chain and the evidence supplied |
+| `unsupported` | Bedrock does not provide it (a failure of the hash family; stopping a stolen recovery key) |
+
+```ts
+import { inspectContinuity } from "bedrock-continuity";
+const r = await inspectContinuity(client, "0x…", { evidence: [{ name: "drill.json", json }] });
+r.recognizedAs;  // "BedrockVault (bedrock-core/0.1.0)", or null
+r.properties;    // [{ property: "family diversity", value: "lattice primary, hash-based recovery", basis: "recognized" }, …]
+```
+
+A contract that inherits `BedrockCore` with its own functions is not a published build, so its interface and state are `read` and its semantics `unknown`: whether every value path goes through `_authorize` cannot be read from the chain. A contract without `manifest()` gets a single `unknown`.
+
 ## CLI
 
 ```
@@ -115,6 +142,7 @@ bedrock-continuity prepare  <contract> incident --reason "…" --signers recover
 bedrock-continuity check    incident.json
 bedrock-continuity submit   incident.json --recovery-key @pub.json --recovery-signature @sig.json [--dry-run]
 bedrock-continuity receipts docs/results/g3-live-drill.json
+bedrock-continuity report   <contract> [--evidence results.json]...
 ```
 
 `submit` reads the sending account's key from `BEDROCK_SUBMITTER_KEY`, never from a flag. `--rpc` selects another network (default: diana).

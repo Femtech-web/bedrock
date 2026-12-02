@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-02T08:10:17+00:00",
+  "ranAt": "2026-12-02T13:33:38+00:00",
   "method": "each defect applied alone to the source, full forge test suite run, source restored",
   "mutants": [
     {
@@ -17,7 +17,7 @@
         "invariant_userEntitlementsExact",
         "test_recoveryAloneHasItsOwnBudget"
       ],
-      "suite": "66 tests passed, 9 failed"
+      "suite": "103 tests passed, 9 failed"
     },
     {
       "mutant": "withdrawal paid to the caller",
@@ -34,9 +34,13 @@
         "invariant_userEntitlementsExact",
         "test_S1_individualKeyCompromise",
         "test_S2_familyFailureVerifierAcceptsForgeries",
-        "test_S3_verifierRejectsValidSignatures"
+        "test_S3_verifierRejectsValidSignatures",
+        "test_hostileVerifier_burnsGas_recoveryIncidentNeverCallsIt",
+        "test_reentry_claimWithdrawalPaysOnce",
+        "test_reentry_treasuryIsConsistentInsideEveryCallback",
+        "test_stolenRecoveryKey_lockoutTakesOneTransaction"
       ],
-      "suite": "64 tests passed, 11 failed"
+      "suite": "97 tests passed, 15 failed"
     },
     {
       "mutant": "voided obligations stay binding",
@@ -47,7 +51,7 @@
         "test_S2_familyFailureVerifierAcceptsForgeries",
         "test_incidentVoidsForgedPendingUpdate"
       ],
-      "suite": "72 tests passed, 3 failed"
+      "suite": "109 tests passed, 3 failed"
     }
   ],
   "allCaught": true

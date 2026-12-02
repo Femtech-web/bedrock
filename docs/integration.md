@@ -19,10 +19,11 @@ echo 'bedrock/=lib/bedrock/contracts/evm/src/' >> remappings.txt
 
 The imports below then resolve; the Treasury example in section 2 compiles in a fresh `forge init` project.
 
-For TypeScript, the SDK and CLI are one package ([sdk/README.md](../sdk/README.md)); it also ships the Solidity sources under `bedrock-continuity/contracts/`:
+For TypeScript, the SDK and CLI are one package, `bedrock-continuity` ([sdk/README.md](../sdk/README.md)); it also ships the Solidity sources under `bedrock-continuity/contracts/`. It is not yet published to npm; until it is, build and install it from the repository:
 
 ```sh
-npm install bedrock-continuity viem
+cd bedrock/sdk && pnpm install && pnpm pack
+npm install /path/to/bedrock/sdk/bedrock-continuity-0.1.0.tgz viem
 ```
 
 ## 1. Verify only: an LMS signature check
@@ -111,3 +112,11 @@ pnpm drill                          # G3: compromise, incident, recovery, preser
 ```
 
 Every run writes its transaction hashes, gas and checks to `docs/results/`.
+
+## 5. Check a deployment
+
+```sh
+bedrock-continuity report <contract> --evidence docs/results/g3-live-drill.json
+```
+
+`report` (Bedrock Check) reads one contract and labels each property with how it was established: `read` from the contract's view functions, `recognized` because the runtime code is an unmodified build of the published `BedrockVault` or `BedrockDirectory` (immutables zeroed), `evidence` when a results file you pass re-reads and matches, `unknown`, or `unsupported`. It never scores. Your own contract that inherits `BedrockCore` is not a published build: its interface and state are `read`, and its semantics `unknown`, because whether every value path goes through `_authorize` cannot be read from the chain. Your tests and reviews have to establish that.

@@ -161,8 +161,8 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
           <div>
             <p className="kicker">{phase === "running" ? "Reading diana…" : phase === "done" ? "Finished" : phase === "error" ? "Stopped" : "Ready"}</p>
             <p className="mt-3 flex items-baseline gap-3">
-              <span className={`num font-serif text-[3.6rem] leading-none ${failed ? "text-loss" : "text-ink"}`}>{passed}</span>
-              <span className="num font-serif text-[1.6rem] text-muted">/ {total}</span>
+              <span className={`num font-display text-[3.6rem] leading-none ${failed ? "text-loss" : "text-ink"}`}>{passed}</span>
+              <span className="num font-display text-[1.6rem] text-muted">/ {total}</span>
               <span className="text-[0.95rem] text-muted">checks pass{failed ? `, ${failed} fail` : ""}</span>
             </p>
             <div className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-sunk" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={checks.length} aria-label="Checks completed">

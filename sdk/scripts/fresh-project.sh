@@ -27,6 +27,8 @@ node read.mjs
 npx bedrock-continuity inspect 0x398035f1899068e331c7c62b885f0bc3d3d925bb | sed -n 2p | sed 's/^/cli: challenge vault C /'
 cp "$here/../docs/results/g3-live-drill.json" drill.json
 npx bedrock-continuity receipts drill.json | tail -1 | sed 's/^/cli: drill receipts /'
+npx bedrock-continuity report 0x0e1c072332178bdd904967b2d322747bad6d8e8e --evidence drill.json --json > report.json
+node -e 'const r = JSON.parse(require("fs").readFileSync("report.json", "utf8")); const b = Object.fromEntries(r.properties.map((p) => [p.property, p.basis])); if (b.code !== "recognized" || b["evidence drill.json"] !== "evidence") throw new Error("report"); console.log(`cli: report recognizes ${r.recognizedAs}; drill evidence re-read`)'
 
 mkdir -p src
 printf '[profile.default]\nsrc = "src"\nlibs = ["node_modules"]\nremappings = ["bedrock-continuity/=node_modules/bedrock-continuity/"]\n' > foundry.toml

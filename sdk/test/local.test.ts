@@ -30,6 +30,7 @@ import {
   checkInstruction,
   createVault,
   reason,
+  recognize,
   Signers,
   type Instruction,
   type Operation,
@@ -144,6 +145,8 @@ test("action hashes and digests match the contract's own", async () => {
     const local = authorizationDigest({ chainId: 31337, contract: vault.address, signers, action, epoch: m.epoch, primaryNonce: m.primaryNonce, recoveryNonce: m.recoveryNonce, deadline: 123n });
     assert.equal(local, await vault.read<Hex>("authorizationDigest", [signers, action, 123n]));
   }
+  // A fresh deployment, with its own immutables, is recognized as the published build.
+  assert.equal(recognize(await pub.getCode({ address: vault.address }))?.contract, "BedrockVault");
 });
 
 let primaryBeforeIncident: Instruction;

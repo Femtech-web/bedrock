@@ -16,4 +16,4 @@ Context for the reviewer:
 - Intended guarantees: [../guarantees.md](../guarantees.md).
 - Threat model and bypass checklist: [../threat-model.md](../threat-model.md).
 - Known non-guarantees: consensus, network admission, recovery-root compromise (key theft, or a defect in the LMS verifier), software signer rollback.
-- Tests: `make verify`; 111 Foundry tests including invariants and the 2026-12-02 review's 34, plus independent RFC 8554 and lms-go vectors. The review's symbolic checks run separately with Halmos and solc's CHC engine (commands in `test/review/symbolic/`).
+- Tests: `make verify`; 112 Foundry tests including invariants and the 2026-12-02 review's 35, plus independent RFC 8554 and lms-go vectors. The review's symbolic checks run separately with Halmos and solc's CHC engine (commands in `test/review/symbolic/`).

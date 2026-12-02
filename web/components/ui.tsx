@@ -10,7 +10,7 @@ export function SectionHead({ index, kicker, title, children, id }: { index?: st
   return (
     <header id={id} className="max-w-3xl">
       <Kicker>
-        {index && <span className="text-lms">{index}</span>}
+        {index && <span className="text-brand">{index}</span>}
         {index && <span className="mx-2 text-rule">/</span>}
         {kicker}
       </Kicker>
@@ -100,12 +100,12 @@ export function Pass({ ok, label }: { ok: boolean; label?: string }) {
 export function Button({ href, children, variant = "solid" }: { href: string; children: ReactNode; variant?: "solid" | "ghost" }) {
   const cls =
     variant === "solid"
-      ? "bg-ink text-paper hover:bg-ink-2"
-      : "border border-rule bg-card/60 text-ink hover:border-ink-2";
+      ? "bg-brand text-paper shadow-[0_0_0_1px_rgb(118_220_192/0.4),0_10px_30px_-12px_rgb(118_220_192/0.55)] hover:bg-[#8fe6cf]"
+      : "border border-rule bg-card/70 text-ink hover:border-brand/60 hover:bg-raised";
   return (
-    <a href={href} className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-colors ${cls}`}>
+    <a href={href} className={`group inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-[0.95rem] font-medium transition-all duration-200 active:translate-y-px ${cls}`}>
       {children}
-      <span aria-hidden="true">→</span>
+      <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
     </a>
   );
 }
@@ -119,5 +119,44 @@ export function Command({ children, note }: { children: string; note?: string })
       </code>
       {note && <span className="text-[0.9rem] text-muted">{note}</span>}
     </div>
+  );
+}
+
+export type StatusKind = "live" | "onchain" | "local" | "reference" | "builder" | "timeout" | "unsupported" | "unestablished" | "incomplete";
+
+export const STATUS: Record<StatusKind, { label: string; tone: string; meaning: string }> = {
+  live: { label: "Live read", tone: "text-ok border-ok/40", meaning: "Read from diana's public RPC in your browser just now." },
+  onchain: { label: "Verified on chain", tone: "text-ok border-ok/40", meaning: "Recorded transactions and state, re-read from diana by make verify-live or this site." },
+  local: { label: "Reproduced locally", tone: "text-ink-2 border-rule", meaning: "Anyone can rerun it with the repository's commands; nothing on chain." },
+  reference: { label: "Matched independent reference", tone: "text-ok border-ok/40", meaning: "Agrees with an implementation Bedrock did not write (Trail of Bits' lms-go)." },
+  builder: { label: "Builder-reported", tone: "text-warn border-warn/40", meaning: "Stated by us; not yet checked by anyone else." },
+  timeout: { label: "Solver timeout", tone: "text-warn border-warn/40", meaning: "The solver gave no answer in time. Not a proof, and not a counterexample." },
+  incomplete: { label: "Incomplete", tone: "text-warn border-warn/40", meaning: "The run did not finish. No verdict." },
+  unsupported: { label: "Unsupported", tone: "text-loss border-loss/40", meaning: "Bedrock does not provide this property." },
+  unestablished: { label: "Not independently established", tone: "text-idle border-rule", meaning: "Plausible or designed for, but no independent evidence yet." },
+};
+
+const STATUS_ICON: Record<StatusKind, ReactNode> = {
+  live: <circle cx="6" cy="6" r="2.6" fill="currentColor" />,
+  onchain: <path d="M2.6 6.2 5 8.5l4.4-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />,
+  local: <path d="M2.5 3.5 5 6 2.5 8.5M6.5 8.5h3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />,
+  reference: <path d="M2.5 4.5h7M2.5 7.5h7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />,
+  builder: <path d="M3 3h6v4.5H6L4 9.5V7.5H3z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />,
+  timeout: <><circle cx="6" cy="6" r="3.8" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M6 3.8V6l1.5 1" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" /></>,
+  incomplete: <path d="M6 2.2a3.8 3.8 0 1 0 3.8 3.8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />,
+  unsupported: <><circle cx="6" cy="6" r="3.8" fill="none" stroke="currentColor" strokeWidth="1.2" /><path d="M3.4 8.6l5.2-5.2" stroke="currentColor" strokeWidth="1.2" /></>,
+  unestablished: <path d="M4.4 4.6a1.7 1.7 0 1 1 2.3 1.6c-.5.2-.7.5-.7 1v.3M6 9.2v.1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />,
+};
+
+/** One evidence status, with its exact wording. Never a bare green badge. */
+export function Status({ kind, children, className = "" }: { kind: StatusKind; children?: ReactNode; className?: string }) {
+  const s = STATUS[kind];
+  return (
+    <span title={s.meaning} className={`inline-flex w-fit shrink-0 items-center gap-1.5 rounded-[5px] border px-2 py-[3px] font-mono text-[0.66rem] tracking-[0.06em] whitespace-nowrap uppercase ${s.tone} ${className}`}>
+      <svg viewBox="0 0 12 12" className="h-3 w-3" aria-hidden="true">
+        {STATUS_ICON[kind]}
+      </svg>
+      {children ?? s.label}
+    </span>
   );
 }

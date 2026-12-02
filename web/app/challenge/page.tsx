@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import challenge from "@/data/challenge.json";
 import { ChallengeBoard } from "@/components/ChallengeBoard";
 import { RefusalProbe } from "@/components/RefusalProbe";
-import { Address, Command, Ext, Kicker, PageHead, SectionHead, Source, Tx } from "@/components/ui";
+import { Address, Command, Ext, Kicker, PageHead, SectionHead, Source, Status, Tx } from "@/components/ui";
 import { int, qor } from "@/lib/format";
 import { REPO, source } from "@/lib/site";
 
@@ -93,9 +93,13 @@ export default function ChallengePage() {
         </p>
       </PageHead>
 
+      <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.85rem] text-muted">
+        <Status kind="live" />
+        Balances and C&rsquo;s mode, read from diana now. If diana is unreachable, the board says so and shows the last recorded state.
+      </p>
       <ChallengeBoard vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} variant="full" />
 
-      <div className="mt-12 grid gap-8 border-y border-rule py-10 lg:grid-cols-[auto_1fr] lg:gap-16">
+      <div className="mt-12 grid grid-cols-1 gap-8 border-y border-rule py-10 lg:grid-cols-[auto_1fr] lg:gap-16">
         <Kicker className="pt-1.5">The claim under test</Kicker>
         <p className="max-w-3xl font-serif text-[1.55rem] leading-snug sm:text-[1.8rem]">
           With every ML-DSA key public, nobody can take more than the {qor(p.periodLimit)} QOR budget C has already paid out, and nobody could stop
@@ -114,9 +118,13 @@ export default function ChallengePage() {
             <Ext href={source("docs/results/challenge-live.json")}>challenge-live.json</Ext>; every hash opens on QoreChain&rsquo;s explorer.
           </p>
         </SectionHead>
-        <ol className="relative mt-10 border-l border-rule pl-0">
+        <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.85rem] text-muted">
+          <Status kind="onchain" />
+          Recorded 2026-12-01; every transaction re-read by <code className="inline-code">make verify-live</code>. This is history, not the live state above.
+        </p>
+        <ol className="relative mt-6 border-l border-rule pl-0">
           {challenge.events.map((e, i) => (
-            <li key={i} className="relative grid gap-2 pb-7 pl-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:pl-8">
+            <li key={i} className="relative grid grid-cols-1 gap-2 pb-7 pl-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:pl-8">
               <span
                 aria-hidden="true"
                 className={`absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4 ring-paper ${"status" in e ? "bg-rule" : "response" in e ? "bg-lms" : "outcome" in e && e.outcome === "refused" ? "bg-ok" : /budget/.test(("attempt" in e && e.attempt) || "") ? "bg-lms" : "bg-loss"}`}
@@ -136,7 +144,7 @@ export default function ChallengePage() {
         </p>
       </section>
 
-      <section className="mt-24 grid gap-10 lg:grid-cols-2">
+      <section className="mt-24 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>
           <SectionHead kicker="Try it" title="Anything you can build with the published keys counts.">
             <p>

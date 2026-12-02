@@ -24,8 +24,14 @@ const STEPS: { id?: string; title: string; body: ReactNode }[] = [
           can.
         </p>
         <ol className="mt-3 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-[0.75rem] marker:text-idle">
-          <li>Open the QoreX extension, or open this page in the QoreX app&rsquo;s browser.</li>
-          <li>In QoreX&rsquo;s developer settings, switch the network to testnet (diana).</li>
+          <li>
+            In the QoreX extension, tap the version number at the bottom of the popup seven times. A{" "}
+            <span className="text-ink-2">Developer mode</span> section appears.
+          </li>
+          <li>
+            Tap <span className="text-ink-2">Switch to testnet (diana)</span>. A TESTNET banner shows at the top. In the QoreX app, it is Settings, then{" "}
+            <span className="text-ink-2">Use testnet (developers)</span>.
+          </li>
           <li>
             Come back here and press <span className="text-ink-2">Connect QoreX</span>. Your address and balance appear; if QoreX is still on another
             network, this page says so.
@@ -34,12 +40,27 @@ const STEPS: { id?: string; title: string; body: ReactNode }[] = [
         <p className="mt-3 font-mono text-[0.75rem] text-idle">
           diana EVM · chain {CHAIN_ID} (0x{CHAIN_ID.toString(16)}) · {RPC}
         </p>
+        <p className="mt-2 text-[0.85rem]">
+          <Ext href="https://docs.qorechain.io/qorex/developer-mode">QoreX developer mode</Ext>
+        </p>
       </>
     ),
   },
   {
+    id: "qorex-account",
     title: "An account imported from MetaMask",
-    body: "QoreX sends EVM transactions only from accounts imported from a MetaMask phrase or key. Other accounts are refused before anything is signed.",
+    body: (
+      <>
+        <p>
+          QoreX sends EVM transactions only from Ethereum (coin 60) accounts imported from a MetaMask phrase or key. The account QoreX creates for you is
+          refused before anything is signed.
+        </p>
+        <p className="mt-2">
+          In QoreX, open <span className="text-ink-2">MetaMask on QoreChain</span> and follow its steps. Then give the new account some test QOR and connect
+          it here.
+        </p>
+      </>
+    ),
   },
   {
     title: "Some test QOR",

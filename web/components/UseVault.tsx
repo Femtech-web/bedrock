@@ -10,7 +10,7 @@ import { txUrl } from "@/lib/site";
 type Withdrawal = { id: number; owner: string; amount: bigint; claimableAt: number; claimed: boolean };
 type Chain = { mode: number; epoch: bigint; deposits: bigint; count: number; now: number; recent: Withdrawal[] };
 type Mine = { wallet: bigint; inVault: bigint; withdrawals: Withdrawal[] };
-type Tx = { label: string; hash?: string; status: "signing" | "pending" | "confirmed" | "failed"; detail?: string };
+type Tx = { label: string; hash?: string; status: "signing" | "pending" | "confirmed" | "failed"; detail?: string; accountRefused?: boolean };
 
 const SCAN = 40;
 const call = (to: string, data: `0x${string}`) => ({ method: "eth_call", params: [{ to, data }, "latest"] });
@@ -129,7 +129,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
       }
       update({ detail: "still pending after two minutes; check the explorer" });
     } catch (e) {
-      update({ status: "failed", detail: walletError(e) });
+      update({ status: "failed", detail: walletError(e, true), accountRefused: (e as { code?: number })?.code === 4100 });
     }
   }
 
@@ -182,10 +182,20 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                 </p>
               ) : (
                 mine && (
-                  <p className="text-muted">
-                    <span className="num text-ink">{qor(mine.wallet)} QOR</span> in your wallet ·{" "}
-                    <span className="num text-ink">{qor(mine.inVault)} QOR</span> deposited in the vault
-                  </p>
+                  <>
+                    <p className="text-muted">
+                      <span className="num text-ink">{qor(mine.wallet)} QOR</span> in your wallet ·{" "}
+                      <span className="num text-ink">{qor(mine.inVault)} QOR</span> deposited in the vault
+                    </p>
+                    {mine.wallet === 0n && (
+                      <p className="text-[0.85rem] text-muted">
+                        This address holds no test QOR on diana, so it cannot pay for a transaction.{" "}
+                        <a href="#qorex-account" className="link text-ink-2">
+                          Which account to use
+                        </a>
+                      </p>
+                    )}
+                  </>
                 )
               )}
             </div>
@@ -292,6 +302,11 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                     </a>
                   )}
                   {t.detail && <span className="font-sans text-[0.82rem] text-muted">{t.detail}</span>}
+                  {t.accountRefused && (
+                    <a href="#qorex-account" className="link font-sans text-[0.82rem] text-ink-2">
+                      How to add one
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>

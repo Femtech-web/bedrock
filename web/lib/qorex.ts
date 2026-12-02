@@ -33,9 +33,11 @@ export function discoverQorex(timeoutMs = 800): Promise<Eip1193 | null> {
 }
 
 /** Plain-language reasons for the errors QoreX documents. */
-export function walletError(e: unknown): string {
+export function walletError(e: unknown, sending = false): string {
   const err = e as { code?: number; message?: string };
   if (err?.code === 4001) return "You declined it in QoreX. Nothing was sent.";
+  if (err?.code === 4100 && sending)
+    return "QoreX refused this account. Only an Ethereum (coin 60) account imported from MetaMask can send on QoreChain's EVM lane. Nothing was signed.";
   if (err?.code === 4100)
     return "QoreX refused the request. Switch QoreX to testnet (diana), and use an account that can send on QoreChain's EVM lane (in QoreX, a MetaMask-imported account).";
   if (err?.code === 4200) return "This QoreX version does not support that request.";

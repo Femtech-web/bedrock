@@ -34,6 +34,23 @@ export const VAULT_ABI = [
   { type: "function", name: "treasury", inputs: [], outputs: [{ type: "uint256" }], stateMutability: "view" },
   { type: "function", name: "totalDeposits", inputs: [], outputs: [{ type: "uint256" }], stateMutability: "view" },
   { type: "function", name: "available", inputs: [{ type: "uint8" }], outputs: [{ type: "uint256" }], stateMutability: "view" },
+  { type: "function", name: "balanceOf", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }], stateMutability: "view" },
+  { type: "function", name: "withdrawalCount", inputs: [], outputs: [{ type: "uint256" }], stateMutability: "view" },
+  {
+    type: "function",
+    name: "withdrawals",
+    inputs: [{ type: "uint256" }],
+    outputs: [
+      { name: "owner", type: "address" },
+      { name: "amount", type: "uint128" },
+      { name: "claimableAt", type: "uint64" },
+      { name: "claimed", type: "bool" },
+    ],
+    stateMutability: "view",
+  },
+  { type: "function", name: "deposit", inputs: [], outputs: [], stateMutability: "payable" },
+  { type: "function", name: "requestWithdrawal", inputs: [{ name: "amount", type: "uint256" }], outputs: [{ name: "id", type: "uint256" }], stateMutability: "nonpayable" },
+  { type: "function", name: "claimWithdrawal", inputs: [{ name: "id", type: "uint256" }], outputs: [], stateMutability: "nonpayable" },
   {
     type: "function",
     name: "payout",

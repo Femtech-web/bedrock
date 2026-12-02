@@ -14,7 +14,7 @@ export function SiteHeader() {
           <Mark />
           <span className="font-serif text-[1.35rem] leading-none tracking-tight">Bedrock</span>
         </a>
-        <nav aria-label="Main" className="hidden flex-1 md:block">
+        <nav aria-label="Main" className="hidden flex-1 lg:block">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-3">
@@ -29,7 +29,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <nav aria-label="Main" className="shell overflow-x-auto pb-2.5 md:hidden">
+      <nav aria-label="Main" className="shell overflow-x-auto pb-2.5 lg:hidden">
         <NavLinks />
       </nav>
     </header>

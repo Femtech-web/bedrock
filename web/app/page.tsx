@@ -153,7 +153,12 @@ export default function Home() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="rounded-full border border-rule px-2.5 py-0.5 font-mono text-[0.72rem] text-ink-2">users</span>
-                  <span className="text-ink-2">withdraw as before; no authority path touches their funds</span>
+                  <span className="text-ink-2">
+                    withdraw as before; no authority path touches their funds.{" "}
+                    <a href="/use" className="link whitespace-nowrap">
+                      Try it
+                    </a>
+                  </span>
                 </li>
               </ul>
             </li>

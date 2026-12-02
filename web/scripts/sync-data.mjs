@@ -225,7 +225,8 @@ write("docs.json", {
   },
   strength: bullets(strength, "docs/guarantees.md"),
   nonGuarantees: bullets(section(guarantees, "## Non-guarantees"), "docs/guarantees.md"),
-  integration: must(/```solidity\n(contract Treasury[\s\S]*?)```/, integration, "the integration example")[1].trimEnd(),
+  install: must(/## 0\. Install[\s\S]*?```sh\n([\s\S]*?)```/, integration, "the install commands")[1].trimEnd(),
+  integration: must(/```solidity\n((?:import .*\n)*\n?contract Treasury[\s\S]*?)```/, integration, "the integration example")[1].trimEnd(),
   pqcUse: tableRows(section(audit, "## Post-quantum design (for the reviewer)"), "docs/AUDIT.md").map(([call, where, protects, tests]) => ({ call, where, protects, tests })),
 });
 

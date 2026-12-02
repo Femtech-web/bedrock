@@ -11,6 +11,8 @@ If the ML-DSA keys or their verifier fail, the LMS root retires them. The contra
 
 > Two ML-DSA keys are redundancy. ML-DSA plus a hash-based key is diversity.
 
+**Site:** [bedrock-rose.vercel.app](https://bedrock-rose.vercel.app). The live challenge, the drill, the comparison, the live checks run in your browser, and the drill vault to use with QoreX.
+
 Combining signature families is not new: ERC-7913 verifiers and OpenZeppelin's `MultiSignerERC7913` accounts already mix schemes. Baseline D runs OpenZeppelin's own code with our verifiers:
 
 - At 1-of-2, one stolen ML-DSA key removes the LMS signer and takes everything.
@@ -82,7 +84,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
 1. **The claim:** read [docs/guarantees.md](docs/guarantees.md). It has ten properties, each tied to the code that enforces it and the test that checks it.
 2. **The honest comparison:** see the baseline matrix above. Where an ML-DSA guardian or a two-family multi-signer does better, we say so.
 3. **The live drill:** in `docs/results/g3-live-drill.json` (13/13 checks on diana), a copy of the owner's ML-DSA key is given to an "attacker" role (a simulation; nothing is broken). The attacker queues a malicious obligation and a delegation. An independent relayer then submits an LMS-signed incident. The malicious grants are void, the user's withdrawal and the pre-incident obligation pay out, the surviving root pays without `pqcVerify`, and the retired root cannot undo any of it.
-4. **Run it yourself:** `make verify` for every offline check, and `make verify-live` to re-read every live claim from diana. It sends nothing ([last result](docs/results/verify-live.json)).
+4. **Run it yourself:** `make verify` for every offline check, and `make verify-live` to re-read every live claim from diana. It sends nothing ([last result](docs/results/verify-live.json)). The same live checks run in the browser at [bedrock-rose.vercel.app/verify](https://bedrock-rose.vercel.app/verify).
 
 ## How it works
 
@@ -109,7 +111,7 @@ make verify        # RFC vectors via lms-go, 76 Foundry tests, signer tests unde
 
 Requirements: Foundry, Go ≥ 1.24, Node ≥ 20 with pnpm, Python 3.
 
-To run it live, see [docs/integration.md § Prove it](docs/integration.md#4-prove-it-the-drill).
+To run it live, see [docs/integration.md § Prove it](docs/integration.md#4-prove-it-the-drill). To use Bedrock in your own Foundry project, see [§ Install](docs/integration.md#0-install).
 
 ## Repository
 
@@ -122,7 +124,7 @@ signer/                      bedrock-lms: lms-go adapter, stateful keystore, vec
 tools/                       accounts, windows, deploy, drill, continuity manifest (TypeScript)
 fixtures/                    RFC 8554 vectors (hash-pinned), lms-go corpora
 docs/                        guarantees, threat model, signer state, ADRs, integration, proposal, results
-web/                         the site: live challenge, drill, comparison, invariant, verify-live in the browser
+web/                         the site: live challenge, drill, comparison, invariant, verify-live in the browser, QoreX vault page
 ```
 
 ## Documents

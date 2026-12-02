@@ -8,6 +8,17 @@ Bedrock has three parts:
 
 You can use Verify on its own, or inherit Core and get the whole continuity guarantee.
 
+## 0. Install
+
+In a Foundry project:
+
+```sh
+forge install Femtech-web/bedrock
+echo 'bedrock/=lib/bedrock/contracts/evm/src/' >> remappings.txt
+```
+
+The imports below then resolve; the Treasury example in section 2 compiles in a fresh `forge init` project.
+
 ## 1. Verify only: an LMS signature check
 
 ```solidity
@@ -33,6 +44,9 @@ Inherit `BedrockCore`, then follow three rules for every privileged function:
 For anything that should take effect later, stamp it with `epoch` and a `readyAt`, and check it with `_isEstablished(epoch, readyAt)` when it is used. An incident then voids it automatically if it had not matured.
 
 ```solidity
+import {BedrockCore} from "bedrock/core/BedrockCore.sol";
+import {ExposureBudget} from "bedrock/core/ExposureBudget.sol";
+
 contract Treasury is BedrockCore {
     bytes32 constant GRANT = keccak256("Grant(address to,uint256 amount)");
 

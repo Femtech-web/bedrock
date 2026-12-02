@@ -130,10 +130,13 @@ export default function DrillPage() {
       </section>
 
       <section className="mt-24 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-        <SectionHead kicker="Still true today" title="The vault stayed where the drill left it.">
+        <SectionHead kicker="Still true today" title="The vault is still in Recovery mode.">
           <p>
-            Vault <Address address={drill.vault} />, read live. <Ext href={source("docs/integration.md#4-prove-it-the-drill")}>Run the drill yourself</Ext>{" "}
-            against a fresh deployment.
+            Vault <Address address={drill.vault} />, read live. Its mode and epoch have not moved since the incident; deposits move whenever anyone{" "}
+            <a href="/use" className="link">
+              use it with QoreX
+            </a>
+            . <Ext href={source("docs/integration.md#4-prove-it-the-drill")}>Run the drill yourself</Ext> against a fresh deployment.
           </p>
         </SectionHead>
         <VaultNow vault={drill.vault} />

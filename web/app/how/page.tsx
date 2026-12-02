@@ -256,9 +256,12 @@ export default function HowPage() {
             <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-muted">
               A contract inherits <code className="inline-code">BedrockCore</code>, authorizes each action with{" "}
               <code className="inline-code">_authorize</code>, and charges its value to the signers&rsquo; budgets with{" "}
-              <code className="inline-code">_charge</code>. The integration guide lists the rules that keep the guarantee intact.
+              <code className="inline-code">_charge</code>. Install it with Foundry; the example compiles in a fresh project. The integration guide lists the rules that keep the guarantee intact.
             </p>
-            <pre className="mt-6 overflow-x-auto rounded-xl bg-bedrock p-6 text-[0.82rem] leading-relaxed text-on-dark">
+            <pre className="mt-6 overflow-x-auto rounded-xl border border-rule bg-sunk px-6 py-4 text-[0.82rem] leading-relaxed text-ink">
+              <code>{docs.install}</code>
+            </pre>
+            <pre className="mt-3 overflow-x-auto rounded-xl bg-bedrock p-6 text-[0.82rem] leading-relaxed text-on-dark">
               <code>{docs.integration}</code>
             </pre>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">

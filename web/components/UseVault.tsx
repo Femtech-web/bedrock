@@ -41,6 +41,17 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
     discoverQorex().then(setWallet);
   }, []);
 
+  // eth_accounts never prompts: it returns the account only if this site is already connected in QoreX.
+  useEffect(() => {
+    if (!wallet) return;
+    (async () => {
+      const [a] = (await wallet.request({ method: "eth_accounts" })) as string[];
+      if (!a) return;
+      setChainId(String(await wallet.request({ method: "eth_chainId" })));
+      setAccount((cur) => cur ?? a.toLowerCase());
+    })().catch(() => {});
+  }, [wallet]);
+
   const read = useCallback(async () => {
     const head = await rpcBatch([
       viewCall(vault, "mode"),

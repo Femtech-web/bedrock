@@ -41,5 +41,7 @@ export function walletError(e: unknown, sending = false): string {
   if (err?.code === 4100)
     return "QoreX refused the request. Switch QoreX to testnet (diana), and to its Ethereum (coin 60) account.";
   if (err?.code === 4200) return "This QoreX version does not support that request.";
+  if (err?.code === -32002 || /already (pending|waiting)/i.test(err?.message ?? ""))
+    return "QoreX already has a request from this site open. Open QoreX, answer it, then try again.";
   return err?.message ?? String(e);
 }

@@ -354,7 +354,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                   <span className="text-muted">#{w.id}</span>
                   <span className="text-ink-2">{w.owner.slice(0, 8)}…{w.owner.slice(-4)}</span>
                   <span className="num text-ink">{qor(w.amount)}</span>
-                  <span className={w.claimed ? "text-ok" : "text-idle"}>{w.claimed ? "paid" : "waiting"}</span>
+                  <span className={w.claimed ? "text-ok" : "text-idle"}>{w.claimed ? "paid" : chain.now >= w.claimableAt ? "claimable" : "waiting"}</span>
                 </li>
               ))}
             </ul>

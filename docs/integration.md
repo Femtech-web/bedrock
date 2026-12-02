@@ -19,11 +19,10 @@ echo 'bedrock/=lib/bedrock/contracts/evm/src/' >> remappings.txt
 
 The imports below then resolve; the Treasury example in section 2 compiles in a fresh `forge init` project.
 
-For TypeScript, the SDK and CLI are one package, `bedrock-continuity` ([sdk/README.md](../sdk/README.md)); it also ships the Solidity sources under `bedrock-continuity/contracts/`. It is not yet published to npm; until it is, build and install it from the repository:
+For TypeScript, the SDK and CLI are one package, `bedrock-continuity` ([sdk/README.md](../sdk/README.md)); it also ships the Solidity sources under `bedrock-continuity/contracts/`. It is on npm:
 
 ```sh
-cd bedrock/sdk && pnpm install && pnpm pack
-npm install /path/to/bedrock/sdk/bedrock-continuity-0.1.0.tgz viem
+npm install bedrock-continuity viem
 ```
 
 ## 1. Verify only: an LMS signature check

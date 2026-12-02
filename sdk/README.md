@@ -12,15 +12,11 @@ It never holds the LMS private key. Recovery signatures come from the stateful `
 
 ## Install
 
-Not yet published to npm. Until it is, build the package from the repository and install the tarball:
-
 ```sh
-git clone https://github.com/Femtech-web/bedrock && cd bedrock/sdk
-pnpm install && pnpm pack        # builds dist/ and bundles the Solidity sources
-cd /path/to/your-project && npm install /path/to/bedrock/sdk/bedrock-continuity-0.1.0.tgz viem
+npm install bedrock-continuity viem
 ```
 
-[`scripts/fresh-project.sh`](scripts/fresh-project.sh) does exactly this in an empty project outside the repository, then uses the library, the CLI and the Solidity sources against diana (read-only). Once the package is published, `npm install bedrock-continuity viem` will replace the first three lines.
+Or build it from the repository: `cd bedrock/sdk && pnpm install && pnpm pack`, then `npm install` the tarball. [`scripts/fresh-project.sh`](scripts/fresh-project.sh) installs the packed package (or, with `--registry`, the published one) into an empty project and uses the library, the CLI and the Solidity sources against diana (read-only).
 
 To use the Solidity sources from the package (Hardhat, or Foundry with `node_modules`):
 

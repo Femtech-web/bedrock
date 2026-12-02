@@ -256,7 +256,7 @@ export default function HowPage() {
             <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-muted">
               A contract inherits <code className="inline-code">BedrockCore</code>, authorizes each action with{" "}
               <code className="inline-code">_authorize</code>, and charges its value to the signers&rsquo; budgets with{" "}
-              <code className="inline-code">_charge</code>. Install it with <code className="inline-code">forge install</code>, or build the <code className="inline-code">bedrock-continuity</code> package (SDK, CLI and contracts; not yet on npm) from source; the example compiles in a fresh project. The integration guide lists the rules that keep the guarantee intact.
+              <code className="inline-code">_charge</code>. Install it with <code className="inline-code">forge install</code>, or from npm as <code className="inline-code">bedrock-continuity</code> (SDK, CLI and contracts); the example compiles in a fresh project. The integration guide lists the rules that keep the guarantee intact.
             </p>
             <pre className="mt-6 overflow-x-auto rounded-xl border border-rule bg-sunk px-6 py-4 text-[0.82rem] leading-relaxed text-ink">
               <code>{docs.install}</code>

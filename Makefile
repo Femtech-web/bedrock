@@ -7,13 +7,14 @@ RFC := third_party/rfc8554.txt
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 
-.PHONY: audit-bundle help verify verify-live web sdk sdk-live sdk-fresh build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
+.PHONY: audit-bundle help verify verify-live web sdk sdk-live sdk-fresh sdk-registry build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
 
 help:
 	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck, SDK on a local chain"
 	@echo "make sdk           SDK: ABI matches the build, typecheck, full prepare/sign/submit cycle on anvil with the Go signer"
 	@echo "make sdk-live      SDK read-only checks against diana (drill vault, its receipts, challenge vault C)"
 	@echo "make sdk-fresh     pack the SDK, install it into an empty project, use the library, CLI and Solidity sources"
+	@echo "make sdk-registry  the same checks on the published package, installed from npm"
 	@echo "make test-evm      Foundry tests (vectors, properties, core rules, scenarios, invariants, baselines)"
 	@echo "make test-signer   Go keystore tests with the race detector"
 	@echo "make mutants       re-plant the three documented defects; each must fail the suite -> docs/results/mutants.json"
@@ -78,6 +79,9 @@ sdk-live: sdk
 
 sdk-fresh: sdk
 	sdk/scripts/fresh-project.sh
+
+sdk-registry:
+	sdk/scripts/fresh-project.sh --registry
 
 web:
 	cd web && pnpm install --frozen-lockfile

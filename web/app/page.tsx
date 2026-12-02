@@ -61,7 +61,7 @@ function CapChart() {
 const PATHS = [
   { n: "01", title: "Try the live challenge", body: "Published ML-DSA keys, three vaults, one still holding.", href: "/challenge" },
   { n: "02", title: "Verify the evidence", body: "Re-read every live claim from diana in your browser.", href: "/verify" },
-  { n: "03", title: "Build with Bedrock", body: "Contracts, a typed SDK, a CLI and Bedrock Check, from source.", href: "/build" },
+  { n: "03", title: "Build with Bedrock", body: "Contracts on GitHub; a typed SDK, a CLI and Bedrock Check on npm.", href: "/build" },
   { n: "04", title: "Research and threat model", body: "The invariant, the paper and what it does not claim.", href: "/how" },
 ];
 

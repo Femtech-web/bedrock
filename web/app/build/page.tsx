@@ -22,9 +22,9 @@ const PARTS = [
   {
     name: "SDK and CLI",
     what: "bedrock-continuity 0.1.0: inspect, prepare, check offline, submit, watch, re-read receipts, report what a contract establishes (TypeScript, viem)",
-    get: "cd sdk && pnpm install && pnpm pack",
-    status: "Not on npm yet",
-    tone: "text-warn",
+    get: "npm install bedrock-continuity viem",
+    status: "On npm",
+    tone: "text-ok",
   },
   {
     name: "LMS signer",
@@ -107,8 +107,9 @@ export default function BuildPage() {
           ))}
         </ul>
         <p className="mt-3 text-[0.85rem] text-muted">
-          <code className="inline-code">make sdk-fresh</code> packs the SDK, installs it into an empty project outside the repository, and uses the library, the
-          CLI and the Solidity sources against diana, read-only. Nobody outside this project uses Bedrock yet.
+          <code className="inline-code">make sdk-registry</code> installs the published package from npm into an empty project outside the repository and uses the
+          library, the CLI and the Solidity sources against diana, read-only; <code className="inline-code">make sdk-fresh</code> does the same with a build from
+          source. Nobody outside this project uses Bedrock yet.
         </p>
       </section>
 

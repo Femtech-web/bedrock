@@ -1,16 +1,21 @@
 #!/usr/bin/env bash
-# Installs the packed SDK into an empty project outside the repository and uses
-# it the way an outside developer would: library, CLI, and Solidity sources.
-# Reads diana; sends nothing.
+# Installs the packed SDK (or, with --registry, the published package from npm)
+# into an empty project outside the repository and uses it the way an outside
+# developer would: library, CLI, and Solidity sources. Reads diana; sends nothing.
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-(cd "$here" && pnpm -s pack --pack-destination "$work" >/dev/null)
+if [ "${1:-}" = "--registry" ]; then
+  pkg="bedrock-continuity@$(node -p 'require(process.argv[1]).version' "$here/package.json")"
+else
+  (cd "$here" && pnpm -s pack --pack-destination "$work" >/dev/null)
+  pkg="$(ls "$work"/bedrock-continuity-*.tgz)"
+fi
 cd "$work"
 npm init -y >/dev/null && npm pkg set type=module >/dev/null
-npm install --silent ./bedrock-continuity-*.tgz viem@2.58.8
+npm install --silent --registry=https://registry.npmjs.org/ "$pkg" viem@2.58.8
 
 cat > read.mjs <<'JS'
 import { createPublicClient, http } from "viem";
@@ -39,4 +44,4 @@ code = re.search(r"```solidity\n((?:import .*\n)*\n?contract Treasury[\s\S]*?)``
 open("src/Treasury.sol", "w").write("// SPDX-License-Identifier: MIT\npragma solidity ^0.8.28;\n\n" + code.replace('"bedrock/', '"bedrock-continuity/contracts/'))
 PY
 forge build >/dev/null && echo "solidity: docs/integration.md's Treasury compiles against the package's sources"
-echo "fresh-project: PASS"
+echo "fresh-project: PASS (${pkg##*/})"

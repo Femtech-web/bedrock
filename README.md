@@ -104,7 +104,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
 ## Quick start
 
 ```sh
-make verify        # RFC vectors via lms-go, 75 Foundry tests, signer tests under -race, tool typecheck
+make verify        # RFC vectors via lms-go, 76 Foundry tests, signer tests under -race, tool typecheck
 ```
 
 Requirements: Foundry, Go ≥ 1.24, Node ≥ 20 with pnpm, Python 3.
@@ -139,7 +139,7 @@ docs/                        guarantees, threat model, signer state, ADRs, integ
 - **Consensus is out of scope.** QoreChain validators sign with ed25519; no application can survive a break there.
 - **Network admission still depends on ML-DSA.** Every EVM sender on diana needs a registered ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is independent at the application level only.
 - **The software LMS signer does not meet NIST SP 800-208**, which requires hardware for stateful keys. A full rollback of its directory cannot be detected.
-- **Not audited.** The QCAI two-stage review is recorded in [docs/AUDIT.md](docs/AUDIT.md). Passing tests are not an audit.
+- **Not audited.** QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](docs/AUDIT.md). Neither AI review nor passing tests is an audit.
 
 ## Credits
 

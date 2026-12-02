@@ -16,4 +16,4 @@ Context for the reviewer:
 - Intended guarantees: [../guarantees.md](../guarantees.md).
 - Threat model and bypass checklist: [../threat-model.md](../threat-model.md).
 - Known non-guarantees: consensus, network admission, recovery-key theft, software signer rollback.
-- Tests: `make verify`; 75 Foundry tests including invariants, plus independent RFC 8554 and lms-go vectors.
+- Tests: `make verify`; 76 Foundry tests including invariants, plus independent RFC 8554 and lms-go vectors.

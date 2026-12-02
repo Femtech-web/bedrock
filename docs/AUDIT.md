@@ -5,7 +5,7 @@ The fest requires a two-stage review with QoreChain's QCAI auditor. This file re
 | Stage | Scope (commit) | Date | Report | Status |
 |---|---|---|---|---|
 | 1. Initial review | working tree before the first commit | 2026-12-01 | [`qcai-stage-1-2026-12-01.pdf`](audit/qcai-stage-1-2026-12-01.pdf) | done: score 75/100, risk Medium, 5 findings |
-| 2. Re-review after fixes | pending | pending | `docs/audit/qcai-stage-2-<date>.pdf` | to run on the regenerated `qcai-input.sol` |
+| 2. Re-review after fixes | `qcai-input.sol` from commit 1172d29, with the F3 fix (sha256 `35bd2191…`) | 2026-12-02 | [`qcai-stage-2-2026-12-02.pdf`](audit/qcai-stage-2-2026-12-02.pdf) | done: score 85/100, risk Medium, 5 findings, the same five as Stage 1 |
 
 Both stages review [`docs/audit/qcai-input.sol`](audit/qcai-input.sol) with the setting **Ethereum (EVM/Solidity)**.
 
@@ -41,7 +41,19 @@ QCAI's titles, severities and locations are quoted as reported. Each finding has
 
 **Effect on the live deployment.** The F3 fix changed `BedrockCore`'s bytecode, so the vault deployed earlier no longer matched the source. We redeployed, reran the drill (13/13) and rebuilt the challenge. The earlier run is archived in [`docs/results/run-1/`](results/run-1/). The redeploy also surfaced an operational rule, one recovery key per deployment ([details](results/README.md#runs)).
 
-**For Stage 2.** F1, F2, F4 and F5 describe intended behaviour; we expect QCAI may raise them again, and the responses above stand. Stage 2 reviews the regenerated `qcai-input.sol`, which contains the F3 fix.
+### Stage 2 (2026-12-02)
+
+The score rose from 75 to 85. QCAI raised the same five findings again, with the same titles and recommendations except the last. Two severities changed: the HSS loop went from Low to Info, and the rotation finding went from Info to Low and now describes front-running. QCAI's line numbers are approximate, as in Stage 1.
+
+| # | QCAI finding (Stage 2) | Change from Stage 1 | Our assessment | Evidence |
+|---|---|---|---|---|
+| F1 | **Missing Access Control on Critical Functions** (High), `BedrockCore.sol:150` | location only | Stage 1 response stands: `declareIncident` is authorized by the recovery root's signature, not by `msg.sender`, so that any relayer can deliver it | Stage 1 tests |
+| F2 | **Potential Overflow in Exposure Budget Calculation** (Medium), `ExposureBudget.sol:25` | none | Stage 1 response stands: not reachable | Stage 1 tests |
+| F3 | **Unchecked Return Values from External Calls** (Medium), `MLDSAVerifier.sol:25` | none | Stage 1 response stands. The adapter checks success, an exact 32-byte return and the value `true`. The Core-level fix this finding led to is in the reviewed file | Stage 1 tests |
+| F4 | **Unbounded Loop in HSS Library** (Info), `HSS.sol:25` | Low → Info | Stage 1 response stands: at most 7 iterations, checked before the loop | Stage 1 tests |
+| F5 | **Potential Front-Running in Recovery Key Rotation** (Low), `BedrockCore.sol:170`: "consider implementing a time lock … or use a commit-reveal scheme" | Info → Low; "race condition" became "front-running" | **Not exploitable; no change.** The authorization signs the new key's hash, together with the contract, chain, epoch, nonces and deadline. Anyone who copies a pending rotation can only apply the key the roots signed, and whichever copy lands second reverts. Only a key holder can reorder in a way that matters. A thief with the primary key can spend the primary nonce first and so stale a dual-signed rotation. It cannot stale an incident, which uses only the recovery nonce, and an incident is the response to that thief. A time lock would not help in the remaining case, theft of the recovery key itself: the owner's only counter is that same key. That case is a stated non-guarantee ([threat model](threat-model.md), A5) | `test_F5_frontRunnerCanOnlyApplyTheSignedRotation` (new; fails when the signature is not bound to the new key), `test_F5_twoRotationsSignedTogetherCannotBothApply`, `test_primaryActivityNeverStalesRecoverySignature` |
+
+**Effect on the live deployment.** Stage 2 led to no contract change. The new test is test-only, so the run 2 deployment is unchanged, and `pnpm manifest check` still matches its code to this source.
 
 ## Internal review so far
 

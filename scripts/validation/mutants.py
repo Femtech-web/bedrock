@@ -80,6 +80,9 @@ def main():
         results.append({"mutant": m["name"], "file": m["file"], "caught": caught, "failingTests": failed, "suite": summary})
         print(f"{'CAUGHT' if caught else 'MISSED'}  {m['name']}: {len(failed)} failing tests ({', '.join(failed[:4])}{'…' if len(failed) > 4 else ''})")
 
+    # The last run compiled a mutant; leave artifacts that match the real source.
+    subprocess.run(["forge", "build"], cwd=EVM, capture_output=True, check=True)
+
     OUT.write_text(json.dumps({
         "ranAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": "each defect applied alone to the source, full forge test suite run, source restored",

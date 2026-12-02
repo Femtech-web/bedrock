@@ -12,7 +12,7 @@ Bedrock was built by Femtech-web with Claude (Anthropic) as a coding and researc
 
    The developer also set the evidence rule: report real results, including failures, and label every simulated compromise as simulation.
 3. **Build.** The assistant wrote code and tests under that direction. Each result was then checked by something other than the assistant (below).
-4. **AI review of AI-written code.** QoreChain's QCAI auditor reviewed the contracts. The assistant checked each of its five findings against the code. One led to a real fix, and every finding is now pinned by a test ([docs/AUDIT.md](docs/AUDIT.md)).
+4. **AI review of AI-written code.** QoreChain's QCAI auditor reviewed the contracts. The assistant checked each of its five findings against the code. One led to a real fix, and every finding is now pinned by a test. QCAI's second review, of the fixed code, scored 85/100 (up from 75) and raised the same five findings ([docs/AUDIT.md](docs/AUDIT.md)).
 5. **Live again.** The fix changed the bytecode, so the deployment, drill and public challenge were run again on diana. The earlier runs are kept in `docs/results/`.
 
 ## What the assistant did

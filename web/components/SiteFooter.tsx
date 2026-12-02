@@ -1,68 +1,71 @@
 import { Mark } from "./Mark";
-import { NAV } from "@/lib/nav";
+import { EXPERIENCE, RESEARCH } from "@/lib/nav";
 import { COMMIT, REPO, source } from "@/lib/site";
 
-const DOCS = [
-  ["Guarantees", "docs/guarantees.md"],
-  ["Threat model", "docs/threat-model.md"],
-  ["Paper", "docs/paper.md"],
-  ["Integration", "docs/integration.md"],
-  ["Audit record", "docs/AUDIT.md"],
-  ["Results", "docs/results/"],
+const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
+  { title: "Experience", links: EXPERIENCE },
+  {
+    title: "Verify",
+    links: [
+      { href: "/verify", label: "Check it in your browser" },
+      { href: "/verify#review", label: "Security review" },
+      { href: "/verify#limits", label: "Limits and open checks" },
+    ],
+  },
+  {
+    title: "Build",
+    links: [
+      { href: "/build", label: "Quickstart" },
+      { href: "https://www.npmjs.com/package/bedrock-continuity", label: "SDK on npm", external: true },
+      { href: REPO, label: "Source on GitHub", external: true },
+    ],
+  },
+  {
+    title: "Research",
+    links: [
+      ...RESEARCH,
+      { href: source("docs/paper.md"), label: "Paper", external: true },
+      { href: source("docs/threat-model.md"), label: "Threat model", external: true },
+      { href: source("docs/AUDIT.md"), label: "Audit record", external: true },
+    ],
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-28 border-t border-rule bg-sunk/60">
-      <div className="shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="max-w-md">
+    <footer className="mt-32 border-t border-rule-soft">
+      <div className="shell grid grid-cols-2 gap-x-8 gap-y-10 py-14 md:grid-cols-[1.5fr_repeat(4,1fr)]">
+        <div className="col-span-2 max-w-sm md:col-span-1">
           <div className="flex items-center gap-2.5">
             <Mark className="h-5 w-5" />
-            <span className="font-display text-lg">Bedrock</span>
+            <span className="font-display text-[1.05rem]">Bedrock</span>
           </div>
-          <p className="mt-4 text-[0.92rem] leading-relaxed text-muted">
-            Application-level cryptographic continuity for QoreChain. Built for the Build Before Q-Day fest.
+          <p className="mt-4 text-[0.88rem] leading-relaxed text-muted">
+            Cryptographic continuity for QoreChain applications. Built for the Build Before Q-Day fest.
           </p>
-          <p className="mt-4 text-[0.86rem] leading-relaxed text-muted">
-            Testnet only. Key compromise is simulated by publishing keys; no cryptanalysis is claimed. Not audited: QCAI&rsquo;s AI review is
-            recorded in the audit file, and neither it nor passing tests is an audit.
+          <p className="mt-3 text-[0.82rem] leading-relaxed text-idle">
+            Testnet only. Key compromise is simulated by publishing keys; no cryptanalysis is claimed. Not audited: AI reviews and passing tests are
+            recorded in the audit file, and neither is an audit.
           </p>
         </div>
-        <nav aria-label="Pages">
-          <p className="kicker">Pages</p>
-          <ul className="mt-4 space-y-2 text-[0.92rem]">
-            <li>
-              <a href="/" className="link">
-                Overview
-              </a>
-            </li>
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <a href={n.href} className="link">
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Documents">
-          <p className="kicker">In the repository</p>
-          <ul className="mt-4 space-y-2 text-[0.92rem]">
-            {DOCS.map(([label, path]) => (
-              <li key={path}>
-                <a href={source(path)} target="_blank" rel="noreferrer" className="link">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {COLUMNS.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <p className="text-[0.82rem] font-medium text-ink">{c.title}</p>
+            <ul className="mt-3 space-y-2 text-[0.86rem]">
+              {c.links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} {...("external" in l && l.external ? { target: "_blank", rel: "noreferrer" } : {})} className="text-muted transition-colors hover:text-ink">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
-      <div className="border-t border-rule">
-        <div className="shell flex flex-wrap items-center justify-between gap-3 py-5 font-mono text-[0.72rem] text-muted">
-          <span>
-            Every result on this site is read from the repository&rsquo;s records at build time, or from diana in your browser.
-          </span>
+      <div className="border-t border-rule-soft">
+        <div className="shell flex flex-wrap items-center justify-between gap-3 py-5 font-mono text-[0.7rem] text-idle">
+          <span>Every result here is read from the repository&rsquo;s records at build time, or from diana in your browser.</span>
           <span>
             {COMMIT ? (
               <>
@@ -70,9 +73,10 @@ export function SiteFooter() {
                 <a href={`${REPO}/tree/${COMMIT}`} target="_blank" rel="noreferrer" className="link">
                   {COMMIT.slice(0, 7)}
                 </a>
+                {" · "}
               </>
             ) : null}
-            {COMMIT ? " · " : ""}MIT
+            MIT
           </span>
         </div>
       </div>

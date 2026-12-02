@@ -54,14 +54,32 @@ import {BedrockCore} from "bedrock/core/BedrockCore.sol";
 import {ExposureBudget} from "bedrock/core/ExposureBudget.sol";
 
 contract Treasury is BedrockCore {
-    bytes32 constant GRANT = keccak256("Grant(address to,uint256 amount)");
+    bytes32 constant GRANT =
+        keccak256("Grant(address to,uint256 amount)");
 
-    constructor(address mldsaVerifier, bytes memory mldsaKey, address owner, bytes memory lmsKey)
-        BedrockCore(mldsaVerifier, mldsaKey, owner, lmsKey, ExposureBudget.Policy(1 ether, 5 ether, 1 days), 2 days)
+    constructor(
+        address mldsaVerifier,
+        bytes memory mldsaKey,
+        address owner,
+        bytes memory lmsKey
+    )
+        BedrockCore(
+            mldsaVerifier,
+            mldsaKey,
+            owner,
+            lmsKey,
+            ExposureBudget.Policy(1 ether, 5 ether, 1 days),
+            2 days
+        )
     {}
 
-    function grant(address to, uint256 amount, Authorization calldata auth) external {
-        Signers signers = _authorize(keccak256(abi.encode(GRANT, to, amount)), auth);
+    function grant(
+        address to,
+        uint256 amount,
+        Authorization calldata auth
+    ) external {
+        Signers signers =
+            _authorize(keccak256(abi.encode(GRANT, to, amount)), auth);
         _charge(signers, amount);
         (bool ok,) = to.call{value: amount}("");
         require(ok);

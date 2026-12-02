@@ -24,10 +24,10 @@ export function LiveBlock() {
   }, []);
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-rule bg-card/70 px-3 py-1 font-mono text-[0.72rem] text-muted" title="Latest block on QoreChain's diana testnet, read from your browser">
-      <span className={`live-dot h-1.5 w-1.5 rounded-full ${down ? "bg-idle text-idle" : "bg-ok text-ok"}`} aria-hidden="true" />
+    <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] text-muted" title="Latest block on QoreChain's diana testnet, read from your browser">
+      <span className={`h-1.5 w-1.5 rounded-full ${down ? "bg-idle" : "bg-ok"}`} aria-hidden="true" />
       <span>diana</span>
-      <span className="num text-ink" aria-live="polite">
+      <span className="num text-ink-2">
         {down ? "unreachable" : block === null ? "…" : `#${int(block)}`}
       </span>
     </span>

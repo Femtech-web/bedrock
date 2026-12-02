@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import baselines from "@/data/baselines.json";
 import { ExposureLedger } from "@/components/ExposureLedger";
 import { Matrix, SCENARIOS } from "@/components/Matrix";
-import { Kicker, PageHead, SectionHead, Source } from "@/components/ui";
+import { Kicker, PageHead, SectionHead, Source, SubNav } from "@/components/ui";
+import { RESEARCH } from "@/lib/nav";
 
 export const metadata: Metadata = {
   title: "Four designs, three failures",
@@ -45,6 +46,7 @@ const REPRODUCE = [
 export default function ComparePage() {
   return (
     <div className="shell">
+      <SubNav items={RESEARCH} current="/compare" />
       <PageHead kicker="The honest comparison · local Foundry tests" title="Four designs, three failures.">
         <p>
           The same attacks against designs that each hold a {baselines.treasury} QOR treasury. D is OpenZeppelin 5.6.1&rsquo;s{" "}
@@ -102,7 +104,7 @@ export default function ComparePage() {
         <ol className="panel mt-10 divide-y divide-rule-soft overflow-hidden">
           {REPRODUCE.map((r, i) => (
             <li key={r.what} className="grid gap-x-6 gap-y-1 px-6 py-5 sm:grid-cols-[2rem_15rem_1fr]">
-              <span className="font-mono text-[0.75rem] text-lms">0{i + 1}</span>
+              <span className="font-mono text-[0.75rem] text-idle">0{i + 1}</span>
               <span className="text-ink">{r.what}</span>
               <span className="text-[0.92rem] leading-relaxed text-muted">{r.how}</span>
             </li>

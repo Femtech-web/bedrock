@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import deployment from "@/data/deployment.json";
 import drill from "@/data/drill.json";
 import { UseVault } from "@/components/UseVault";
-import { Address, Ext, PageHead, SectionHead, Source } from "@/components/ui";
+import { Address, Ext, PageHead, SectionHead, Source, SubNav } from "@/components/ui";
+import { EXPERIENCE } from "@/lib/nav";
 import { utc } from "@/lib/format";
 import { source } from "@/lib/site";
 
@@ -29,6 +30,7 @@ const STEPS = [
 export default function UsePage() {
   return (
     <div className="shell">
+      <SubNav items={EXPERIENCE} current="/use" />
       <PageHead kicker="Use it · diana testnet · QoreX" title="The daily key is retired. Deposits and withdrawals still work.">
         <p>
           This is the drill vault. Since the incident on {utc(drill.ranAt)} it has been in Recovery mode: its ML-DSA root can authorize nothing. Deposits,
@@ -48,7 +50,7 @@ export default function UsePage() {
         <ol className="panel divide-y divide-rule-soft overflow-hidden">
           {STEPS.map((s, i) => (
             <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-3 px-6 py-5">
-              <span className="font-mono text-[0.75rem] text-lms">0{i + 1}</span>
+              <span className="font-mono text-[0.75rem] text-idle">0{i + 1}</span>
               <div>
                 <p className="text-[1rem] text-ink">{s.title}</p>
                 <p className="mt-1 text-[0.9rem] leading-relaxed text-muted">{s.body}</p>

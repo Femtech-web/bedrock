@@ -28,7 +28,7 @@ function Value({ design, scenario, cell }: { design: Design; scenario: "K" | "F"
     );
   }
   const take = Number(cell.take);
-  const color = take === 0 ? "text-ok" : take >= Number(baselines.treasury) ? "text-loss" : "text-lms";
+  const color = take === 0 ? "text-ok" : take >= Number(baselines.treasury) ? "text-loss" : "text-ink-2";
   return (
     <>
       <span className={`num font-medium ${color}`}>{take} lost</span>
@@ -68,7 +68,7 @@ export function Matrix({ ids, lmsColumn = true }: { ids?: string[]; lmsColumn?: 
           {rows.map((d) => {
             const bedrock = d.id === "C";
             return (
-              <tr key={d.id} className={`border-t border-rule-soft align-top ${bedrock ? "bg-lms-soft/50" : ""}`}>
+              <tr key={d.id} className={`border-t border-rule-soft align-top ${bedrock ? "bg-raised" : ""}`}>
                 <th scope="row" className={`px-5 py-4 font-normal sm:px-6 ${bedrock ? "shadow-[inset_3px_0_0_var(--lms)]" : ""}`}>
                   <span className="flex items-baseline gap-2">
                     <span className="font-mono text-[0.75rem] text-muted">{d.id}</span>

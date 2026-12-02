@@ -5,21 +5,23 @@ import { REPO } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-rule-soft bg-paper/95 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded focus:bg-brand focus:px-3 focus:py-1 focus:text-paper">
         Skip to content
       </a>
-      <div className="shell flex h-16 items-center gap-6">
+      <div className="shell flex h-14 items-center gap-6 md:h-16">
         <a href="/" className="flex items-center gap-2.5" aria-label="Bedrock, home">
           <Mark />
-          <span className="font-display text-[1.2rem] leading-none font-semibold tracking-[-0.01em] [font-stretch:112%]">Bedrock</span>
+          <span className="font-display text-[1.15rem] leading-none font-medium tracking-[-0.01em] [font-stretch:110%]">Bedrock</span>
         </a>
-        <nav aria-label="Main" className="hidden flex-1 lg:block">
+        <nav aria-label="Main" className="hidden flex-1 md:block">
           <NavLinks />
         </nav>
         <div className="ml-auto flex items-center gap-3">
-          <LiveBlock />
-          <a href={REPO} target="_blank" rel="noreferrer" className="hidden rounded-full p-1.5 text-ink-2 hover:bg-sunk hover:text-ink sm:block" aria-label="Source on GitHub">
+          <span className="hidden min-[480px]:inline-flex">
+            <LiveBlock />
+          </span>
+          <a href={REPO} target="_blank" rel="noreferrer" className="rounded-full p-1.5 text-ink-2 hover:bg-sunk hover:text-ink" aria-label="Source on GitHub">
             <svg viewBox="0 0 16 16" className="h-5 w-5" aria-hidden="true">
               <path
                 fill="currentColor"
@@ -29,7 +31,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <nav aria-label="Main" className="shell overflow-x-auto pb-2.5 [scrollbar-width:none] [mask-image:linear-gradient(90deg,black_82%,transparent)] lg:hidden">
+      <nav aria-label="Main" className="shell pb-2 md:hidden">
         <NavLinks />
       </nav>
     </header>

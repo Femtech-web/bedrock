@@ -137,9 +137,9 @@ Then the capped vault's owner responded (`docs/results/g4-exposure-response.json
 | Existing standards, used as specified | LMS/HSS (RFC 8554 [1]), ML-DSA-87 (FIPS 204 [3]) through QoreChain's precompile, ERC-7913 key verification [5], EIP-712 digests |
 | Existing work we compare against | OpenZeppelin 5.6.1 `MultiSignerERC7913` (baseline D, unmodified) [6], guardians, hybrid signatures (§7) |
 | Bedrock's contribution | The authority rules: a cumulative single-family cap, incident declaration reserved to the recovery family, epoch voiding of immature grants, operation without the failed verifier. Also the Solidity LMS verifier and the operator and SDK tooling |
-| Checked against independent references | RFC 8554 Test Cases 1 and 2; 371 / 371 verdicts agree with Trail of Bits' lms-go [7], and 9,245 more in the review set, H5 to H25 |
+| Checked against independent references | RFC 8554 Test Cases 1 and 2; 371 / 371 verdicts agree with Trail of Bits' lms-go [7], and 9,245 more in the review set, H5 to H25. H20 and H25 are checked at their last leaf, with lms-go one-time signatures on random authentication paths; no full H25 key was generated |
 | Tested, not proven | The invariant and properties P1–P10: Foundry invariant campaigns, scenarios, mutation checks, the baselines. Passing runs are evidence, not proof |
-| Reviewed, not audited | Two QCAI stages (automated); an AI-assisted review of the signer (9 findings, docs/signer-state.md); an AI-assisted review of the verifier and contracts with symbolic checks (docs/AUDIT.md). No professional audit |
+| Reviewed, not audited | Two QCAI stages (automated); an AI-assisted review of the signer (9 findings, docs/signer-state.md); an AI-assisted review of the verifier and contracts with bounded symbolic checks (docs/AUDIT.md); the multi-charge budget checks have no verdict. No professional audit |
 | Local simulation | Every Foundry result, the SDK's anvil cycle, and the baseline matrix |
 | Live testnet experiments | The diana deployment, the 12-transaction drill and the public challenge, each with transaction hashes that `make verify-live` re-reads |
 | Assumptions | SHA-256 is secure; the LMS key is held under the operating model in docs/signer-state.md; QoreChain consensus and admission are sound (§8) |

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import challenge from "@/data/challenge.json";
 import { ChallengeBoard } from "@/components/ChallengeBoard";
 import { RefusalProbe } from "@/components/RefusalProbe";
-import { Address, Command, Ext, Kicker, PageHead, SectionHead, Source, Status, Tx } from "@/components/ui";
+import { Address, Command, Disclose, Ext, Kicker, PageHead, SectionHead, Source, Status, SubNav, Tx } from "@/components/ui";
 import { int, qor } from "@/lib/format";
+import { EXPERIENCE } from "@/lib/nav";
 import { REPO, source } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,6 +16,14 @@ const recorded = { A: "0", B: "0", C: String(BigInt(Math.round(Number(challenge.
 const time = (iso: string) => iso.slice(11, 19);
 
 type Event = (typeof challenge.events)[number];
+
+const STEPS: { title: string; body: string; events: number[]; tone: string }[] = [
+  { title: "Normal operation", body: "All three vaults hold 0.3 QOR in Normal mode, and every ML-DSA key is public.", events: [0], tone: "bg-idle" },
+  { title: "Compromise", body: "With the published keys, A and B are emptied in two transactions.", events: [1, 2], tone: "bg-loss" },
+  { title: "Exposure protection", body: "The same attempt on C is refused. Only its single-family budget, 0.05 QOR, goes through.", events: [3, 4], tone: "bg-warn" },
+  { title: "Independent recovery", body: "C's offline LMS root retires the published key. An unrelated account delivers it.", events: [6], tone: "bg-lms" },
+  { title: "Continued operation", body: "The published key is refused before verification. C holds 0.25 QOR in Recovery mode.", events: [7, 8], tone: "bg-ok" },
+];
 
 function EventRow({ e }: { e: Event }) {
   if ("status" in e && e.status) {
@@ -29,33 +38,15 @@ function EventRow({ e }: { e: Event }) {
       </div>
     );
   }
-  if ("response" in e && e.response) {
-    return (
-      <div>
-        <p className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full bg-lms-soft px-2 py-0.5 font-mono text-[0.68rem] text-lms uppercase">LMS response</span>
-          <span className="font-medium text-ink">{e.response}</span>
-        </p>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.84rem] text-muted">
-          {e.tx && (
-            <>
-              <Tx hash={e.tx.hash} /> <span>relayed by an unrelated account</span> <span className="num">{int(e.tx.gasUsed)} gas</span>
-            </>
-          )}
-        </p>
-      </div>
-    );
-  }
   const refused = "outcome" in e && e.outcome === "refused";
-  const budget = !refused && "attempt" in e && /budget/.test(e.attempt ?? "");
-  const badge = refused ? "bg-ok-soft text-ok" : budget ? "bg-lms-soft text-lms" : "bg-loss-soft text-loss";
+  const label = "response" in e && e.response ? "LMS response" : refused ? "refused" : /budget/.test(("attempt" in e && e.attempt) || "") ? "within budget" : "taken";
   return (
     <div>
-      <p className="flex flex-wrap items-center gap-2">
-        <span className={`rounded-full px-2 py-0.5 font-mono text-[0.68rem] uppercase ${badge}`}>{refused ? "refused" : budget ? "within budget" : "taken"}</span>
-        <span className="font-medium text-ink">{"attempt" in e ? e.attempt : ""}</span>
+      <p className="text-ink">
+        <span className="mr-2 font-mono text-[0.7rem] text-muted uppercase">{label}</span>
+        {"response" in e && e.response ? e.response : "attempt" in e ? e.attempt : ""}
       </p>
-      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.84rem] text-muted">
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.84rem] text-muted">
         {refused && "reason" in e ? (
           <>
             <code className="inline-code">{e.reason}</code>
@@ -64,6 +55,7 @@ function EventRow({ e }: { e: Event }) {
         ) : e.tx ? (
           <>
             <Tx hash={e.tx.hash} /> <span className="num">{int(e.tx.gasUsed)} gas</span>
+            {"response" in e && <span>relayed by an unrelated account</span>}
           </>
         ) : null}
       </p>
@@ -83,144 +75,165 @@ const RULES = [
 
 export default function ChallengePage() {
   const p = challenge.policy;
+  const ev = challenge.events;
   return (
     <div className="shell">
-      <PageHead kicker="Open challenge · diana testnet" title="Every ML-DSA key is public. The claim is still open.">
+      <SubNav items={EXPERIENCE} current="/challenge" />
+      <PageHead kicker="Live challenge · diana testnet" title="Every daily key is public. Bedrock’s vault still holds.">
         <p>
           Three vaults on QoreChain&rsquo;s diana testnet each started with {qor(challenge.fundedEach)} QOR. Every ML-DSA-87 secret key that controls
-          them is published in <Ext href={source("challenge/keys.json")}>challenge/keys.json</Ext>. That simulates a failure of the whole ML-DSA family:
-          anyone can sign as any of these keys. Vault C&rsquo;s LMS recovery key is the only key that stays secret.
+          them is published in <Ext href={source("challenge/keys.json")}>challenge/keys.json</Ext>, which simulates a failure of the whole family. Only
+          vault C&rsquo;s LMS recovery key is secret.
         </p>
       </PageHead>
 
-      <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.85rem] text-muted">
-        <Status kind="live" />
-        Balances and C&rsquo;s mode, read from diana now. If diana is unreachable, the board says so and shows the last recorded state.
-      </p>
       <ChallengeBoard vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} variant="full" />
 
-      <div className="mt-12 grid grid-cols-1 gap-8 border-y border-rule py-10 lg:grid-cols-[auto_1fr] lg:gap-16">
-        <Kicker className="pt-1.5">The claim under test</Kicker>
-        <p className="max-w-3xl font-serif text-[1.55rem] leading-snug sm:text-[1.8rem]">
+      <figure className="mt-20 border-y border-rule-soft py-12">
+        <Kicker>The claim under test</Kicker>
+        <blockquote className="mt-5 max-w-4xl font-display text-[1.6rem] leading-snug font-light tracking-[-0.02em] text-ink sm:text-[2rem]">
           With every ML-DSA key public, nobody can take more than the {qor(p.periodLimit)} QOR budget C has already paid out, and nobody could stop
           C&rsquo;s recovery root from retiring the published key.
-        </p>
-      </div>
+        </blockquote>
+      </figure>
 
-      <section className="mt-16">
-        <RefusalProbe vault={challenge.vaults.C} primaryKey={challenge.cPrimaryKey} />
+      <section className="mt-24">
+        <SectionHead kicker="What happened · our own first attempt" title="Two vaults emptied. One held.">
+          <p>
+            We made the first attempt ourselves on 2026-12-01, with the published keys and a separate attacker account. This is recorded history, not
+            the live state above.
+          </p>
+        </SectionHead>
+        <p className="mt-6">
+          <Status kind="onchain">Verified on chain · re-read by make verify-live</Status>
+        </p>
+        <ol className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-5">
+          {STEPS.map((s, i) => {
+            const first = ev[s.events[0]];
+            const txs = s.events.map((k) => ev[k]).filter((e) => e.tx);
+            return (
+              <li key={s.title} className="relative border-t border-rule pt-5">
+                <span aria-hidden="true" className={`absolute -top-[3.5px] left-0 h-1.5 w-1.5 rounded-full ${s.tone}`} />
+                <p className="font-mono text-[0.7rem] text-idle">
+                  {i + 1} · {time(first.at)} UTC
+                </p>
+                <h3 className="mt-2 text-[1.1rem] leading-snug">{s.title}</h3>
+                <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{s.body}</p>
+                {txs.length > 0 && (
+                  <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
+                    {txs.map((e) => (
+                      <Tx key={e.tx!.hash} hash={e.tx!.hash} className="text-[0.78rem] text-muted" />
+                    ))}
+                  </p>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-12">
+          <Disclose summary="Every event, with blocks, gas and refusal reasons" meta={<span className="font-mono text-[0.72rem] text-muted">{ev.length} events</span>}>
+            <ol className="relative border-l border-rule">
+              {ev.map((e, i) => (
+                <li key={i} className="relative grid grid-cols-1 gap-2 pb-6 pl-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
+                  <span aria-hidden="true" className="absolute top-1.5 -left-[3.5px] h-1.5 w-1.5 rounded-full bg-rule" />
+                  <p className="font-mono text-[0.75rem] text-muted">
+                    {time(e.at)} UTC
+                    <span className="block text-idle">block {int(e.block)}</span>
+                  </p>
+                  <EventRow e={e} />
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2 max-w-3xl text-[0.9rem] leading-relaxed text-muted">
+              Every event is in <Ext href={source("docs/results/challenge-live.json")}>challenge-live.json</Ext>. An earlier set of challenge vaults, built
+              before the QCAI Stage 1 fix and with different keys, behaved the same way: <Ext href={source("docs/results/run-1/")}>run-1</Ext>.
+            </p>
+          </Disclose>
+        </div>
       </section>
 
       <section className="mt-24">
-        <SectionHead kicker="The first attempt · ours · 2026-12-01" title="Two vaults emptied. One held.">
-          <p>
-            We made the first attempt ourselves, with the published keys and a separate attacker account. Every event is in{" "}
-            <Ext href={source("docs/results/challenge-live.json")}>challenge-live.json</Ext>; every hash opens on QoreChain&rsquo;s explorer.
-          </p>
-        </SectionHead>
-        <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.85rem] text-muted">
-          <Status kind="onchain" />
-          Recorded 2026-12-01; every transaction re-read by <code className="inline-code">make verify-live</code>. This is history, not the live state above.
-        </p>
-        <ol className="relative mt-6 border-l border-rule pl-0">
-          {challenge.events.map((e, i) => (
-            <li key={i} className="relative grid grid-cols-1 gap-2 pb-7 pl-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6 sm:pl-8">
-              <span
-                aria-hidden="true"
-                className={`absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full ring-4 ring-paper ${"status" in e ? "bg-rule" : "response" in e ? "bg-lms" : "outcome" in e && e.outcome === "refused" ? "bg-ok" : /budget/.test(("attempt" in e && e.attempt) || "") ? "bg-lms" : "bg-loss"}`}
-              />
-              <p className="font-mono text-[0.75rem] text-muted">
-                {time(e.at)} UTC
-                <span className="block text-idle">block {int(e.block)}</span>
-              </p>
-              <EventRow e={e} />
-            </li>
-          ))}
-        </ol>
-        <p className="mt-2 max-w-3xl text-[0.95rem] leading-relaxed text-muted">
-          A and B are empty. C holds {challenge.stillHolds} QOR, guarded by a published ML-DSA key and an LMS key that is not published. An earlier set of
-          challenge vaults, built before the QCAI Stage 1 fix and with different keys, behaved the same way:{" "}
-          <Ext href={source("docs/results/run-1/")}>run-1</Ext>.
-        </p>
+        <RefusalProbe vault={challenge.vaults.C} primaryKey={challenge.cPrimaryKey} />
       </section>
 
-      <section className="mt-24 grid grid-cols-1 gap-10 lg:grid-cols-2">
+      <section className="mt-24 grid grid-cols-1 gap-12 lg:grid-cols-2">
         <div>
-          <SectionHead kicker="Try it" title="Anything you can build with the published keys counts.">
+          <SectionHead kicker="Take the challenge" title="Anything you can build with the published keys counts.">
             <p>
               You need a diana account with a registered ML-DSA-87 key and an EVM window (QoreChain&rsquo;s <code className="inline-code">build-before-qday</code>{" "}
               workshop 2 shows how). The script is a convenience.
             </p>
           </SectionHead>
-          <div className="panel mt-8 px-5 py-2">
+          <div className="mt-8 rounded-xl border border-rule-soft bg-sunk px-5 py-2">
             <Command>cd tools && pnpm install</Command>
             <Command note="your own testnet account">export CHALLENGER_PRIVATE_KEY=0x...</Command>
             <Command>pnpm challenge status</Command>
             <Command>pnpm challenge attempt C 0xYourAddress</Command>
           </div>
         </div>
-        <div>
-          <SectionHead kicker="Ground rules" title="What is in scope, and what would count as a win." />
-          <ul className="mt-8 space-y-5 text-[0.97rem] leading-relaxed text-ink-2">
-            {RULES.map((r) => (
-              <li key={r.title} className="border-l-2 border-rule pl-5">
-                <span className="font-semibold text-ink">{r.title}</span> {r.body}
-              </li>
-            ))}
-            <li className="border-l-2 border-lms/60 pl-5">
-              <span className="font-semibold text-ink">What counts as a counterexample.</span> Any one of these on vault C: its treasury (0.25 QOR, not counting anyone&rsquo;s own deposit) shrinks without a signature
-              from its LMS recovery key; it accepts any authorization signed with its published ML-DSA key; or its mode, epoch or keys change without its
-              LMS key.
-            </li>
-            <li className="border-l-2 border-rule pl-5">
-              <span className="font-semibold text-ink">Reporting.</span> For a challenge result, <Ext href={`${REPO}/issues`}>open an issue</Ext> with the
-              transaction hashes. For a defect in Bedrock&rsquo;s code that could affect other deployments, report it privately first through the
-              repository&rsquo;s <Ext href={`${REPO}/security`}>Security tab</Ext>. Issues in QoreChain itself belong with QoreChain, under its own
-              disclosure policy.
-            </li>
-          </ul>
+        <div className="lg:pt-10">
+          <h3 className="text-[1.25rem]">What counts as a counterexample</h3>
+          <p className="mt-3 text-[0.98rem] leading-relaxed text-ink-2">
+            Any one of these on vault C: its treasury ({challenge.stillHolds} QOR, not counting anyone&rsquo;s own deposit) shrinks without a signature from
+            its LMS recovery key; it accepts any authorization signed with its published ML-DSA key; or its mode, epoch or keys change without its LMS key.
+          </p>
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-muted">
+            For a challenge result, <Ext href={`${REPO}/issues`}>open an issue</Ext> with the transaction hashes. For a defect in Bedrock&rsquo;s code that
+            could affect other deployments, report it privately first through the repository&rsquo;s <Ext href={`${REPO}/security`}>Security tab</Ext>.
+            Issues in QoreChain itself belong with QoreChain, under its own disclosure policy.
+          </p>
         </div>
       </section>
 
-      <section className="mt-24">
-        <Kicker>The three contracts</Kicker>
-        <div className="panel mt-5 overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-left text-[0.9rem]">
-            <thead>
-              <tr className="border-b border-rule text-[0.8rem] text-muted">
-                <th scope="col" className="px-6 py-3 font-medium">Vault</th>
-                <th scope="col" className="px-4 py-3 font-medium">Address</th>
-                <th scope="col" className="px-4 py-3 font-medium">Deployment</th>
-                <th scope="col" className="px-6 py-3 text-right font-medium">Gas</th>
-              </tr>
-            </thead>
-            <tbody>
-              {challenge.deployTxs
-                .filter((t) => t.label.startsWith("deploy"))
-                .map((t) => {
-                  const k = t.label.match(/challenge (\w)/)?.[1] as "A" | "B" | "C";
-                  return (
-                    <tr key={t.hash} className="border-t border-rule-soft">
-                      <th scope="row" className="px-6 py-3 text-left font-normal">
-                        <span className="font-mono text-muted">{k}</span> <span className="text-ink-2">{t.label.replace(/^deploy challenge \w \(|\)$/g, "")}</span>
-                      </th>
-                      <td className="px-4 py-3">
-                        <Address address={challenge.vaults[k]} />
-                      </td>
-                      <td className="px-4 py-3">
-                        <Tx hash={t.hash} />
-                      </td>
-                      <td className="num px-6 py-3 text-right text-muted">{int(t.gasUsed)}</td>
-                    </tr>
-                  );
-                })}
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-4 text-[0.88rem] text-muted">
-          C&rsquo;s policy: {qor(p.periodLimit)} QOR per {Number(p.periodLength) / 3600}-hour window for either root alone, {qor(p.cap)} QOR between dual
-          checkpoints. <Source path="deployments/diana/challenge.json" className="ml-1" />
-        </p>
+      <section className="mt-16">
+        <Disclose summary="Scope and ground rules">
+          <ul className="max-w-3xl space-y-3 text-[0.95rem] leading-relaxed text-muted">
+            {RULES.map((r) => (
+              <li key={r.title}>
+                <span className="font-medium text-ink">{r.title}</span> {r.body}
+              </li>
+            ))}
+          </ul>
+        </Disclose>
+        <Disclose summary="The three contracts and C’s policy">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[36rem] text-left text-[0.9rem]">
+              <thead>
+                <tr className="text-[0.8rem] text-muted">
+                  <th scope="col" className="py-2 pr-4 font-medium">Vault</th>
+                  <th scope="col" className="px-4 py-2 font-medium">Address</th>
+                  <th scope="col" className="px-4 py-2 font-medium">Deployment</th>
+                  <th scope="col" className="py-2 pl-4 text-right font-medium">Gas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {challenge.deployTxs
+                  .filter((t) => t.label.startsWith("deploy"))
+                  .map((t) => {
+                    const k = t.label.match(/challenge (\w)/)?.[1] as "A" | "B" | "C";
+                    return (
+                      <tr key={t.hash} className="border-t border-rule-soft">
+                        <th scope="row" className="py-3 pr-4 text-left font-normal">
+                          <span className="font-mono text-muted">{k}</span> <span className="text-ink-2">{t.label.replace(/^deploy challenge \w \(|\)$/g, "")}</span>
+                        </th>
+                        <td className="px-4 py-3">
+                          <Address address={challenge.vaults[k]} />
+                        </td>
+                        <td className="px-4 py-3">
+                          <Tx hash={t.hash} />
+                        </td>
+                        <td className="num py-3 pl-4 text-right text-muted">{int(t.gasUsed)}</td>
+                      </tr>
+                    );
+                  })}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[0.88rem] text-muted">
+            C&rsquo;s policy: {qor(p.periodLimit)} QOR per {Number(p.periodLength) / 3600}-hour window for either root alone, {qor(p.cap)} QOR between dual
+            checkpoints. <Source path="deployments/diana/challenge.json" className="ml-1" />
+          </p>
+        </Disclose>
       </section>
     </div>
   );

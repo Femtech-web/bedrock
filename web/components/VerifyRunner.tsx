@@ -161,7 +161,7 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
           <div>
             <p className="kicker">{phase === "running" ? "Reading diana…" : phase === "done" ? "Finished" : phase === "error" ? "Stopped" : "Ready"}</p>
             <p className="mt-3 flex items-baseline gap-3">
-              <span className={`num font-display text-[3.6rem] leading-none ${failed ? "text-loss" : "text-ink"}`}>{passed}</span>
+              <span className={`num font-display text-[3.6rem] leading-none font-light tracking-[-0.03em] ${failed ? "text-loss" : "text-ink"}`}>{passed}</span>
               <span className="num font-display text-[1.6rem] text-muted">/ {total}</span>
               <span className="text-[0.95rem] text-muted">checks pass{failed ? `, ${failed} fail` : ""}</span>
             </p>
@@ -186,7 +186,7 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
             {phase === "running" ? "Running" : "Run again"}
           </button>
         </div>
-        <div className="border-t border-rule bg-sunk/70 px-6 py-3.5 text-[0.86rem] text-muted sm:px-8">
+        <div className="border-t border-rule-soft px-6 py-3.5 text-[0.86rem] text-muted sm:px-8">
           The repository&rsquo;s own run, <code className="inline-code">make verify-live</code>, recorded{" "}
           <span className="text-ink">
             {plan.cli.passed} passed, {plan.cli.failed} failed
@@ -195,7 +195,7 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
         </div>
       </div>
 
-      <div className="space-y-3">
+      <div className="panel divide-y divide-rule-soft overflow-hidden">
         {GROUPS.map((g) => {
           const list = checks.filter((c) => c.group === g.id);
           const expected =
@@ -203,7 +203,7 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
           const ok = list.filter((c) => c.pass).length;
           const complete = list.length === expected;
           return (
-            <details key={g.id} className="panel group" open={g.id === "challenge"}>
+            <details key={g.id} className="group">
               <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:px-7 [&::-webkit-details-marker]:hidden">
                 {complete ? <Pass ok={ok === expected} /> : <span className="h-5 w-5 shrink-0 animate-pulse rounded-full bg-sunk" aria-hidden="true" />}
                 <span className="min-w-0 flex-1">
@@ -217,7 +217,7 @@ export function VerifyRunner({ plan }: { plan: Plan }) {
                   <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                 </svg>
               </summary>
-              <ul className="divide-y divide-rule-soft border-t border-rule">
+              <ul className="divide-y divide-rule-soft border-t border-rule-soft bg-sunk/50">
                 {list.map((c, i) => (
                   <li key={`${c.name}-${i}`} className="flex gap-3 px-5 py-2.5 sm:px-7">
                     <Pass ok={c.pass} />

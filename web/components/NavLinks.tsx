@@ -4,26 +4,20 @@ import { usePathname } from "next/navigation";
 import { NAV } from "@/lib/nav";
 
 export function NavLinks() {
-  const path = usePathname().replace(/\/$/, "");
+  const path = usePathname().replace(/(\/index)?(\.html)?\/?$/, "");
   return (
-    <ul className="-mx-2 flex items-center lg:mx-0 lg:gap-1">
+    <ul className="-mx-2.5 flex items-center gap-0.5 md:mx-0">
       {NAV.map((n) => {
-        const active = path === n.href;
+        const active = n.section.includes(path);
         return (
           <li key={n.href}>
             <a
               href={n.href}
               aria-current={active ? "page" : undefined}
-              className={`block rounded-full px-2 py-1.5 text-[0.85rem] whitespace-nowrap transition-colors lg:px-3 lg:text-[0.9rem] ${active ? "bg-raised text-ink shadow-[inset_0_-1px_0_var(--brand)]" : "text-ink-2 hover:bg-sunk hover:text-ink"}`}
+              className={`relative block px-2.5 py-1.5 text-[0.9rem] whitespace-nowrap transition-colors md:px-3 ${active ? "text-ink" : "text-muted hover:text-ink"}`}
             >
-              {"short" in n ? (
-                <>
-                  <span className="lg:hidden">{n.short}</span>
-                  <span className="hidden lg:inline">{n.label}</span>
-                </>
-              ) : (
-                n.label
-              )}
+              {n.label}
+              <span aria-hidden="true" className={`absolute inset-x-2.5 -bottom-px h-px bg-brand md:inset-x-3 ${active ? "" : "opacity-0"}`} />
             </a>
           </li>
         );

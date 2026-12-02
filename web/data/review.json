@@ -87,31 +87,31 @@
    "area": "Budget, symbolic",
    "check": "Cap and two-limits-per-interval over three charges",
    "status": "incomplete",
-   "outcome": "No verdict at commit time (14:15 UTC). After 34 minutes, capHoldsOverThreeCharges had sent 655 path queries to the solver, 6 of them past the 300 s limit; twoLimitsPerIntervalThreeCharges had not started. The run continues.",
+   "outcome": "No verdict as of 16:06 UTC, after 144 minutes. capHoldsOverThreeCharges has sent 2,042 path queries to the solver: 2,007 returned no counterexample and 32 passed the 300 s limit. twoLimitsPerIntervalThreeCharges has not started.",
    "bound": "three charges",
    "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(capHoldsOverThreeCharges|twoLimitsPerIntervalThreeCharges)' --loop 5 --solver-timeout-assertion 300s",
    "source": "contracts/evm/test/review/symbolic/ExposureBudgetSymbolic.t.sol",
-   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+   "note": "Some queries passed the limit, so the best this run can report is a timeout, not a pass. A first attempt was cut off when its session ended."
   },
   {
    "area": "Budget, symbolic",
    "check": "Cap over four charges, cap with a tightening, two limits per interval",
    "status": "incomplete",
-   "outcome": "No verdict at commit time (14:15 UTC). capHoldsOverFourCharges had sent 28 path queries, 5 of them past the 300 s limit; the other two checks had not started. The run continues.",
+   "outcome": "No verdict as of 16:06 UTC, after 124 minutes. capHoldsOverFourCharges has sent 380 path queries: 317 returned no counterexample and 60 passed the 300 s limit. The other two checks have not started.",
    "bound": "four charges",
-   "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(capHoldsOverFourCharges|capHoldsWithTightening|twoLimitsPerInterval)$' --loop 5 --solver-timeout-assertion 300s",
+   "command": "halmos --root contracts/evm --match-contract '^ExposureBudgetSymbolic$' --function 'check_(capHoldsOverFourCharges|capHoldsWithTightening|twoLimitsPerInterval)\\(' --loop 5 --solver-timeout-assertion 300s",
    "source": "contracts/evm/test/review/symbolic/ExposureBudgetSymbolic.t.sol",
-   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+   "note": "Some queries passed the limit, so the best this run can report is a timeout, not a pass. A first attempt was cut off when its session ended, and a second used a pattern that matched no test and ran nothing."
   },
   {
    "area": "Budget, model checker",
    "check": "solc CHC: over any number of charges and tightenings, the total stays within the original cap and each period within the current limit",
    "status": "incomplete",
-   "outcome": "No result at commit time (14:15 UTC): z3 Spacer had run for 34 minutes with no time limit. The run continues.",
+   "outcome": "No result as of 16:06 UTC: z3 Spacer has run for 144 minutes with no time limit.",
    "bound": "any number of transactions",
    "command": "solc --model-checker-engine chc --model-checker-targets assert --model-checker-timeout 0 test/review/symbolic/chc/ExposureBudgetChc.sol",
    "source": "contracts/evm/test/review/symbolic/chc/ExposureBudgetChc.sol",
-   "note": "A query past the solver limit is neither a proof nor a counterexample. A first attempt at these runs was cut off when its session ended; a second four-charge attempt used a pattern that matched no test and ran nothing."
+   "note": "A first attempt was cut off when its session ended."
   },
   {
    "area": "Test suite",

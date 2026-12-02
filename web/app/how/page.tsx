@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import docs from "@/data/docs.json";
 import evidence from "@/data/evidence.json";
 import { Md } from "@/components/Md";
-import { Ext, Family, Kicker, PageHead, Source } from "@/components/ui";
+import { Ext, Family, Kicker, PageHead, Source, SubNav } from "@/components/ui";
+import { RESEARCH } from "@/lib/nav";
 import { source } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function HowPage() {
 
   return (
     <div className="shell">
+      <SubNav items={RESEARCH} current="/how" />
       <PageHead kicker="How it works" title="Two roots, a budget, and an epoch.">
         <p>
           The invariant, its properties, the non-guarantees and the integration example below are read from{" "}
@@ -67,7 +69,7 @@ export default function HowPage() {
             </H>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {docs.roots.map(([root, family, verified, stored]) => (
-                <div key={root} className={`panel p-6 ${root === "Recovery" ? "ring-1 ring-lms/30" : ""}`}>
+                <div key={root} className="panel p-6">
                   <div className="flex items-center justify-between">
                     <h3 className="text-[1.4rem]">{root}</h3>
                     <Family family={root === "Recovery" ? "lms" : "mldsa"} />
@@ -121,11 +123,11 @@ export default function HowPage() {
             </H>
             <figure className="panel mt-8 p-6 sm:p-8">
               <blockquote>
-                <p className="font-serif text-[1.2rem] leading-relaxed text-ink">{inv.lead}</p>
+                <p className="font-display text-[1.25rem] leading-relaxed font-light text-ink">{inv.lead}</p>
                 <ol className="mt-5 space-y-3">
                   {inv.clauses.map((c, i) => (
                     <li key={i} className="flex gap-4 text-[1rem] leading-relaxed text-ink-2">
-                      <span className="num font-mono text-[0.85rem] text-lms">{i + 1}</span>
+                      <span className="num font-mono text-[0.85rem] text-idle">{i + 1}</span>
                       <span>
                         <Md text={c} />
                       </span>
@@ -137,7 +139,7 @@ export default function HowPage() {
                 <Source path="docs/guarantees.md" />
               </figcaption>
             </figure>
-            <div className="mt-6 rounded-xl border border-lms/40 bg-lms-soft/50 p-6">
+            <div className="mt-8 border-t border-lms/60 pt-6">
               <p className="kicker text-lms">The roots are not symmetric</p>
               <p className="mt-2 max-w-3xl text-[0.98rem] leading-relaxed text-ink-2">
                 <Md text={inv.asymmetry} />
@@ -149,18 +151,18 @@ export default function HowPage() {
             <H id="properties" kicker="Properties P1 to P10">
               Each clause, tied to code and to a test.
             </H>
-            <ol className="mt-8 space-y-3">
+            <ol className="mt-8">
               {inv.properties.map((p) => (
-                <li key={p.id} className="panel">
+                <li key={p.id} className="border-t border-rule-soft last:border-b">
                   <details className="group">
-                    <summary className="flex cursor-pointer list-none items-baseline gap-4 p-5 sm:px-6 [&::-webkit-details-marker]:hidden">
-                      <span className="w-8 shrink-0 font-mono text-[0.8rem] text-lms">{p.id}</span>
+                    <summary className="flex cursor-pointer list-none items-baseline gap-4 py-4 [&::-webkit-details-marker]:hidden">
+                      <span className="w-8 shrink-0 font-mono text-[0.8rem] text-idle">{p.id}</span>
                       <span className="flex-1 font-medium text-ink">{p.title}</span>
                       <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 self-center text-muted transition-transform group-open:rotate-180" aria-hidden="true">
                         <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
                       </svg>
                     </summary>
-                    <div className="grid gap-5 border-t border-rule-soft px-5 py-5 text-[0.92rem] leading-relaxed sm:px-6 sm:pl-[4.5rem] md:grid-cols-3">
+                    <div className="grid gap-5 pb-6 text-[0.92rem] leading-relaxed sm:pl-12 md:grid-cols-3">
                       <p className="text-ink-2 md:col-span-3">
                         <Md text={p.body} />
                       </p>
@@ -212,9 +214,9 @@ export default function HowPage() {
             <H id="qorechain" kicker="Built on QoreChain">
               What Bedrock uses from QoreChain&rsquo;s PQC layer.
             </H>
-            <div className="mt-8 space-y-4">
+            <div className="mt-8 space-y-8">
               {docs.pqcUse.map((u) => (
-                <div key={u.call} className="panel grid gap-4 p-6 md:grid-cols-[11rem_1fr]">
+                <div key={u.call} className="grid gap-4 border-t border-rule-soft pt-6 md:grid-cols-[11rem_1fr]">
                   <p className="font-mono text-[0.9rem] text-ink">
                     <Md text={u.call} />
                   </p>
@@ -234,7 +236,7 @@ export default function HowPage() {
                   </div>
                 </div>
               ))}
-              <div className="panel grid gap-4 p-6 md:grid-cols-[11rem_1fr]">
+              <div className="grid gap-4 border-t border-rule-soft pt-6 md:grid-cols-[11rem_1fr]">
                 <p className="font-mono text-[0.9rem] text-ink">EVM windows</p>
                 <p className="text-[0.92rem] leading-relaxed text-ink-2">
                   {evidence.windows.total} windows from the four roles, read from the chain. All {othersScoped} of {othersTotal} opened by the relayer, attacker
@@ -278,7 +280,7 @@ export default function HowPage() {
             </H>
             <ul className="mt-8 space-y-5">
               {docs.nonGuarantees.map((b) => (
-                <li key={b.title} className="border-l-2 border-loss/50 pl-5">
+                <li key={b.title} className="border-l-2 border-rule pl-5">
                   <p className="text-[0.97rem] leading-relaxed text-ink-2">
                     <span className="font-semibold text-ink">{b.title}</span> <Md text={b.body} />
                   </p>

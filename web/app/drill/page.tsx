@@ -3,7 +3,8 @@ import deployment from "@/data/deployment.json";
 import drill from "@/data/drill.json";
 import { ReceiptCheck, ReceiptSummary, Receipts } from "@/components/Receipts";
 import { VaultNow } from "@/components/VaultNow";
-import { Address, Ext, PageHead, Pass, SectionHead, Source, Tx } from "@/components/ui";
+import { Address, Ext, PageHead, Pass, SectionHead, Source, SubNav, Tx } from "@/components/ui";
+import { EXPERIENCE } from "@/lib/nav";
 import { int, qor, utc } from "@/lib/format";
 import { source } from "@/lib/site";
 
@@ -34,6 +35,7 @@ const value = (v: string) => (/^\d{15,}$/.test(v) ? `${qor(v)} QOR` : v);
 export default function DrillPage() {
   return (
     <div className="shell">
+      <SubNav items={EXPERIENCE} current="/drill" />
       <PageHead kicker={`Incident drill · diana testnet · ${utc(drill.ranAt)}`} title="One LMS signature, and the contract carries on.">
         <p>
           A copy of the owner&rsquo;s ML-DSA key is given to an attacker. The attacker queues a malicious obligation and a delegation. An unrelated relayer
@@ -65,11 +67,11 @@ export default function DrillPage() {
             {PHASES.map((p, i) => (
               <div key={p.title} className="grid gap-5 lg:grid-cols-[17rem_1fr] lg:gap-10">
                 <div>
-                  <p className="font-mono text-[0.75rem] text-lms">0{i + 1}</p>
+                  <p className="font-mono text-[0.75rem] text-idle">0{i + 1}</p>
                   <h3 className="mt-1 text-[1.4rem] leading-snug">{p.title}</h3>
                   <p className="mt-2 text-[0.9rem] leading-relaxed text-muted">{p.note}</p>
                 </div>
-                <ul className={`panel divide-y divide-rule-soft self-start overflow-hidden ${i === 2 ? "ring-1 ring-lms/40" : ""}`}>
+                <ul className={`panel divide-y divide-rule-soft self-start overflow-hidden `}>
                   {p.txs.map((t) => (
                     <li key={t.hash} className="grid gap-x-4 gap-y-1.5 px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
                       <div className="min-w-0">

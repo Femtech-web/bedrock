@@ -5,6 +5,20 @@ import {Test} from "forge-std/Test.sol";
 import {IERC7913SignatureVerifier} from "../../src/interfaces/IERC7913SignatureVerifier.sol";
 import {LMSVerifier} from "../../src/verify/LMSVerifier.sol";
 
+/// Measures one call in a fresh frame, so the figure does not depend on the
+/// test's own memory (which holds the checkout path and the fixture).
+contract GasProbe {
+    function measure(IERC7913SignatureVerifier verifier, bytes calldata key, bytes32 digest, bytes calldata sig)
+        external
+        view
+        returns (uint256 used, bytes4 magic)
+    {
+        uint256 start = gasleft();
+        magic = verifier.verify(key, digest, sig);
+        used = start - gasleft();
+    }
+}
+
 /// Execution gas of the ERC-7913 LMS adapter, per parameter set, over 32
 /// signatures each (LM-OTS cost depends on the digest). Results go to
 /// docs/results/g1-lms-gas.json. Calldata and intrinsic transaction gas are
@@ -20,6 +34,7 @@ contract LMSGasTest is Test {
 
     function test_gasPerParameterSet() public {
         LMSVerifier verifier = new LMSVerifier();
+        GasProbe probe = new GasProbe();
         string memory json = vm.readFile(string.concat(vm.projectRoot(), "/../../fixtures/lmsgo/gas.json"));
         GasSet[] memory sets = abi.decode(
             vm.parseJsonTypeArray(
@@ -37,9 +52,7 @@ contract LMSGasTest is Test {
             uint256 total;
             for (uint256 i = 0; i < set.signatures.length; ++i) {
                 bytes32 digest = bytes32(set.digests[i]);
-                uint256 start = gasleft();
-                bytes4 magic = verifier.verify(set.publicKey, digest, set.signatures[i]);
-                uint256 used = start - gasleft();
+                (uint256 used, bytes4 magic) = probe.measure(verifier, set.publicKey, digest, set.signatures[i]);
                 assertEq(magic, IERC7913SignatureVerifier.verify.selector);
                 assertEq(
                     verifier.verify(set.publicKey, digest ^ bytes32(uint256(1)), set.signatures[i]), bytes4(0xffffffff)

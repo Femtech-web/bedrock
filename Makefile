@@ -7,7 +7,7 @@ RFC := third_party/rfc8554.txt
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 
-.PHONY: audit-bundle help verify build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
+.PHONY: audit-bundle help verify verify-live build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
 
 help:
 	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck"
@@ -17,6 +17,7 @@ help:
 	@echo "make vectors       re-extract RFC 8554 vectors (hash-pinned) and regenerate lms-go corpora"
 	@echo "make gas           LMS gas per parameter set -> docs/results/g1-lms-gas.json"
 	@echo "make accounts      show testnet roles, balances, PQC keys and windows"
+	@echo "make verify-live   read-only: re-read every recorded transaction, cited gas figure and challenge balance from diana"
 	@echo "make live-probe    read-only: check diana executes every opcode Bedrock's bytecode uses"
 	@echo "make live-deploy   deploy to diana and measure G1/G2 live (needs funded, registered owner + window)"
 	@echo "make live-drill    run the G3 incident drill on diana"
@@ -54,6 +55,12 @@ vectors: signer
 
 mutants:
 	python3 -I scripts/validation/mutants.py
+
+verify-live:
+	cd $(EVM) && forge build
+	cd tools && pnpm install --frozen-lockfile
+	python3 -I scripts/validation/verify-live.py
+	cd tools && pnpm -s manifest check
 
 gas:
 	cd $(EVM) && forge test --match-contract LMSGasTest -vv

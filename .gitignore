@@ -1,5 +1,6 @@
 # Internal working notes and key material never leave this machine.
 private-notes/
+marketing/
 .secrets/
 .env
 .env.*

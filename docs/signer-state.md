@@ -41,7 +41,7 @@ SLH-DSA (FIPS 205) is stateless: it has no leaves to track, so the risks above d
 | Public key | 56 B | 32 B | 48 / 64 B |
 | Signature | 2,508 B | 7,856 B | 16,224 / 29,792 B (s variants) |
 | Hash needed | SHA-256 only (precompile 0x02) | SHA-256 only | SHA-512, which has no EVM precompile |
-| Verification gas | 157k–200k execution, measured over 32 signatures | about 0.5–0.7M, an estimate (~2,000 SHA-256 calls plus 126k calldata), not measured | impractical without a SHA-512 precompile |
+| Verification gas | 157k–199k execution, measured over 32 signatures | about 0.5–0.7M, an estimate (~2,000 SHA-256 calls plus 126k calldata), not measured | impractical without a SHA-512 precompile |
 | Signer state | required | none | none |
 
 LMS was chosen for the recovery root for four reasons:

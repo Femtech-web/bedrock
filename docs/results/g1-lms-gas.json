@@ -1,45 +1,45 @@
 {
   "lms5_ots3": {
     "lmsType": 5,
-    "maxGas": 197250,
-    "meanGas": 171813,
-    "minGas": 151215,
+    "maxGas": 197041,
+    "meanGas": 170618,
+    "minGas": 151006,
     "otsType": 3,
     "samples": 32,
     "signatureBytes": 2348
   },
   "lms6_ots2": {
     "lmsType": 6,
-    "maxGas": 166934,
-    "meanGas": 109926,
-    "minGas": 101115,
+    "maxGas": 114555,
+    "meanGas": 108194,
+    "minGas": 101153,
     "otsType": 2,
     "samples": 32,
     "signatureBytes": 4620
   },
   "lms6_ots3": {
     "lmsType": 6,
-    "maxGas": 200050,
-    "meanGas": 176468,
-    "minGas": 157476,
+    "maxGas": 199143,
+    "meanGas": 175858,
+    "minGas": 157283,
     "otsType": 3,
     "samples": 32,
     "signatureBytes": 2508
   },
   "lms6_ots4": {
     "lmsType": 6,
-    "maxGas": 1586820,
-    "meanGas": 1273885,
-    "minGas": 1088775,
+    "maxGas": 1586517,
+    "meanGas": 1273019,
+    "minGas": 1088472,
     "otsType": 4,
     "samples": 32,
     "signatureBytes": 1452
   },
   "lms7_ots3": {
     "lmsType": 7,
-    "maxGas": 205064,
-    "meanGas": 178907,
-    "minGas": 159583,
+    "maxGas": 192895,
+    "meanGas": 177699,
+    "minGas": 159405,
     "otsType": 3,
     "samples": 32,
     "signatureBytes": 2668

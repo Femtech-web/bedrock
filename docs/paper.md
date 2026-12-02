@@ -6,7 +6,7 @@
 
 Post-quantum blockchains replace one signature family with another, but usually keep a single family in charge. On QoreChain, every account key, key rotation and on-chain verification uses ML-DSA-87. A failure that affects that family or its verifier would affect every contract at once. Such a failure could be cryptanalytic, an implementation defect, or a verifier regression.
 
-We present Bedrock, a contract-level construction with two authority roots from mathematically independent families: ML-DSA-87 for daily use, and the hash-based LMS (RFC 8554) for recovery. Bedrock bounds what either family can do alone, lets only the recovery family declare an incident, voids authority that had not matured, and keeps operating without the failed verifier. We state the guarantee as an invariant with ten properties and test it in several ways:
+We present Bedrock, a contract-level construction with two authority roots from mathematically independent families: ML-DSA-87 for daily use, and the hash-based LMS (RFC 8554) for recovery. Bedrock bounds what the daily family can do alone, lets only the recovery family declare an incident, voids authority that had not matured, and keeps operating without the failed verifier. We state the guarantee as an invariant with ten properties and test it in several ways:
 
 - against RFC 8554's published vectors and an independent implementation;
 - with property-based invariants and mutation checks;
@@ -33,7 +33,7 @@ The concern is concrete. On QoreChain's diana testnet, the `pqcVerify` precompil
 
 A *correlated* failure is a forgery failure or an outage. It affects every key of *F* at once.
 
-**Adversary.** The adversary controls at most one family. They may also reorder and delay transactions, relay anything, and wait indefinitely, so the owner may be absent for a long time. Consensus (ed25519 on QoreChain), network admission and theft of the recovery key are outside the model and are discussed in §8.
+**Adversary.** The adversary controls the primary family: one of its keys, or a forgery failure or outage of its verifier. They may also reorder and delay transactions, relay anything, and wait indefinitely, so the owner may be absent for a long time. The roots are deliberately asymmetric: the recovery family is the root of trust, used rarely and kept offline. An adversary who controls it is outside the model: one who steals its key, breaks SHA-256 or finds a defect in our LMS verifier. So are consensus (ed25519 on QoreChain) and network admission. All three are discussed in §8.
 
 ## 3. Design
 
@@ -49,10 +49,10 @@ A *correlated* failure is a forgery failure or an outage. It affects every key o
 
 ## 4. The invariant
 
-For every reachable state and an adversary controlling at most one family:
+For every reachable state and an adversary controlling the primary family:
 
 1. that family's value commitments between dual checkpoints total at most `cap`;
-2. the other family can always declare an incident;
+2. the recovery family can always declare an incident;
 3. the incident voids every unmatured grant;
 4. user entitlements and matured commitments survive;
 5. the application operates under the surviving family;
@@ -62,7 +62,7 @@ For every reachable state and an adversary controlling at most one family:
 
 ## 5. Implementation
 
-**Verifier.** The LMS verifier parses exactly: lengths, types and leaf range are checked before any hashing, and each failing rule is returned as a named status. The hash chains run in assembly over the SHA-256 precompile. Each chain step hashes a 55-byte buffer in place, rewriting only the one-byte chain index between steps. For `LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`, verification costs 157k–200k gas of execution (32 signatures; min 157,476, mean 176,468, max 200,050). A full transaction on diana, including intrinsic and calldata gas, used 248,285 gas; an ML-DSA-87 check through `pqcVerify` used 230,352. W8 costs about seven times more; W2 is cheaper to execute but has 1.8 times larger signatures.
+**Verifier.** The LMS verifier parses exactly: lengths, types and leaf range are checked before any hashing, and each failing rule is returned as a named status. The hash chains run in assembly over the SHA-256 precompile. Each chain step hashes a 55-byte buffer in place, rewriting only the one-byte chain index between steps. For `LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`, verification costs 157k–199k gas of execution (32 signatures; min 157,283, mean 175,858, max 199,143), measured in a fresh call frame. A full transaction on diana, including intrinsic and calldata gas, used 248,285 gas; an ML-DSA-87 check through `pqcVerify` used 230,352. W8 costs about seven times more; W2 is cheaper to execute but has 1.8 times larger signatures.
 
 **Signer.** LMS is stateful. The keystore uses:
 
@@ -136,10 +136,10 @@ The LMS-signed incident used 302,729 gas and the LMS-signed payout 314,246; the 
 
 - **Consensus.** QoreChain validators sign blocks with ed25519. Bedrock cannot protect against a break there.
 - **Network admission.** On QoreChain, admitting an EVM transaction requires an ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is therefore independent at the application level only. We propose protocol changes that would close the gap ([native-diversity-proposal.md](native-diversity-proposal.md)).
-- **Theft of the recovery key.** The recovery root is the root of trust. Its theft gives bounded power immediately, and full power after the successor's activation delay.
+- **Compromise of the recovery family.** The recovery root is the root of trust. Theft of its key, a break of SHA-256, or a defect in our LMS verifier gives bounded power immediately, and full power after the successor's activation delay. The verifier's conformance evidence (§6) is what stands between a defect and this case.
 - **Integration discipline.** Applications must route every value path through the authorization and charging hooks. Bedrock cannot check code it does not see.
 - **Audit and verification status.** Bedrock is unaudited new code. Property-based testing is not formal verification.
 
 ## 9. Conclusion
 
-A second key of the same family is redundancy; a second family is diversity. Bedrock makes that diversity cheap enough to use in an ordinary contract, about 176k gas of execution per recovery signature. It makes it safe to hold, because single-family power is bounded and recovery cannot be locked out. And it makes it testable, through vectors, invariants, baselines and a live drill.
+A second key of the same family is redundancy; a second family is diversity. Bedrock makes that diversity cheap enough to use in an ordinary contract, about 176k gas of execution per recovery signature. It makes it safe to hold, because the daily family's power is bounded and recovery cannot be locked out. And it makes it testable, through vectors, invariants, baselines and a live drill.

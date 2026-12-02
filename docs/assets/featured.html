@@ -54,8 +54,8 @@
   <div class="copy">
     <div class="kicker">Built on QoreChain</div>
     <h1>Bedrock</h1>
-    <div class="tagline">Keeps an application running when a whole signature family fails.</div>
-    <p class="lede">Two authority roots from independent families. If one family or its verifier fails, the other retires it, and the contract keeps operating with everything it owes intact.</p>
+    <div class="tagline">Keeps an application running when its daily signature family fails.</div>
+    <p class="lede">Two authority roots from independent families. If the ML-DSA keys or their verifier fail, the LMS root retires them. The contract keeps operating, and users' funds and matured obligations stay intact.</p>
     <div class="roots">
       <span class="chip mldsa">ML-DSA-87 · daily use</span>
       <span class="chip lms">LMS · RFC 8554 · recovery</span>
@@ -63,7 +63,7 @@
   </div>
 
   <div class="card">
-    <h2>Same attacks, three designs · 20-unit treasury</h2>
+    <h2>Same attacks · 20-unit treasury · paying with ML-DSA alone</h2>
     <table>
       <thead>
         <tr><th></th><th>One key stolen</th><th>Family forgeable</th><th>Verifier outage</th></tr>
@@ -81,6 +81,12 @@
           <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
           <td><span class="idle">frozen</span></td>
         </tr>
+        <tr>
+          <td class="design">D1<small>OpenZeppelin multi&#8209;signer 1&#8209;of&#8209;2</small></td>
+          <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
+          <td><span class="loss">20 lost</span><span class="sub">control lost</span></td>
+          <td><span class="ok">operates</span><span class="sub">on LMS</span></td>
+        </tr>
         <tr class="bedrock">
           <td class="design">C · Bedrock<small>ML-DSA + LMS</small></td>
           <td><span class="loss">2 lost</span><span class="sub">recovers</span></td>
@@ -89,7 +95,7 @@
         </tr>
       </tbody>
     </table>
-    <p class="note">Failures are simulated in local Foundry tests; no algorithm is broken. Against one stolen key, a same-family guardian does as well as Bedrock.</p>
+    <p class="note">Failures are simulated in local Foundry tests; no algorithm is broken. Against one stolen key, a same-family guardian does as well as Bedrock. A multi-signer that needs both families on every payout (2&#8209;of&#8209;2, 2&#8209;of&#8209;3) loses nothing, at one LMS signature per payout.</p>
   </div>
 
   <svg class="strata" viewBox="0 0 1600 230" preserveAspectRatio="none" aria-hidden="true">

@@ -7,7 +7,7 @@
 - ML-DSA-87, through QoreChain's `pqcVerify`, for daily use;
 - an RFC 8554 hash-based LMS key for recovery.
 
-If one family's keys or its verifier fail, the other retires it. The contract keeps operating, and everything it owes stays intact.
+If the ML-DSA keys or their verifier fail, the LMS root retires them. The contract keeps operating, and users' balances, withdrawal requests and matured obligations stay intact.
 
 > Two ML-DSA keys are redundancy. ML-DSA plus a hash-based key is diversity.
 
@@ -18,7 +18,7 @@ Combining signature families is not new: ERC-7913 verifiers and OpenZeppelin's `
 
 Bedrock sits between them. Day-to-day payouts need only the ML-DSA key, and still:
 
-- the failed root can never take more than a fixed total, even if nobody responds;
+- a failed ML-DSA root can never take more than a fixed total, even if nobody responds;
 - it cannot remove, out-spend or undo the recovery root;
 - one recovery signature voids every grant it left pending, while users' balances, withdrawal requests and matured obligations keep paying.
 
@@ -26,7 +26,7 @@ Bedrock is infrastructure:
 
 - **Bedrock Verify**: an RFC 8554 verifier behind an ERC-7913 interface.
 - **Bedrock Core**: two-root authority with continuity rules, inherited by any contract.
-- **Bedrock Drill**: tooling that proves recovery live.
+- **Bedrock Drill**: tooling that demonstrates recovery live.
 - **Bedrock Vault** and **Bedrock Directory**: two reference applications.
 
 ## Why
@@ -41,7 +41,7 @@ That dependency is concrete. On diana, `pqcVerify` returned `false` for a valid 
 |---|---|---|
 | RFC 8554 conformance | Test Cases 1 and 2 verify (per level and full HSS); tampered inputs fail | `test/verify/LMSVectors.t.sol` |
 | Independent oracle | 371 / 371 verdicts agree with Trail of Bits' lms-go | `fixtures/lmsgo/vectors.json` |
-| LMS verification gas (H10/W4) | 157k / 176k / 200k execution (min / mean / max, 32 signatures, local) | `docs/results/g1-lms-gas.json` |
+| LMS verification gas (H10/W4) | 157k / 176k / 199k execution (min / mean / max, 32 signatures, local) | `docs/results/g1-lms-gas.json` |
 | Continuity invariant | 8 invariants, each over 1,920 random calls | `test/invariants/` |
 | Planted defects | 3 of 3 caught (`make mutants`). Two fail the invariant campaign; "void grants stay binding" is caught only by the scenario tests | `docs/results/mutants.json` |
 | Evidence scenarios | key compromise, family forgery, verifier outage, replay, root tampering, interrupted recovery, no reversal: all pass | `test/scenarios/Continuity.t.sol` |
@@ -82,7 +82,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
 1. **The claim:** read [docs/guarantees.md](docs/guarantees.md). It has ten properties, each tied to the code that enforces it and the test that checks it.
 2. **The honest comparison:** see the baseline matrix above. Where an ML-DSA guardian or a two-family multi-signer does better, we say so.
 3. **The live drill:** in `docs/results/g3-live-drill.json` (13/13 checks on diana), a copy of the owner's ML-DSA key is given to an "attacker" role (a simulation; nothing is broken). The attacker queues a malicious obligation and a delegation. An independent relayer then submits an LMS-signed incident. The malicious grants are void, the user's withdrawal and the pre-incident obligation pay out, the surviving root pays without `pqcVerify`, and the retired root cannot undo any of it.
-4. **Run it yourself:** `make verify`.
+4. **Run it yourself:** `make verify` for every offline check, and `make verify-live` to re-read every live claim from diana. It sends nothing ([last result](docs/results/verify-live.json)).
 
 ## How it works
 
@@ -96,7 +96,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
        (or: install a successor ML-DSA key and stay in Normal mode)
 ```
 
-- **Bounded single-family power.** Either root alone can commit at most `periodLimit` per window and `cap` until both roots sign a checkpoint. A thief who is never noticed takes the cap, not the treasury.
+- **Bounded single-family power.** Either root alone can commit at most `periodLimit` per window and `cap` until both roots sign a checkpoint. A thief of the ML-DSA key who is never noticed takes the cap, not the treasury.
 - **Only the recovery root declares incidents.** The primary has no way to stale, block or out-spend it: nonces are separate per root, tightening is undone by the incident, and each root has its own budget.
 - **Epoch invalidation.** Grants are stamped with the epoch. An incident ends the epoch, so anything that had not matured is void in O(1). Users' balances and withdrawal requests have no authority path at all.
 - **Recovery without the failed verifier.** In Recovery mode, any primary signature is refused before verification, and the application runs under the LMS root.
@@ -136,6 +136,7 @@ docs/                        guarantees, threat model, signer state, ADRs, integ
 
 ## Limits
 
+- **The LMS key is the root of trust.** Whoever controls it, by stealing it or through a defect in our LMS verifier, gains full power after `DUAL_ACTIVATION_DELAY`. Keep it offline.
 - **Consensus is out of scope.** QoreChain validators sign with ed25519; no application can survive a break there.
 - **Network admission still depends on ML-DSA.** Every EVM sender on diana needs a registered ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is independent at the application level only.
 - **The software LMS signer does not meet NIST SP 800-208**, which requires hardware for stateful keys. A full rollback of its directory cannot be detected.

@@ -4,7 +4,7 @@ Bedrock has three parts:
 
 - **Bedrock Verify**: an RFC 8554 LMS verifier with an ERC-7913 adapter.
 - **Bedrock Core**: the two-root authority with continuity rules.
-- **Bedrock Drill**: the operator tooling that proves an application can recover.
+- **Bedrock Drill**: the operator tooling that demonstrates an application can recover.
 
 You can use Verify on its own, or inherit Core and get the whole continuity guarantee.
 

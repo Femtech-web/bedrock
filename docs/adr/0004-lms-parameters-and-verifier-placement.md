@@ -4,7 +4,7 @@ Status: accepted, 2026-12-01
 
 ## Decision
 
-- Parameter set `LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`: 1,024 leaves, 2,508-byte signatures, 157k–200k execution gas measured over 32 signatures.
+- Parameter set `LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`: 1,024 leaves, 2,508-byte signatures, 157k–199k execution gas measured over 32 signatures.
   - W8 is 6–8 times more expensive to verify.
   - W2 is cheaper to execute, but its signatures are 1.8 times larger.
   - H15 costs about 3k more gas per verification but needs much longer signing.

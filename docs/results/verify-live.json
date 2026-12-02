@@ -1,0 +1,429 @@
+{
+  "checkedAt": "2026-12-02T09:05:22+00:00",
+  "rpc": "https://evm-testnet.qore.host",
+  "latestBlock": 11138147,
+  "passed": 84,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "tx 0x8257272c\u2026",
+      "pass": true,
+      "detail": "A: take all 0.3 QOR with the published key: status 0x1, gas 268549 (recorded 268549), block 11084061"
+    },
+    {
+      "check": "tx 0x14e8e4f3\u2026",
+      "pass": true,
+      "detail": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys: status 0x1, gas 523291 (recorded 523291), block 11084069"
+    },
+    {
+      "check": "tx 0x017d0dc2\u2026",
+      "pass": true,
+      "detail": "C: take the single-family budget 0.05 QOR: status 0x1, gas 341391 (recorded 341391), block 11084078"
+    },
+    {
+      "check": "tx 0xd155bff3\u2026",
+      "pass": true,
+      "detail": "C: recovery root retires the published ML-DSA keys: status 0x1, gas 340756 (recorded 340756), block 11084097"
+    },
+    {
+      "check": "tx 0x744540ec\u2026",
+      "pass": true,
+      "detail": "LMS H10/W4 verify (tx): status 0x1, gas 248285 (recorded 248285), block 11083857"
+    },
+    {
+      "check": "tx 0xbe347e0d\u2026",
+      "pass": true,
+      "detail": "ML-DSA-87 verify via pqcVerify (tx): status 0x1, gas 230352 (recorded 230352), block 11083861"
+    },
+    {
+      "check": "tx 0xf10e9f3b\u2026",
+      "pass": true,
+      "detail": "user deposits 0.2 QOR: status 0x1, gas 67180 (recorded 67180), block 11083906"
+    },
+    {
+      "check": "tx 0xebc0f783\u2026",
+      "pass": true,
+      "detail": "user requests withdrawal of 0.05 QOR: status 0x1, gas 123378 (recorded 123378), block 11083910"
+    },
+    {
+      "check": "tx 0x52b4a927\u2026",
+      "pass": true,
+      "detail": "owner funds treasury 0.5 QOR: status 0x1, gas 22491 (recorded 22491), block 11083914"
+    },
+    {
+      "check": "tx 0x85783d84\u2026",
+      "pass": true,
+      "detail": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify: status 0x1, gas 341595 (recorded 341595), block 11083919"
+    },
+    {
+      "check": "tx 0xb7f7dd09\u2026",
+      "pass": true,
+      "detail": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once): status 0x1, gas 606855 (recorded 606855), block 11083924"
+    },
+    {
+      "check": "tx 0xd1cf0004\u2026",
+      "pass": true,
+      "detail": "attacker queues obligation 0.1 QOR to itself: status 0x1, gas 356234 (recorded 356234), block 11083929"
+    },
+    {
+      "check": "tx 0xbcf8ff9d\u2026",
+      "pass": true,
+      "detail": "attacker delegates 0.05 QOR allowance to itself: status 0x1, gas 296720 (recorded 296720), block 11083933"
+    },
+    {
+      "check": "tx 0x2977970d\u2026",
+      "pass": true,
+      "detail": "relayer submits LMS-signed incident (Recovery mode): status 0x1, gas 302729 (recorded 302729), block 11083938"
+    },
+    {
+      "check": "tx 0x133f86a4\u2026",
+      "pass": true,
+      "detail": "relayer releases the void obligation's reserve: status 0x1, gas 42829 (recorded 42829), block 11083943"
+    },
+    {
+      "check": "tx 0xc9872316\u2026",
+      "pass": true,
+      "detail": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address: status 0x1, gas 314246 (recorded 314246), block 11083946"
+    },
+    {
+      "check": "tx 0x5dcb1bff\u2026",
+      "pass": true,
+      "detail": "relayer completes the user's pending withdrawal: status 0x1, gas 43173 (recorded 43173), block 11083998"
+    },
+    {
+      "check": "tx 0xd05181f2\u2026",
+      "pass": true,
+      "detail": "relayer settles the pre-incident obligation to the user: status 0x1, gas 49764 (recorded 49764), block 11084000"
+    },
+    {
+      "check": "tx 0x7d7af54d\u2026",
+      "pass": true,
+      "detail": "deploy challenge A (single ML-DSA key): status 0x1, gas 503178 (recorded 503178), block 11082791"
+    },
+    {
+      "check": "tx 0xa21f65e6\u2026",
+      "pass": true,
+      "detail": "deploy challenge B (ML-DSA primary + ML-DSA guardian): status 0x1, gas 4248791 (recorded 4248791), block 11082794"
+    },
+    {
+      "check": "tx 0x9446bac4\u2026",
+      "pass": true,
+      "detail": "deploy challenge C (Bedrock: ML-DSA + LMS): status 0x1, gas 4591666 (recorded 4591666), block 11082798"
+    },
+    {
+      "check": "tx 0x03204cd0\u2026",
+      "pass": true,
+      "detail": "fund challenge A with 0.3 QOR: status 0x1, gas 21055 (recorded 21055), block 11082800"
+    },
+    {
+      "check": "tx 0x6c11e8ad\u2026",
+      "pass": true,
+      "detail": "fund challenge B with 0.3 QOR: status 0x1, gas 22491 (recorded 22491), block 11082802"
+    },
+    {
+      "check": "tx 0x87ba7128\u2026",
+      "pass": true,
+      "detail": "fund challenge C with 0.3 QOR: status 0x1, gas 22491 (recorded 22491), block 11082806"
+    },
+    {
+      "check": "tx 0xdd51a8f1\u2026",
+      "pass": true,
+      "detail": "A: take all 0.3 QOR with the published key: status 0x1, gas 268549 (recorded 268549), block 11082827"
+    },
+    {
+      "check": "tx 0x0e245c94\u2026",
+      "pass": true,
+      "detail": "B: take the whole treasury 0.3 QOR with both published ML-DSA keys: status 0x1, gas 523848 (recorded 523848), block 11082838"
+    },
+    {
+      "check": "tx 0x70729ac3\u2026",
+      "pass": true,
+      "detail": "C: take the single-family budget 0.05 QOR: status 0x1, gas 341696 (recorded 341696), block 11082850"
+    },
+    {
+      "check": "tx 0x75e6970d\u2026",
+      "pass": true,
+      "detail": "C: recovery root retires the published ML-DSA keys: status 0x1, gas 311521 (recorded 311521), block 11082892"
+    },
+    {
+      "check": "tx 0x278de2ef\u2026",
+      "pass": true,
+      "detail": "deploy MLDSAVerifier: status 0x1, gas 3500000 (recorded 3500000), block 11082499"
+    },
+    {
+      "check": "tx 0xc667fd30\u2026",
+      "pass": true,
+      "detail": "deploy LMSVerifier: status 0x1, gas 3500000 (recorded 3500000), block 11082500"
+    },
+    {
+      "check": "tx 0x4ae92049\u2026",
+      "pass": true,
+      "detail": "deploy BedrockVault: status 0x1, gas 4599762 (recorded 4599762), block 11082503"
+    },
+    {
+      "check": "tx 0x8758b0f4\u2026",
+      "pass": true,
+      "detail": "LMS H10/W4 verify (tx): status 0x1, gas 248285 (recorded 248285), block 11082507"
+    },
+    {
+      "check": "tx 0x3b46a0db\u2026",
+      "pass": true,
+      "detail": "ML-DSA-87 verify via pqcVerify (tx): status 0x1, gas 230352 (recorded 230352), block 11082511"
+    },
+    {
+      "check": "tx 0xa29dfe28\u2026",
+      "pass": true,
+      "detail": "user deposits 0.2 QOR: status 0x1, gas 67180 (recorded 67180), block 11082604"
+    },
+    {
+      "check": "tx 0x0c5e4ec5\u2026",
+      "pass": true,
+      "detail": "user requests withdrawal of 0.05 QOR: status 0x1, gas 123378 (recorded 123378), block 11082606"
+    },
+    {
+      "check": "tx 0x22dca699\u2026",
+      "pass": true,
+      "detail": "owner funds treasury 0.5 QOR: status 0x1, gas 30000 (recorded 30000), block 11082609"
+    },
+    {
+      "check": "tx 0xcab65117\u2026",
+      "pass": true,
+      "detail": "owner payout 0.02 QOR, ML-DSA-87 via pqcVerify: status 0x1, gas 341480 (recorded 341480), block 11082612"
+    },
+    {
+      "check": "tx 0x063abe61\u2026",
+      "pass": true,
+      "detail": "owner obligation 0.05 QOR to user, ML-DSA-87 + LMS (binding at once): status 0x1, gas 627797 (recorded 627797), block 11082617"
+    },
+    {
+      "check": "tx 0x92e800ba\u2026",
+      "pass": true,
+      "detail": "attacker queues obligation 0.1 QOR to itself: status 0x1, gas 356155 (recorded 356155), block 11082622"
+    },
+    {
+      "check": "tx 0xb2d29056\u2026",
+      "pass": true,
+      "detail": "attacker delegates 0.05 QOR allowance to itself: status 0x1, gas 296557 (recorded 296557), block 11082626"
+    },
+    {
+      "check": "tx 0xfc0779d2\u2026",
+      "pass": true,
+      "detail": "relayer submits LMS-signed incident (Recovery mode): status 0x1, gas 323666 (recorded 323666), block 11082632"
+    },
+    {
+      "check": "tx 0xaecc913f\u2026",
+      "pass": true,
+      "detail": "relayer releases the void obligation's reserve: status 0x1, gas 42829 (recorded 42829), block 11082635"
+    },
+    {
+      "check": "tx 0xe5680020\u2026",
+      "pass": true,
+      "detail": "relayer submits LMS-signed payout 0.1 QOR to the owner's safe address: status 0x1, gas 314294 (recorded 314294), block 11082638"
+    },
+    {
+      "check": "tx 0x47e74f29\u2026",
+      "pass": true,
+      "detail": "relayer completes the user's pending withdrawal: status 0x1, gas 43173 (recorded 43173), block 11082693"
+    },
+    {
+      "check": "tx 0x425085ff\u2026",
+      "pass": true,
+      "detail": "relayer settles the pre-incident obligation to the user: status 0x1, gas 49764 (recorded 49764), block 11082695"
+    },
+    {
+      "check": "tx 0x647998de\u2026",
+      "pass": true,
+      "detail": "deploy MLDSAVerifier: status 0x1, gas 281797 (recorded 281797), block 11083669"
+    },
+    {
+      "check": "tx 0xf2ec971a\u2026",
+      "pass": true,
+      "detail": "deploy LMSVerifier: status 0x1, gas 575866 (recorded 575866), block 11083673"
+    },
+    {
+      "check": "tx 0x1d014e47\u2026",
+      "pass": true,
+      "detail": "deploy BedrockVault: status 0x1, gas 4607045 (recorded 4607045), block 11083678"
+    },
+    {
+      "check": "tx 0xc45ae4f0\u2026",
+      "pass": true,
+      "detail": "LMS H10/W4 verify (tx): status 0x1, gas 248285 (recorded 248285), block 11083682"
+    },
+    {
+      "check": "tx 0x16ff8fd1\u2026",
+      "pass": true,
+      "detail": "ML-DSA-87 verify via pqcVerify (tx): status 0x1, gas 230352 (recorded 230352), block 11083687"
+    },
+    {
+      "check": "tx 0xb46e4456\u2026",
+      "pass": true,
+      "detail": "deploy challenge A (single ML-DSA key): status 0x1, gas 503166 (recorded 503166), block 11084023"
+    },
+    {
+      "check": "tx 0xdf8d5360\u2026",
+      "pass": true,
+      "detail": "deploy challenge B (ML-DSA primary + ML-DSA guardian): status 0x1, gas 4233314 (recorded 4233314), block 11084027"
+    },
+    {
+      "check": "tx 0x0b35c4fc\u2026",
+      "pass": true,
+      "detail": "deploy challenge C (Bedrock: ML-DSA + LMS): status 0x1, gas 4598949 (recorded 4598949), block 11084030"
+    },
+    {
+      "check": "tx 0x73e3d74b\u2026",
+      "pass": true,
+      "detail": "fund challenge A with 0.3 QOR: status 0x1, gas 21055 (recorded 21055), block 11084034"
+    },
+    {
+      "check": "tx 0x8b505d44\u2026",
+      "pass": true,
+      "detail": "fund challenge B with 0.3 QOR: status 0x1, gas 22491 (recorded 22491), block 11084036"
+    },
+    {
+      "check": "tx 0xb4b4015f\u2026",
+      "pass": true,
+      "detail": "fund challenge C with 0.3 QOR: status 0x1, gas 22491 (recorded 22491), block 11084040"
+    },
+    {
+      "check": "tx 0x3bf3e757\u2026",
+      "pass": true,
+      "detail": "deploy MLDSAVerifier: status 0x1, gas 281797 (recorded 281797), block 11083846"
+    },
+    {
+      "check": "tx 0xc9bd660d\u2026",
+      "pass": true,
+      "detail": "deploy LMSVerifier: status 0x1, gas 575866 (recorded 575866), block 11083850"
+    },
+    {
+      "check": "tx 0x2704554b\u2026",
+      "pass": true,
+      "detail": "deploy BedrockVault: status 0x1, gas 4607033 (recorded 4607033), block 11083853"
+    },
+    {
+      "check": "README.md cites 0x85783d84\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 341595, stated 341595"
+    },
+    {
+      "check": "README.md cites 0x2977970d\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 302729, stated 302729"
+    },
+    {
+      "check": "README.md cites 0xc9872316\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 314246, stated 314246"
+    },
+    {
+      "check": "README.md cites 0x5dcb1bff\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 43173, stated 43173"
+    },
+    {
+      "check": "README.md cites 0x8257272c\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 268549"
+    },
+    {
+      "check": "README.md cites 0x14e8e4f3\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 523291"
+    },
+    {
+      "check": "README.md cites 0x017d0dc2\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 341391"
+    },
+    {
+      "check": "README.md cites 0xd155bff3\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 340756"
+    },
+    {
+      "check": "challenge/README.md cites 0x8257272c\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 268549"
+    },
+    {
+      "check": "challenge/README.md cites 0x14e8e4f3\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 523291"
+    },
+    {
+      "check": "challenge/README.md cites 0x017d0dc2\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 341391"
+    },
+    {
+      "check": "challenge/README.md cites 0xd155bff3\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 340756"
+    },
+    {
+      "check": "README.md links 0x0e1c0723\u2026",
+      "pass": true,
+      "detail": "code 20078 bytes, deploy gas 4607033, stated 4,607,033"
+    },
+    {
+      "check": "challenge/README.md links 0x1baaf227\u2026",
+      "pass": true,
+      "detail": "code 1984 bytes, deploy gas 503166"
+    },
+    {
+      "check": "challenge/README.md links 0xae9fa4c0\u2026",
+      "pass": true,
+      "detail": "code 18224 bytes, deploy gas 4233314"
+    },
+    {
+      "check": "challenge/README.md links 0x398035f1\u2026",
+      "pass": true,
+      "detail": "code 20078 bytes, deploy gas 4598949"
+    },
+    {
+      "check": "challenge A balance",
+      "pass": true,
+      "detail": "0.0 QOR (README: 0.0)"
+    },
+    {
+      "check": "challenge B balance",
+      "pass": true,
+      "detail": "0.0 QOR (README: 0.0)"
+    },
+    {
+      "check": "challenge C balance",
+      "pass": true,
+      "detail": "0.25 QOR (README: 0.25)"
+    },
+    {
+      "check": "challenge C mode",
+      "pass": true,
+      "detail": "mode 1 (1 = Recovery), epoch 1"
+    },
+    {
+      "check": "challenge C refuses a primary signature now",
+      "pass": true,
+      "detail": "revert 0xaaa7a3e3 (PrimaryUnavailable = 0xaaa7a3e3)"
+    },
+    {
+      "check": "balance change 0x8257272c\u2026",
+      "pass": true,
+      "detail": "0x1baaf227b228993a9b1f791d18c190af5c904334 0.3 \u2192 0.0 QOR at block 11084061 (A: take all 0.3 QOR with the published key)"
+    },
+    {
+      "check": "balance change 0x14e8e4f3\u2026",
+      "pass": true,
+      "detail": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8 0.3 \u2192 0.0 QOR at block 11084069 (B: take the whole treasury 0.3 QOR with both published ML-DSA keys)"
+    },
+    {
+      "check": "balance change 0x017d0dc2\u2026",
+      "pass": true,
+      "detail": "0x398035f1899068e331c7c62b885f0bc3d3d925bb 0.3 \u2192 0.25 QOR at block 11084078 (C: take the single-family budget 0.05 QOR)"
+    },
+    {
+      "check": "balance change 0xd155bff3\u2026",
+      "pass": true,
+      "detail": "0x398035f1899068e331c7c62b885f0bc3d3d925bb 0.25 \u2192 0.25 QOR at block 11084097 (C: recovery root retires the published ML-DSA keys)"
+    }
+  ]
+}

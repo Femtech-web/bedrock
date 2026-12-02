@@ -9,7 +9,7 @@ Bedrock adds a second signature family at the application level. Three small pro
 ## 1. A hash-based verification precompile
 
 - **What:** `hbsVerify(bytes key, bytes signature, bytes message) returns (bool)` for RFC 8554 LMS/HSS (SHA-256 and SHAKE256 parameter sets), and optionally SLH-DSA (FIPS 205).
-- **Why:** Bedrock's Solidity verifier costs 157k–200k gas per LMS H10/W4 verification. A native implementation would cost a fraction of that. SLH-DSA categories 3 and 5 need SHA-512, which is impractical in EVM bytecode today.
+- **Why:** Bedrock's Solidity verifier costs 157k–199k gas per LMS H10/W4 verification. A native implementation would cost a fraction of that. SLH-DSA categories 3 and 5 need SHA-512, which is impractical in EVM bytecode today.
 - **Evidence available:** Bedrock's RFC 8554 vectors (`fixtures/rfc8554`) and its 371-case lms-go differential corpus (`fixtures/lmsgo`) can serve as the precompile's conformance suite.
 
 ## 2. A second registered algorithm in x/pqc

@@ -11,7 +11,7 @@ A Bedrock application has two authority roots:
 | Primary | ML-DSA-87 (FIPS 204), or any ERC-7913 signer | `MLDSAVerifier`, which calls QoreChain's `pqcVerify` precompile (0x0a01) | verifier address + key hash |
 | Recovery | LMS, RFC 8554 (`LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4`) | `LMS` library compiled into the contract, using only the SHA-256 precompile (0x02) | key hash, next leaf |
 
-The two families share no mathematical assumption. ML-DSA rests on module-lattice problems; LMS rests only on properties of SHA-256. A correlated failure means every key of one family, or that family's verifier, becomes untrustworthy at once. Examples are a cryptanalytic result, an implementation defect, or a verifier that accepts or rejects the wrong inputs. Under such a failure the other family's root is unaffected.
+The two families share no mathematical assumption. ML-DSA rests on module-lattice problems and on SHAKE (SHA-3); LMS rests only on properties of SHA-256 (SHA-2). A correlated failure means every key of one family, or that family's verifier, becomes untrustworthy at once. Examples are a cryptanalytic result, an implementation defect, or a verifier that accepts or rejects the wrong inputs. Under such a failure the other family's root is unaffected.
 
 The application has two modes:
 
@@ -31,14 +31,16 @@ The domain is (`"Bedrock"`, `"1"`, chain id, contract address). `signers` is the
 
 ## The invariant
 
-> For every reachable state, and for any adversary who controls at most one signature family:
+> For every reachable state, and for any adversary who controls the primary family (one of its keys, or forgeries or refusals by its verifier) but not the recovery root:
 >
 > 1. That adversary's total value commitment between two dual-signed checkpoints is at most the policy cap.
-> 2. The other family can always retire the adversary's family.
+> 2. The recovery root can always retire the adversary's family.
 > 3. Retirement voids every authority grant that had not yet become binding.
 > 4. Retirement leaves every user entitlement and every binding commitment intact.
 > 5. After retirement, the application keeps operating under the surviving family.
 > 6. The retired family can never act again.
+
+The roots are deliberately asymmetric. The recovery root is the root of trust: it signs rarely, its key stays offline, and its family rests only on SHA-256. An adversary who controls it is outside the invariant. That covers theft of its key, a break of SHA-256, or a defect in Bedrock's LMS verifier; see the non-guarantees.
 
 The properties below make each clause concrete.
 
@@ -69,7 +71,7 @@ The properties below make each clause concrete.
 
 - **Consensus.** QoreChain validators sign blocks with ed25519. A break of that layer is outside any application's reach, and Bedrock does not claim to survive it.
 - **Network admission.** On diana, every EVM transaction needs a sender with a registered ML-DSA-87 key and an EVM window opened with a hybrid signature. Bedrock's recovery is independent at the application level: any account can relay it, and the relayer holds no authority. It is not independent of x/pqc at the network level. See [threat-model.md](threat-model.md#network-level-admission).
-- **Recovery-key theft.** The recovery root is the root of trust. If its private key is stolen, the thief has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](signer-state.md).
+- **Recovery-root compromise.** The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](signer-state.md).
 - **Single-key compromise is not unique to Bedrock.** An independent ML-DSA guardian contains one stolen key just as well (baseline B). Bedrock's advantage is specific to a failure of the whole family or its verifier.
 - **Bedrock is not the lowest-loss design.** A multi-signer that needs both families on every operation loses nothing to a stolen or forged ML-DSA key (baselines D2 and D3). It needs an LMS signature on every payout instead. Bedrock bounds the loss while routine payouts need ML-DSA alone.
 - **Software signer state.** The keystore prevents leaf reuse across crashes, concurrent use and lost state. It cannot detect a full rollback of its directory. NIST SP 800-208 requires hardware for this reason, and the software signer does not meet that requirement.

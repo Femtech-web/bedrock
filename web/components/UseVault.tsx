@@ -162,14 +162,24 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
               <button type="button" onClick={connect} className="rounded-md bg-ink px-5 py-2.5 text-[0.95rem] font-medium text-paper hover:bg-ink-2">
                 Connect QoreX
               </button>
-              <span className="text-[0.88rem] text-muted">Switch QoreX to testnet (diana) first.</span>
+              <span className="text-[0.88rem] text-muted">
+                QoreX must be on testnet (diana) first.{" "}
+                <a href="#qorex-testnet" className="link text-ink-2">
+                  How to switch
+                </a>
+              </span>
             </div>
           )}
           {account && (
             <div className="mt-3 space-y-1 text-[0.92rem]">
               <p className="font-mono text-[0.82rem] break-all text-ink">{account}</p>
               {wrongChain ? (
-                <p className="text-loss">QoreX is on another network ({chainId}). Switch it to testnet (diana, chain 9800) in QoreX itself.</p>
+                <p className="text-loss">
+                  QoreX is on another network ({chainId}). Switch it to testnet (diana, chain 9800) in QoreX itself.{" "}
+                  <a href="#qorex-testnet" className="link text-ink-2">
+                    How to switch
+                  </a>
+                </p>
               ) : (
                 mine && (
                   <p className="text-muted">

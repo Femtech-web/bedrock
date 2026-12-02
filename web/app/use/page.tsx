@@ -1,21 +1,41 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import deployment from "@/data/deployment.json";
 import drill from "@/data/drill.json";
 import { UseVault } from "@/components/UseVault";
 import { Address, Ext, PageHead, SectionHead, Source, SubNav } from "@/components/ui";
 import { EXPERIENCE } from "@/lib/nav";
 import { utc } from "@/lib/format";
-import { source } from "@/lib/site";
+import { CHAIN_ID, RPC, source } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Use the vault",
   description: "The drill vault's ML-DSA root is retired. Connect QoreX on diana and deposit, withdraw and claim test QOR anyway.",
 };
 
-const STEPS = [
+const STEPS: { id?: string; title: string; body: ReactNode }[] = [
   {
-    title: "QoreX on testnet",
-    body: "The QoreX extension, or this page opened in the QoreX app's browser. Switch it to testnet (diana) in its developer settings; a page cannot switch it for you.",
+    id: "qorex-testnet",
+    title: "QoreX on testnet (diana)",
+    body: (
+      <>
+        <p>
+          QoreX connects to QoreChain mainnet by default, and this vault is on the diana testnet. A page cannot change QoreX&rsquo;s network; only QoreX
+          can.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-[0.75rem] marker:text-idle">
+          <li>Open the QoreX extension, or open this page in the QoreX app&rsquo;s browser.</li>
+          <li>In QoreX&rsquo;s developer settings, switch the network to testnet (diana).</li>
+          <li>
+            Come back here and press <span className="text-ink-2">Connect QoreX</span>. Your address and balance appear; if QoreX is still on another
+            network, this page says so.
+          </li>
+        </ol>
+        <p className="mt-3 font-mono text-[0.75rem] text-idle">
+          diana EVM · chain {CHAIN_ID} (0x{CHAIN_ID.toString(16)}) · {RPC}
+        </p>
+      </>
+    ),
   },
   {
     title: "An account imported from MetaMask",
@@ -49,11 +69,11 @@ export default function UsePage() {
         </SectionHead>
         <ol className="panel divide-y divide-rule-soft overflow-hidden">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2rem_1fr] gap-3 px-6 py-5">
+            <li key={s.title} id={s.id} className="grid scroll-mt-28 grid-cols-[2rem_1fr] gap-3 px-6 py-5 transition-colors duration-700 target:bg-raised">
               <span className="font-mono text-[0.75rem] text-idle">0{i + 1}</span>
               <div>
                 <p className="text-[1rem] text-ink">{s.title}</p>
-                <p className="mt-1 text-[0.9rem] leading-relaxed text-muted">{s.body}</p>
+                <div className="mt-1 text-[0.9rem] leading-relaxed text-muted">{s.body}</div>
               </div>
             </li>
           ))}

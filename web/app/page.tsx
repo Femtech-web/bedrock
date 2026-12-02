@@ -10,6 +10,7 @@ import { Md } from "@/components/Md";
 import { Strata } from "@/components/Strata";
 import { Button, Command, Family, Kicker, SectionHead, Source } from "@/components/ui";
 import { int, qor } from "@/lib/format";
+import { source } from "@/lib/site";
 
 const recorded = { A: "0", B: "0", C: String(BigInt(Math.round(Number(challenge.stillHolds) * 1e6)) * 10n ** 12n) };
 const policy = deployment.policy;
@@ -20,6 +21,15 @@ const FAILURES = [
   { id: "O", title: "The verifier fails", body: "The verifier rejects valid signatures. Nothing is stolen, but nothing signed with ML-DSA goes through." },
 ];
 
+const PATHS = [
+  { who: "Using it", title: "Deposit and withdraw after the daily key is retired", body: "The drill vault, live, with QoreX on testnet.", href: "/use" },
+  { who: "Judging it", title: "Re-check every live claim in your browser", body: `${evidence.verifyLive.passed + evidence.verifyLive.failed} checks against diana, nothing sent. A three-minute path is in the README.`, href: "/verify" },
+  { who: "Building on it", title: "Install the contracts and the SDK", body: "forge install or npm install bedrock-continuity; prepare, check offline, submit, watch.", href: source("sdk/README.md") },
+  { who: "Reviewing the cryptography", title: "The LMS verifier, its vectors and its limits", body: `RFC 8554 test cases, ${evidence.lmsgo.agree} / ${evidence.lmsgo.total} verdicts agreeing with lms-go, the signer's state model and its review.`, href: source("docs/paper.md") },
+  { who: "Trying to break it", title: "The public challenge and its rules", body: "Published ML-DSA keys, what counts as a counterexample, how to report one.", href: "/challenge" },
+  { who: "QoreChain engineers", title: "Native signature-family diversity", body: "What the chain could add so recovery need not depend on one family.", href: source("docs/native-diversity-proposal.md") },
+];
+
 export default function Home() {
   const [quoteA, quoteB] = docs.quote.replace(/-/g, "\u2011").split(". ");
   return (
@@ -28,19 +38,23 @@ export default function Home() {
         <div>
           <Kicker className="rise">Built on QoreChain · Post-quantum dApp</Kicker>
           <h1 className="rise mt-5 text-[2.45rem] leading-[1.04] sm:text-[3.4rem] lg:text-[3.85rem]" style={{ ["--d" as string]: "60ms" }}>
-            {quoteA}.{" "}
-            <span className="text-muted">
-              {quoteB.replace(/diversity\.?$/, "")}
-              <em className="text-lms">diversity</em>.
-            </span>
+            Digital ownership should outlive the cryptography that protects it.
           </h1>
-          <p className="rise mt-7 max-w-xl text-[1.1rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "140ms" }}>
-            Bedrock gives a QoreChain contract two authority roots from independent signature families: ML-DSA-87 through{" "}
+          <p className="rise mt-6 max-w-xl text-[1.2rem] leading-relaxed text-ink" style={{ ["--d" as string]: "110ms" }}>
+            Bedrock lets a blockchain application keep its users&rsquo; rights and keep operating when its main signing authority can no longer be
+            trusted.
+          </p>
+          <p className="rise mt-5 max-w-xl font-serif text-[1.35rem] leading-snug text-muted" style={{ ["--d" as string]: "150ms" }}>
+            {quoteA}. {quoteB.replace(/diversity\.?$/, "")}
+            <em className="text-lms">diversity</em>.
+          </p>
+          <p className="rise mt-5 max-w-xl text-[1rem] leading-relaxed text-ink-2" style={{ ["--d" as string]: "190ms" }}>
+            A Bedrock contract on QoreChain has two authority roots from independent signature families: ML-DSA-87 through{" "}
             <code className="inline-code">pqcVerify</code> for daily use, and an RFC 8554 hash-based LMS key, kept offline, for recovery. If the ML-DSA
             keys or their verifier fail, the LMS root retires them. The contract keeps operating, and users&rsquo; balances, withdrawal requests and
             matured obligations stay intact.
           </p>
-          <div className="rise mt-6 flex flex-wrap gap-2" style={{ ["--d" as string]: "200ms" }}>
+          <div className="rise mt-6 flex flex-wrap gap-2" style={{ ["--d" as string]: "230ms" }}>
             <Family family="mldsa">ML-DSA-87 · daily use</Family>
             <Family family="lms">LMS · RFC 8554 · recovery</Family>
           </div>
@@ -67,6 +81,23 @@ export default function Home() {
             How the first attempt went, and how to try it →
           </a>
         </aside>
+      </section>
+
+      <section className="shell pb-16" aria-labelledby="paths-title">
+        <h2 id="paths-title" className="kicker">
+          Start where you are
+        </h2>
+        <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
+          {PATHS.map((p) => (
+            <li key={p.who} className="bg-card">
+              <a href={p.href} {...(p.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className="group block h-full p-5 hover:bg-sunk/60">
+                <p className="font-mono text-[0.72rem] text-lms">{p.who}</p>
+                <p className="mt-1.5 text-[1rem] text-ink group-hover:underline">{p.title}</p>
+                <p className="mt-1 text-[0.86rem] leading-relaxed text-muted">{p.body}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Strata />

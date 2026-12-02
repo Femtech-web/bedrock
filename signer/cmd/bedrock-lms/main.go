@@ -23,6 +23,10 @@ func main() {
 		out := fs.String("out", "fixtures/lmsgo/vectors.json", "output file")
 		fs.Parse(os.Args[2:])
 		err = diffVectors(*out)
+	case "tall-vectors":
+		out := fs.String("out", "fixtures/lmsgo/tall.json", "output file")
+		fs.Parse(os.Args[2:])
+		err = tallVectors(*out)
 	case "gas-vectors":
 		out := fs.String("out", "fixtures/lmsgo/gas.json", "output file")
 		count := fs.Int("count", 32, "signatures per parameter set")
@@ -40,6 +44,6 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: bedrock-lms <keygen|pubkey|status|sign|restore|reclaim|rfc-check|diff-vectors|gas-vectors> [flags]")
+	fmt.Fprintln(os.Stderr, "usage: bedrock-lms <keygen|pubkey|status|sign|restore|reclaim|rfc-check|diff-vectors|tall-vectors|gas-vectors> [flags]")
 	os.Exit(2)
 }

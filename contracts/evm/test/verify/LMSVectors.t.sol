@@ -80,6 +80,18 @@ contract LMSVectorsTest is Test {
         emit log_named_uint("lms-go cases agreeing", cases.length);
     }
 
+    /// H20 at its last leaf, the longest authentication path the corpus can afford to generate.
+    function test_lmsgo_h20VerdictsAgree() public {
+        string memory json = vm.readFile(string.concat(vm.projectRoot(), "/../../fixtures/lmsgo/tall.json"));
+        DiffCase[] memory cases = abi.decode(vm.parseJsonTypeArray(json, ".cases", DIFF_CASE), (DiffCase[]));
+        for (uint256 i = 0; i < cases.length; ++i) {
+            VerifyStatus status = harness.lms(cases[i].publicKey, cases[i].message, cases[i].signature);
+            assertEq(status == VerifyStatus.Valid, cases[i].valid, cases[i].label);
+        }
+        assertTrue(cases[0].valid);
+        assertEq(cases.length, 18);
+    }
+
     function _case(uint256 tc, string memory field) internal pure returns (string memory) {
         return string.concat(".cases[", vm.toString(tc), "]", field);
     }

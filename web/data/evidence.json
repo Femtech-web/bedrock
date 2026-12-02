@@ -1,5 +1,5 @@
 {
- "tests": 76,
+ "tests": 111,
  "invariants": [
   "8",
   "1,920"
@@ -35,10 +35,10 @@
  },
  "drill": "13/13 checks passed",
  "verifyLive": {
-  "checkedAt": "2026-12-02T09:05:22+00:00",
-  "passed": 84,
+  "checkedAt": "2026-12-02T12:49:51+00:00",
+  "passed": 109,
   "failed": 0,
-  "latestBlock": 11138147
+  "latestBlock": 11147360
  },
  "gas": {
   "lmsLocal": {
@@ -64,27 +64,27 @@
   }
  },
  "windows": {
-  "total": 21,
+  "total": 25,
   "byRole": [
    {
     "role": "owner",
-    "windows": 8,
+    "windows": 9,
     "scoped": 3
    },
    {
     "role": "relayer",
-    "windows": 5,
-    "scoped": 5
+    "windows": 6,
+    "scoped": 6
    },
    {
     "role": "attacker",
-    "windows": 5,
-    "scoped": 5
+    "windows": 6,
+    "scoped": 6
    },
    {
     "role": "user",
-    "windows": 3,
-    "scoped": 3
+    "windows": 4,
+    "scoped": 4
    }
   ]
  },

@@ -1,0 +1,35 @@
+{
+  "name": "bedrock-continuity",
+  "version": "0.1.0",
+  "description": "Inspect, prepare, check and submit authorizations for Bedrock two-root contracts (ML-DSA-87 primary, RFC 8554 LMS recovery) on QoreChain.",
+  "license": "MIT",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/Femtech-web/bedrock.git", "directory": "sdk" },
+  "homepage": "https://github.com/Femtech-web/bedrock/tree/main/sdk#readme",
+  "keywords": ["qorechain", "post-quantum", "ml-dsa", "lms", "rfc8554", "hash-based-signatures", "recovery", "solidity"],
+  "engines": { "node": ">=20" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./abi": { "types": "./dist/abi.d.ts", "import": "./dist/abi.js" }
+  },
+  "bin": { "bedrock-continuity": "./dist/cli.js" },
+  "files": ["dist", "contracts", "README.md"],
+  "scripts": {
+    "abi": "node scripts/abi.mjs",
+    "check-abi": "node scripts/abi.mjs --check",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/local.test.ts",
+    "test:live": "node --import tsx --test test/diana.test.ts",
+    "prepack": "node scripts/abi.mjs --check && pnpm -s build && node scripts/contracts.mjs"
+  },
+  "peerDependencies": { "viem": "^2.21.0" },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "tsx": "4.19.2",
+    "typescript": "5.9.3",
+    "viem": "2.58.8"
+  }
+}

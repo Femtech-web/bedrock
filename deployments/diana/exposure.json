@@ -1,0 +1,62 @@
+{
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "deployedAt": "2026-12-02T12:18:18.889Z",
+  "P": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+  "B": "0x4b558473b96a5d37039170f15e3530acc810a1da",
+  "primaryKeyHash": "0x5da29dce1ff2ddecdb1bc0ef63a4a0fd0d15cdda8db9a820eb0b3a537d7f74d3",
+  "policies": {
+    "P": {
+      "periodLimit": "20000000000000000",
+      "cap": "340282366920938463463374607431768211455",
+      "periodLength": "180"
+    },
+    "B": {
+      "periodLimit": "20000000000000000",
+      "cap": "50000000000000000",
+      "periodLength": "180"
+    }
+  },
+  "fundedEach": "150000000000000000",
+  "transactions": [
+    {
+      "label": "deploy P (period limit only)",
+      "hash": "0x6bebbf94c5706e1bb1de58bf7bbaaf52f18a6aa71f285ac1920811d81179163a",
+      "block": "11146058",
+      "gasUsed": "4599081",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x6bebbf94c5706e1bb1de58bf7bbaaf52f18a6aa71f285ac1920811d81179163a",
+      "address": "0x7ca464728ba021998c170b4af33f504760ed0c59"
+    },
+    {
+      "label": "fund P with 0.15 QOR",
+      "hash": "0x4a2fd528a82ab3c85c2e26ea7bd339ab00152ab10d459243d97424825a36848b",
+      "block": "11146060",
+      "gasUsed": "22491",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x4a2fd528a82ab3c85c2e26ea7bd339ab00152ab10d459243d97424825a36848b",
+      "address": "0x7ca464728ba021998c170b4af33f504760ed0c59"
+    },
+    {
+      "label": "deploy B (period limit and cumulative cap)",
+      "hash": "0xac7fd8706450d7f1df879b7efe333bf8d7fd1ab8c362013e5966f012044ed7cb",
+      "block": "11146063",
+      "gasUsed": "4598949",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0xac7fd8706450d7f1df879b7efe333bf8d7fd1ab8c362013e5966f012044ed7cb",
+      "address": "0x4b558473b96a5d37039170f15e3530acc810a1da"
+    },
+    {
+      "label": "fund B with 0.15 QOR",
+      "hash": "0x7d853785fc5369abecdecd89de26be6ac7b866073e2a2957431905d91d307a90",
+      "block": "11146065",
+      "gasUsed": "22491",
+      "status": "success",
+      "from": "0x9ef8f5c97f82cf2fbab69ec20a2fdaa7f60cacdf",
+      "explorer": "https://explore.qore.network/tx/0x7d853785fc5369abecdecd89de26be6ac7b866073e2a2957431905d91d307a90",
+      "address": "0x4b558473b96a5d37039170f15e3530acc810a1da"
+    }
+  ]
+}

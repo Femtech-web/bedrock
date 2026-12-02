@@ -20,7 +20,7 @@ Scope: Bedrock Core, Bedrock Verify, the reference Bedrock Vault, the LMS keysto
 | A2 | Can forge any ML-DSA-87 signature, or the ML-DSA verifier accepts forgeries | Same as A1, for every ML-DSA key at once, including any guardian of the same family | Same as A1. The LMS root is untouched, so the incident still succeeds | S2, S5; baseline B loses everything here |
 | A3 | The ML-DSA verifier rejects valid signatures (outage, a regression such as the empty-message behaviour Rivet reported in pqcVerify, or a removed precompile) | Freeze the primary | Recovery mode keeps the application operating; a fixed verifier can be installed later | S3 |
 | A4 | Front-runner or hostile relayer | Reorder, delay, or replay transactions it sees | Authorizations are single use and bound to contract, chain, epoch, signer set and deadline; recovery nonces cannot be advanced by the primary; any account can relay | S4, S6, P2 |
-| A5 | Steals the recovery key, or can forge LMS signatures (a SHA-256 break, or a defect in Bedrock's LMS verifier) | Recovery-root power: incidents and its own budget at once; full power after installing a primary and waiting out `DUAL_ACTIVATION_DELAY` | Users can always exit with what they own; every step is public on chain | Out of scope for prevention; see guarantees, non-guarantees |
+| A5 | Steals the recovery key, or can forge LMS signatures (a SHA-256 break, or a defect in Bedrock's LMS verifier) | Recovery-root power: incidents and its own budget at once; full power after installing a primary and waiting out `DUAL_ACTIVATION_DELAY` | Users can always exit with what they own; every step is public on chain. The activation delay gives watchers time to see it, not the owner a way to stop it: the incident and a recovery-key rotation fit in one transaction | Out of scope for prevention; see guarantees, non-guarantees. `test_stolenRecoveryKey_lockoutTakesOneTransaction` |
 | A6 | Corrupts or rolls back the signer's disk, runs two signer instances, or crashes it mid-signature | Induce leaf reuse | Lock, write-ahead reservation, journal, outstanding window, restore floor; on-chain leaf monotonicity rejects a reused leaf whose first signature landed | `signer/internal/keystore` tests, `test_recoveryLeafCannotBeReused` |
 | A7 | Breaks consensus signatures (ed25519) or x/pqc admission | Rewrite or censor the chain | None. Out of scope | — |
 
@@ -51,6 +51,21 @@ Consequences:
 - **Application-level independence holds.** The recovery authorization is an LMS signature over a digest, and the relayer holds no authority. The drill uses a relayer account with no role in the vault.
 - **Network-level independence does not hold.** Every relayer still needs ML-DSA-87 for admission. If ML-DSA-87 failed as a family, the chain's own admission control would be affected too, and that is outside Bedrock's reach.
 - The [native-diversity proposal](native-diversity-proposal.md) suggests protocol changes that would let QoreChain close this gap.
+
+What happens in each case, with QoreChain as it is today:
+
+| Event | Contract | Recovery path |
+|---|---|---|
+| The application's ML-DSA key is stolen | The thief can commit at most the primary's remaining budget (period limit, cumulative cap) | The LMS root declares an incident through any account; pending grants the thief queued are void |
+| The owner's QoreChain account is compromised | Nothing extra: the contract checks signatures, not `msg.sender`. If its registered key is the primary key, this is the row above | Same; recovery never uses the owner's account |
+| `pqcVerify` accepts forgeries | Anyone can act as the primary, within the same budget | Same as a stolen key |
+| `pqcVerify` rejects valid signatures | The primary can do nothing; users are unaffected | The LMS root declares the incident; Recovery mode never calls `pqcVerify` |
+| The owner cannot open another EVM window | Nothing: windows matter only to whoever sends the transaction | Any other account with a window delivers the signed instruction until its deadline |
+| The relayer's window expires | Nothing | The relayer opens a new window, or another account delivers the same signed instruction |
+| No account anywhere can pass ML-DSA admission (the family fails at network level) | Holds its state; nothing can be sent to it | None until the network restores admission. Bedrock's state is preserved, but application-level recovery cannot be delivered |
+| Censorship or consensus failure | Out of scope | Out of scope: Bedrock relies on the chain to include transactions and to be sound |
+
+The strongest independence available today: the recovery *authority* is a different family, held offline, and the *delivery* can come from any account. Delivery still depends on ML-DSA-87 network admission. A relayer is not an independent consensus mechanism.
 
 ## Residual risks
 

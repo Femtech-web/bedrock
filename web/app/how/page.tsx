@@ -256,7 +256,7 @@ export default function HowPage() {
             <p className="mt-4 max-w-3xl text-[0.98rem] leading-relaxed text-muted">
               A contract inherits <code className="inline-code">BedrockCore</code>, authorizes each action with{" "}
               <code className="inline-code">_authorize</code>, and charges its value to the signers&rsquo; budgets with{" "}
-              <code className="inline-code">_charge</code>. Install it with Foundry; the example compiles in a fresh project. The integration guide lists the rules that keep the guarantee intact.
+              <code className="inline-code">_charge</code>. Install it with Foundry or npm (the <code className="inline-code">bedrock-continuity</code> package also carries the SDK); the example compiles in a fresh project. The integration guide lists the rules that keep the guarantee intact.
             </p>
             <pre className="mt-6 overflow-x-auto rounded-xl border border-rule bg-sunk px-6 py-4 text-[0.82rem] leading-relaxed text-ink">
               <code>{docs.install}</code>
@@ -266,6 +266,7 @@ export default function HowPage() {
             </pre>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
               <Source path="docs/integration.md" />
+              <Source path="sdk/README.md" label="SDK: bedrock-continuity" />
               <Source path="contracts/evm/src/core/BedrockCore.sol" label="BedrockCore.sol" />
               <Source path="contracts/evm/src/examples/BedrockVault.sol" label="BedrockVault.sol" />
             </div>

@@ -50,6 +50,13 @@ The script is a convenience. Anything you can build with the published keys coun
 
 ## Ground rules
 
-- **Testnet only.** These keys control only the three challenge vaults and nothing else. Never reuse them.
-- **Simulation, not cryptanalysis.** Publishing the keys simulates a family failure. No claim is made that ML-DSA has been broken.
-- **Reporting.** If you take more than C's budget, or block its recovery, please open an issue with the transaction hashes. That would be a real finding.
+- **In scope.** The three vaults above and the published keys, on diana only. Anything you can build with those keys counts.
+- **Out of scope.** Every other contract, account and key, QoreChain's own infrastructure (RPC, validators, faucet, explorer), and anything that degrades service for others, such as transaction floods. These keys control only the three challenge vaults; never reuse them.
+- **Test funds.** The vaults hold test QOR from the public faucet, which has no monetary value.
+- **Simulation, not cryptanalysis.** Publishing the keys simulates a failure of the whole ML-DSA family. No claim is made that ML-DSA has been broken.
+- **What counts as a counterexample.** Any one of these on vault C:
+  1. C's treasury (its 0.25 QOR, not counting anyone's own deposit) shrinks without a signature from C's LMS recovery key.
+  2. C accepts any authorization signed with its published ML-DSA key (C is in Recovery mode, so every one should be refused with `PrimaryUnavailable`).
+  3. C's mode, epoch, primary key or recovery key changes without its LMS recovery key.
+- **Check it yourself.** `npx bedrock-continuity inspect 0x398035f1899068e331c7c62b885f0bc3d3d925bb --vault` reads C's mode, keys, nonces and balances from diana. `make verify-live` re-reads every recorded transaction.
+- **Reporting.** For a challenge result, open an issue with the transaction hashes. For a defect in Bedrock's code that could affect other deployments, such as an LMS verifier that accepts a forgery, please report it privately through the repository's Security tab ("Report a vulnerability") first. Issues in QoreChain itself belong with QoreChain under its own disclosure policy, not here.

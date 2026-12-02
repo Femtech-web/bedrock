@@ -1,0 +1,314 @@
+{
+ "vaults": {
+  "P": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+  "B": "0x4b558473b96a5d37039170f15e3530acc810a1da"
+ },
+ "periodLimit": "20000000000000000",
+ "periodLength": 180,
+ "cap": "50000000000000000",
+ "fundedEach": "150000000000000000",
+ "ranAt": "2026-12-02T12:31:53.771Z",
+ "summary": "9/9 checks passed",
+ "periods": [
+  {
+   "period": 1,
+   "P": 0.02,
+   "B": 0.02,
+   "refusedB": null
+  },
+  {
+   "period": 2,
+   "P": 0.02,
+   "B": 0.02,
+   "refusedB": null
+  },
+  {
+   "period": 3,
+   "P": 0.02,
+   "B": 0.01,
+   "refusedB": null
+  },
+  {
+   "period": 4,
+   "P": 0.02,
+   "B": 0,
+   "refusedB": "ExposureExceeded"
+  },
+  {
+   "period": 5,
+   "P": 0.02,
+   "B": 0,
+   "refusedB": "ExposureExceeded"
+  }
+ ],
+ "otherPaths": [
+  {
+   "vault": "B",
+   "period": null,
+   "from": "attacker",
+   "attempt": "schedule an obligation of 0.01 QOR to itself",
+   "outcome": "refused",
+   "reason": "ExposureExceeded"
+  },
+  {
+   "vault": "B",
+   "period": null,
+   "from": "attacker",
+   "attempt": "delegate a 0.01 QOR allowance to itself",
+   "outcome": "refused",
+   "reason": "ExposureExceeded"
+  },
+  {
+   "vault": "B",
+   "period": null,
+   "from": "attacker",
+   "attempt": "checkpoint, to reset the cap",
+   "outcome": "refused",
+   "reason": "DualRequired"
+  },
+  {
+   "vault": "B",
+   "period": null,
+   "from": "attacker",
+   "attempt": "set a policy with a 1 QOR cap",
+   "outcome": "refused",
+   "reason": "DualRequired"
+  },
+  {
+   "vault": "B",
+   "period": null,
+   "from": "attacker",
+   "attempt": "pass a 1 QOR cap off as a tightening",
+   "outcome": "refused",
+   "reason": "PolicyNotTighter"
+  }
+ ],
+ "checks": [
+  {
+   "check": "P lost one period limit per period",
+   "expected": "0.1",
+   "actual": "0.1",
+   "pass": true
+  },
+  {
+   "check": "B lost its cap and no more",
+   "expected": "0.05",
+   "actual": "0.05",
+   "pass": true
+  },
+  {
+   "check": "B: what the copied key may still commit",
+   "expected": "0",
+   "actual": "0",
+   "pass": true
+  },
+  {
+   "check": "B: obligation refused",
+   "expected": "ExposureExceeded",
+   "actual": "ExposureExceeded",
+   "pass": true
+  },
+  {
+   "check": "B: delegation refused",
+   "expected": "ExposureExceeded",
+   "actual": "ExposureExceeded",
+   "pass": true
+  },
+  {
+   "check": "B: checkpoint refused",
+   "expected": "DualRequired",
+   "actual": "DualRequired",
+   "pass": true
+  },
+  {
+   "check": "B: raising the cap refused",
+   "expected": "DualRequired",
+   "actual": "DualRequired",
+   "pass": true
+  },
+  {
+   "check": "B: disguised tightening refused",
+   "expected": "PolicyNotTighter",
+   "actual": "PolicyNotTighter",
+   "pass": true
+  },
+  {
+   "check": "nobody responded: B is in Normal mode, epoch 0",
+   "expected": "0,0",
+   "actual": "0,0",
+   "pass": true
+  }
+ ],
+ "response": {
+  "ranAt": "2026-12-02T12:39:58.469Z",
+  "summary": "8/8 checks passed",
+  "events": [
+   {
+    "vault": "P",
+    "period": null,
+    "from": "user",
+    "attempt": "user deposits 0.1 QOR",
+    "outcome": "sent",
+    "tx": {
+     "label": "P: user deposits 0.1 QOR",
+     "hash": "0xbec62492c7a2f9d53511472bfcc273489b91d9577c07e13c86f69e12ee8955a4",
+     "block": 11146667,
+     "gasUsed": 67180,
+     "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+    }
+   },
+   {
+    "vault": "P",
+    "period": null,
+    "from": "attacker",
+    "attempt": "copied key: payout 0.06 QOR to itself, the treasury plus part of the deposit",
+    "outcome": "refused",
+    "reason": "InsufficientTreasury"
+   },
+   {
+    "vault": "P",
+    "period": null,
+    "from": "user",
+    "attempt": "user requests withdrawal of 0.1 QOR",
+    "outcome": "sent",
+    "tx": {
+     "label": "P: user requests withdrawal of 0.1 QOR",
+     "hash": "0x723497d970acb37021354557dfc26ac79caf5b92a098857c80f0a375624f6d39",
+     "block": 11146672,
+     "gasUsed": 113790,
+     "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+    }
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "relayer",
+    "attempt": "relayer submits LMS-signed incident installing a new ML-DSA key",
+    "outcome": "sent",
+    "tx": {
+     "label": "B: relayer submits LMS-signed incident installing a new ML-DSA key",
+     "hash": "0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a",
+     "block": 11146678,
+     "gasUsed": 336555,
+     "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+    }
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "attacker",
+    "attempt": "copied key: payout 0.01 QOR to itself",
+    "outcome": "refused",
+    "reason": "PrimaryKeyMismatch"
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "attacker",
+    "attempt": "copied key: declare an incident reinstating itself",
+    "outcome": "refused",
+    "reason": "PrimaryKeyMismatch"
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "relayer",
+    "attempt": "new key alone: payout 0.01 QOR to the owner",
+    "outcome": "refused",
+    "reason": "ExposureExceeded"
+   },
+   {
+    "vault": "P",
+    "period": null,
+    "from": "user",
+    "attempt": "user claims the withdrawal",
+    "outcome": "sent",
+    "tx": {
+     "label": "P: user claims the withdrawal",
+     "hash": "0x12e8da14cca9bbef8d71ee4bd6fe1d50bfa41320764bf5c20426b55f28e9dd55",
+     "block": 11146761,
+     "gasUsed": 40673,
+     "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987"
+    }
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "relayer",
+    "attempt": "relayer submits a checkpoint signed by the new ML-DSA key and the LMS key",
+    "outcome": "sent",
+    "tx": {
+     "label": "B: relayer submits a checkpoint signed by the new ML-DSA key and the LMS key",
+     "hash": "0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2",
+     "block": 11146948,
+     "gasUsed": 489757,
+     "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+    }
+   },
+   {
+    "vault": "B",
+    "period": null,
+    "from": "relayer",
+    "attempt": "new key alone: payout 0.02 QOR to the owner",
+    "outcome": "sent",
+    "tx": {
+     "label": "B: new key alone: payout 0.02 QOR to the owner",
+     "hash": "0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea",
+     "block": 11146952,
+     "gasUsed": 292639,
+     "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf"
+    }
+   }
+  ],
+  "checks": [
+   {
+    "check": "P: the copied key cannot reach the deposit",
+    "expected": "InsufficientTreasury",
+    "actual": "InsufficientTreasury",
+    "pass": true
+   },
+   {
+    "check": "P: the user's withdrawal of the whole deposit was paid",
+    "expected": "0x63385B7768E850BEf88bD6eD169DCe91aD11C987,100000000000000000,true",
+    "actual": "0x63385B7768E850BEf88bD6eD169DCe91aD11C987,100000000000000000,true",
+    "pass": true
+   },
+   {
+    "check": "B: Normal mode, epoch 1, new key installed",
+    "expected": "0,1,0xc92c200a9f36bb9c80f8a4a962ba262de49eef1482c94693639e95f966cd3774",
+    "actual": "0,1,0xc92c200a9f36bb9c80f8a4a962ba262de49eef1482c94693639e95f966cd3774",
+    "pass": true
+   },
+   {
+    "check": "B: copied key refused",
+    "expected": "PrimaryKeyMismatch",
+    "actual": "PrimaryKeyMismatch",
+    "pass": true
+   },
+   {
+    "check": "B: copied key cannot reinstate itself",
+    "expected": "PrimaryKeyMismatch",
+    "actual": "PrimaryKeyMismatch",
+    "pass": true
+   },
+   {
+    "check": "B: before the checkpoint, the new key alone meets the spent cap",
+    "expected": "ExposureExceeded",
+    "actual": "ExposureExceeded",
+    "pass": true
+   },
+   {
+    "check": "B: after the checkpoint, the new key paid 0.02 QOR",
+    "expected": "0.08",
+    "actual": "0.08",
+    "pass": true
+   },
+   {
+    "check": "B: recovery leaves used (incident, checkpoint)",
+    "expected": "2",
+    "actual": "2",
+    "pass": true
+   }
+  ]
+ }
+}

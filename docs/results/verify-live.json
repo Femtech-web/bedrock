@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-12-02T09:05:22+00:00",
+  "checkedAt": "2026-12-02T12:49:51+00:00",
   "rpc": "https://evm-testnet.qore.host",
-  "latestBlock": 11138147,
-  "passed": 84,
+  "latestBlock": 11147360,
+  "passed": 109,
   "failed": 0,
   "checks": [
     {
@@ -94,6 +94,76 @@
       "check": "tx 0xd05181f2\u2026",
       "pass": true,
       "detail": "relayer settles the pre-incident obligation to the user: status 0x1, gas 49764 (recorded 49764), block 11084000"
+    },
+    {
+      "check": "tx 0x31f900d8\u2026",
+      "pass": true,
+      "detail": "P: payout 0.02 QOR to itself: status 0x1, gas 341391 (recorded 341391), block 11146089"
+    },
+    {
+      "check": "tx 0x2d6613f6\u2026",
+      "pass": true,
+      "detail": "B: payout 0.02 QOR to itself: status 0x1, gas 341283 (recorded 341283), block 11146094"
+    },
+    {
+      "check": "tx 0x452eac68\u2026",
+      "pass": true,
+      "detail": "P: payout 0.02 QOR to itself: status 0x1, gas 290211 (recorded 290211), block 11146222"
+    },
+    {
+      "check": "tx 0xde5a3ec7\u2026",
+      "pass": true,
+      "detail": "B: payout 0.02 QOR to itself: status 0x1, gas 290103 (recorded 290103), block 11146227"
+    },
+    {
+      "check": "tx 0xf6cb7751\u2026",
+      "pass": true,
+      "detail": "P: payout 0.02 QOR to itself: status 0x1, gas 290163 (recorded 290163), block 11146355"
+    },
+    {
+      "check": "tx 0x9c0121df\u2026",
+      "pass": true,
+      "detail": "B: payout 0.01 QOR to itself, what is left: status 0x1, gas 290251 (recorded 290251), block 11146359"
+    },
+    {
+      "check": "tx 0x0791419e\u2026",
+      "pass": true,
+      "detail": "P: payout 0.02 QOR to itself: status 0x1, gas 290331 (recorded 290331), block 11146489"
+    },
+    {
+      "check": "tx 0xa4f3d5cb\u2026",
+      "pass": true,
+      "detail": "P: payout 0.02 QOR to itself: status 0x1, gas 290079 (recorded 290079), block 11146617"
+    },
+    {
+      "check": "tx 0xbec62492\u2026",
+      "pass": true,
+      "detail": "P: user deposits 0.1 QOR: status 0x1, gas 67180 (recorded 67180), block 11146667"
+    },
+    {
+      "check": "tx 0x723497d9\u2026",
+      "pass": true,
+      "detail": "P: user requests withdrawal of 0.1 QOR: status 0x1, gas 113790 (recorded 113790), block 11146672"
+    },
+    {
+      "check": "tx 0x56bec564\u2026",
+      "pass": true,
+      "detail": "B: relayer submits LMS-signed incident installing a new ML-DSA key: status 0x1, gas 336555 (recorded 336555), block 11146678"
+    },
+    {
+      "check": "tx 0x12e8da14\u2026",
+      "pass": true,
+      "detail": "P: user claims the withdrawal: status 0x1, gas 40673 (recorded 40673), block 11146761"
+    },
+    {
+      "check": "tx 0xad782bd3\u2026",
+      "pass": true,
+      "detail": "B: relayer submits a checkpoint signed by the new ML-DSA key and the LMS key: status 0x1, gas 489757 (recorded 489757), block 11146948"
+    },
+    {
+      "check": "tx 0x0aec998b\u2026",
+      "pass": true,
+      "detail": "B: new key alone: payout 0.02 QOR to the owner: status 0x1, gas 292639 (recorded 292639), block 11146952"
     },
     {
       "check": "tx 0x7d7af54d\u2026",
@@ -286,6 +356,26 @@
       "detail": "fund challenge C with 0.3 QOR: status 0x1, gas 22491 (recorded 22491), block 11084040"
     },
     {
+      "check": "tx 0x6bebbf94\u2026",
+      "pass": true,
+      "detail": "deploy P (period limit only): status 0x1, gas 4599081 (recorded 4599081), block 11146058"
+    },
+    {
+      "check": "tx 0x4a2fd528\u2026",
+      "pass": true,
+      "detail": "fund P with 0.15 QOR: status 0x1, gas 22491 (recorded 22491), block 11146060"
+    },
+    {
+      "check": "tx 0xac7fd870\u2026",
+      "pass": true,
+      "detail": "deploy B (period limit and cumulative cap): status 0x1, gas 4598949 (recorded 4598949), block 11146063"
+    },
+    {
+      "check": "tx 0x7d853785\u2026",
+      "pass": true,
+      "detail": "fund B with 0.15 QOR: status 0x1, gas 22491 (recorded 22491), block 11146065"
+    },
+    {
       "check": "tx 0x3bf3e757\u2026",
       "pass": true,
       "detail": "deploy MLDSAVerifier: status 0x1, gas 281797 (recorded 281797), block 11083846"
@@ -319,6 +409,31 @@
       "check": "README.md cites 0x5dcb1bff\u2026",
       "pass": true,
       "detail": "recorded: True, gas 43173, stated 43173"
+    },
+    {
+      "check": "README.md cites 0xa4f3d5cb\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 290079, stated 290079"
+    },
+    {
+      "check": "README.md cites 0x9c0121df\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 290251, stated 290251"
+    },
+    {
+      "check": "README.md cites 0x56bec564\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 336555, stated 336555"
+    },
+    {
+      "check": "README.md cites 0xad782bd3\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 489757, stated 489757"
+    },
+    {
+      "check": "README.md cites 0x0aec998b\u2026",
+      "pass": true,
+      "detail": "recorded: True, gas 292639, stated 292639"
     },
     {
       "check": "README.md cites 0x8257272c\u2026",
@@ -364,6 +479,16 @@
       "check": "README.md links 0x0e1c0723\u2026",
       "pass": true,
       "detail": "code 20078 bytes, deploy gas 4607033, stated 4,607,033"
+    },
+    {
+      "check": "README.md links 0x7ca46472\u2026",
+      "pass": true,
+      "detail": "code 20078 bytes, deploy gas 4599081, stated 4,599,081"
+    },
+    {
+      "check": "README.md links 0x4b558473\u2026",
+      "pass": true,
+      "detail": "code 20078 bytes, deploy gas 4598949, stated 4,598,949"
     },
     {
       "check": "challenge/README.md links 0x1baaf227\u2026",

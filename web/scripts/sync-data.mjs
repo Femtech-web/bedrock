@@ -96,6 +96,8 @@ const liveGas = json("docs/results/g1-g2-live.json");
 const lmsGas = json("docs/results/g1-lms-gas.json").lms6_ots3;
 const mutants = json("docs/results/mutants.json");
 const baselines = json("docs/results/baselines.json");
+const exposure = json("docs/results/g4-exposure-live.json");
+const exposureResponse = existsSync(join(root, "docs/results/g4-exposure-response.json")) ? json("docs/results/g4-exposure-response.json") : null;
 const verifyLive = json("docs/results/verify-live.json");
 const windows = json("docs/results/windows-live.json");
 const keys = json("challenge/keys.json");
@@ -144,6 +146,39 @@ write("drill.json", {
   transactions: drill.transactions.map(tx),
   checks: drill.checks,
   finalManifest: { mode: drill.finalManifest.mode, epoch: Number(drill.finalManifest.epoch), recoveryNextLeaf: drill.finalManifest.recoveryNextLeaf },
+});
+
+const exposureStep = (e) => ({
+  vault: e.vault,
+  period: e.period,
+  from: e.from ?? "attacker",
+  attempt: e.attempt,
+  outcome: e.outcome === "refused" ? "refused" : "sent",
+  ...(e.reason && { reason: e.reason }),
+  ...(e.tx && { tx: tx(e.tx) }),
+});
+const taken = (v, period) =>
+  exposure.events
+    .filter((e) => e.vault === v && e.period === period && e.outcome !== "refused")
+    .reduce((sum, e) => sum + Number(must(/payout ([\d.]+) QOR/, e.attempt, "payout amount")[1]), 0);
+const periods = [...new Set(exposure.events.map((e) => e.period).filter((p) => p !== null))];
+write("exposure.json", {
+  vaults: { P: exposure.vaults.P.address, B: exposure.vaults.B.address },
+  periodLimit: exposure.policies.P.periodLimit,
+  periodLength: Number(exposure.policies.P.periodLength),
+  cap: exposure.policies.B.cap,
+  fundedEach: exposure.fundedEach,
+  ranAt: exposure.ranAt,
+  summary: exposure.summary,
+  periods: periods.map((p) => ({
+    period: p,
+    P: taken("P", p),
+    B: taken("B", p),
+    refusedB: exposure.events.find((e) => e.vault === "B" && e.period === p && e.outcome === "refused" && taken("B", p) === 0)?.reason ?? null,
+  })),
+  otherPaths: exposure.events.filter((e) => e.period === null).map(exposureStep),
+  checks: exposure.checks,
+  response: exposureResponse && { ranAt: exposureResponse.ranAt, summary: exposureResponse.summary, events: exposureResponse.events.map(exposureStep), checks: exposureResponse.checks },
 });
 
 const designs = [

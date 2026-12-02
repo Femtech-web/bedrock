@@ -1,0 +1,303 @@
+{
+  "network": "qorechain-diana (EVM chain id 9800)",
+  "simulation": "Continues g4-exposure-live.json. The attacker role still holds a copy of the vaults' first ML-DSA-87 key. P is never repaired; B's owner responds.",
+  "resumed": "The tool process stopped after 8 recorded events, while waiting out the activation delay. Those events are kept as recorded; respond --resume checked the chain and ran the remaining steps.",
+  "vaults": {
+    "P": {
+      "address": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+      "configured": "period limit only"
+    },
+    "B": {
+      "address": "0x4b558473b96a5d37039170f15e3530acc810a1da",
+      "configured": "period limit and cumulative cap"
+    }
+  },
+  "policies": {
+    "P": {
+      "periodLimit": "20000000000000000",
+      "cap": "340282366920938463463374607431768211455",
+      "periodLength": "180"
+    },
+    "B": {
+      "periodLimit": "20000000000000000",
+      "cap": "50000000000000000",
+      "periodLength": "180"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-02T12:32:53.867Z",
+      "block": "11146664",
+      "period": null,
+      "vault": "P",
+      "from": "user",
+      "attempt": "user deposits 0.1 QOR",
+      "available": "0",
+      "outcome": "sent",
+      "tx": {
+        "label": "P: user deposits 0.1 QOR",
+        "hash": "0xbec62492c7a2f9d53511472bfcc273489b91d9577c07e13c86f69e12ee8955a4",
+        "block": "11146667",
+        "gasUsed": "67180",
+        "status": "success",
+        "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987",
+        "explorer": "https://explore.qore.network/tx/0xbec62492c7a2f9d53511472bfcc273489b91d9577c07e13c86f69e12ee8955a4"
+      }
+    },
+    {
+      "at": "2026-12-02T12:33:02.112Z",
+      "block": "11146669",
+      "period": null,
+      "vault": "P",
+      "from": "attacker",
+      "attempt": "copied key: payout 0.06 QOR to itself, the treasury plus part of the deposit",
+      "available": "0",
+      "outcome": "refused",
+      "reason": "InsufficientTreasury",
+      "args": [
+        "60000000000000000",
+        "50000000000000000"
+      ]
+    },
+    {
+      "at": "2026-12-02T12:33:02.490Z",
+      "block": "11146669",
+      "period": null,
+      "vault": "P",
+      "from": "user",
+      "attempt": "user requests withdrawal of 0.1 QOR",
+      "available": "0",
+      "outcome": "sent",
+      "tx": {
+        "label": "P: user requests withdrawal of 0.1 QOR",
+        "hash": "0x723497d970acb37021354557dfc26ac79caf5b92a098857c80f0a375624f6d39",
+        "block": "11146672",
+        "gasUsed": "113790",
+        "status": "success",
+        "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987",
+        "explorer": "https://explore.qore.network/tx/0x723497d970acb37021354557dfc26ac79caf5b92a098857c80f0a375624f6d39"
+      }
+    },
+    {
+      "at": "2026-12-02T12:33:10.920Z",
+      "block": "11146674",
+      "period": null,
+      "vault": "B",
+      "from": "relayer",
+      "attempt": "relayer submits LMS-signed incident installing a new ML-DSA key",
+      "available": "0",
+      "outcome": "sent",
+      "tx": {
+        "label": "B: relayer submits LMS-signed incident installing a new ML-DSA key",
+        "hash": "0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a",
+        "block": "11146678",
+        "gasUsed": "336555",
+        "status": "success",
+        "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+        "explorer": "https://explore.qore.network/tx/0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a"
+      }
+    },
+    {
+      "at": "2026-12-02T12:33:19.223Z",
+      "block": "11146680",
+      "period": null,
+      "vault": "B",
+      "from": "attacker",
+      "attempt": "copied key: payout 0.01 QOR to itself",
+      "available": "0",
+      "outcome": "refused",
+      "reason": "PrimaryKeyMismatch"
+    },
+    {
+      "at": "2026-12-02T12:33:20.529Z",
+      "block": "11146680",
+      "period": null,
+      "vault": "B",
+      "from": "attacker",
+      "attempt": "copied key: declare an incident reinstating itself",
+      "available": "0",
+      "outcome": "refused",
+      "reason": "PrimaryKeyMismatch"
+    },
+    {
+      "at": "2026-12-02T12:33:22.072Z",
+      "block": "11146683",
+      "period": null,
+      "vault": "B",
+      "from": "relayer",
+      "attempt": "new key alone: payout 0.01 QOR to the owner",
+      "available": "0",
+      "outcome": "refused",
+      "reason": "ExposureExceeded",
+      "args": [
+        "10000000000000000",
+        "0"
+      ]
+    },
+    {
+      "at": "2026-12-02T12:35:10.681Z",
+      "block": "11146757",
+      "period": null,
+      "vault": "P",
+      "from": "user",
+      "attempt": "user claims the withdrawal",
+      "available": "20000000000000000",
+      "outcome": "sent",
+      "tx": {
+        "label": "P: user claims the withdrawal",
+        "hash": "0x12e8da14cca9bbef8d71ee4bd6fe1d50bfa41320764bf5c20426b55f28e9dd55",
+        "block": "11146761",
+        "gasUsed": "40673",
+        "status": "success",
+        "from": "0x63385b7768e850bef88bd6ed169dce91ad11c987",
+        "explorer": "https://explore.qore.network/tx/0x12e8da14cca9bbef8d71ee4bd6fe1d50bfa41320764bf5c20426b55f28e9dd55"
+      }
+    },
+    {
+      "at": "2026-12-02T12:39:45.105Z",
+      "block": "11146944",
+      "period": null,
+      "vault": "B",
+      "from": "relayer",
+      "attempt": "relayer submits a checkpoint signed by the new ML-DSA key and the LMS key",
+      "available": "0",
+      "outcome": "sent",
+      "tx": {
+        "label": "B: relayer submits a checkpoint signed by the new ML-DSA key and the LMS key",
+        "hash": "0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2",
+        "block": "11146948",
+        "gasUsed": "489757",
+        "status": "success",
+        "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+        "explorer": "https://explore.qore.network/tx/0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2"
+      }
+    },
+    {
+      "at": "2026-12-02T12:39:51.391Z",
+      "block": "11146947",
+      "period": null,
+      "vault": "B",
+      "from": "relayer",
+      "attempt": "new key alone: payout 0.02 QOR to the owner",
+      "available": "20000000000000000",
+      "outcome": "sent",
+      "tx": {
+        "label": "B: new key alone: payout 0.02 QOR to the owner",
+        "hash": "0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea",
+        "block": "11146952",
+        "gasUsed": "292639",
+        "status": "success",
+        "from": "0xd8521d28271b16d4f7aa4b626157f21d7b2540bf",
+        "explorer": "https://explore.qore.network/tx/0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "P: the copied key cannot reach the deposit",
+      "expected": "InsufficientTreasury",
+      "actual": "InsufficientTreasury",
+      "pass": true
+    },
+    {
+      "check": "P: the user's withdrawal of the whole deposit was paid",
+      "expected": "0x63385B7768E850BEf88bD6eD169DCe91aD11C987,100000000000000000,true",
+      "actual": "0x63385B7768E850BEf88bD6eD169DCe91aD11C987,100000000000000000,true",
+      "pass": true
+    },
+    {
+      "check": "B: Normal mode, epoch 1, new key installed",
+      "expected": "0,1,0xc92c200a9f36bb9c80f8a4a962ba262de49eef1482c94693639e95f966cd3774",
+      "actual": "0,1,0xc92c200a9f36bb9c80f8a4a962ba262de49eef1482c94693639e95f966cd3774",
+      "pass": true
+    },
+    {
+      "check": "B: copied key refused",
+      "expected": "PrimaryKeyMismatch",
+      "actual": "PrimaryKeyMismatch",
+      "pass": true
+    },
+    {
+      "check": "B: copied key cannot reinstate itself",
+      "expected": "PrimaryKeyMismatch",
+      "actual": "PrimaryKeyMismatch",
+      "pass": true
+    },
+    {
+      "check": "B: before the checkpoint, the new key alone meets the spent cap",
+      "expected": "ExposureExceeded",
+      "actual": "ExposureExceeded",
+      "pass": true
+    },
+    {
+      "check": "B: after the checkpoint, the new key paid 0.02 QOR",
+      "expected": "0.08",
+      "actual": "0.08",
+      "pass": true
+    },
+    {
+      "check": "B: recovery leaves used (incident, checkpoint)",
+      "expected": "2",
+      "actual": "2",
+      "pass": true
+    }
+  ],
+  "ranAt": "2026-12-02T12:39:58.469Z",
+  "summary": "8/8 checks passed",
+  "finalTreasury": {
+    "P": "50000000000000000",
+    "B": "80000000000000000"
+  },
+  "finalManifest": {
+    "P": {
+      "version": "bedrock-core/0.1.0",
+      "mode": 0,
+      "epoch": "0",
+      "primaryVerifier": "0xef947E0da1964dbede904F5daEbd83C455DFBB58",
+      "primaryKeyHash": "0x5da29dce1ff2ddecdb1bc0ef63a4a0fd0d15cdda8db9a820eb0b3a537d7f74d3",
+      "primaryDualAfter": "0",
+      "recoveryKeyHash": "0xeac17c52a594822789f741fc6bc64e2a8c68475dddcdb89fbb8774946b883815",
+      "recoveryNextLeaf": 0,
+      "primaryNonce": "5",
+      "recoveryNonce": "0",
+      "basePolicy": {
+        "periodLimit": "20000000000000000",
+        "cap": "340282366920938463463374607431768211455",
+        "periodLength": "180"
+      },
+      "activePolicy": {
+        "periodLimit": "20000000000000000",
+        "cap": "340282366920938463463374607431768211455",
+        "periodLength": "180"
+      },
+      "primaryAvailable": "20000000000000000",
+      "recoveryAvailable": "20000000000000000",
+      "dualActivationDelay": "300"
+    },
+    "B": {
+      "version": "bedrock-core/0.1.0",
+      "mode": 0,
+      "epoch": "1",
+      "primaryVerifier": "0xef947E0da1964dbede904F5daEbd83C455DFBB58",
+      "primaryKeyHash": "0xc92c200a9f36bb9c80f8a4a962ba262de49eef1482c94693639e95f966cd3774",
+      "primaryDualAfter": "1796215092",
+      "recoveryKeyHash": "0x1a7f5faf440265c2f80974730845f083c68b6e8e6823f786adda77721d182d33",
+      "recoveryNextLeaf": 2,
+      "primaryNonce": "5",
+      "recoveryNonce": "2",
+      "basePolicy": {
+        "periodLimit": "20000000000000000",
+        "cap": "50000000000000000",
+        "periodLength": "180"
+      },
+      "activePolicy": {
+        "periodLimit": "20000000000000000",
+        "cap": "50000000000000000",
+        "periodLength": "180"
+      },
+      "primaryAvailable": "0",
+      "recoveryAvailable": "20000000000000000",
+      "dualActivationDelay": "300"
+    }
+  }
+}

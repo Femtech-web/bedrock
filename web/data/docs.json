@@ -45,7 +45,7 @@
   },
   {
    "title": "Not audited.",
-   "body": "QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md). Neither AI review nor passing tests is an audit.",
+   "body": "QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md), with a separate AI-assisted review of the verifier and contracts (2026-12-02: four informational findings, no code change). Neither AI review nor passing tests is an audit.",
    "items": []
   }
  ],
@@ -84,7 +84,7 @@
     "title": "Bounded single-family exposure",
     "body": "Value committed by a single root (payouts, obligations, delegations) is charged to that root's own budget: at most `periodLimit` per window and at most `cap` between dual checkpoints. Windows restart at the first charge after the previous window ends, so any interval of `periodLength` sees at most 2 × `periodLimit`; `cap` is the hard bound. Only both roots together can reset the caps.",
     "enforced": "`ExposureBudget.charge`, `BedrockCore._charge`, `checkpoint`",
-    "evidence": "`invariant_singleFamilyExposureBounded`; `test_primaryAloneCannotExceedCapAcrossPeriods`; `test_longOwnerAbsenceIsBoundedByCap` (a year of absence yields exactly the cap)"
+    "evidence": "`invariant_singleFamilyExposureBounded`; `test_primaryAloneCannotExceedCapAcrossPeriods`; `test_longOwnerAbsenceIsBoundedByCap` (a year of absence yields exactly the cap); live on diana, five periods with nobody responding: the cap held where a period limit alone kept paying (`docs/results/g4-exposure-live.json`)"
    },
    {
     "id": "P2",
@@ -105,7 +105,7 @@
     "title": "Legitimate state is preserved",
     "body": "User balances and withdrawal requests have no authority path at all. Claims are permissionless and pay the owner. Binding obligations survive incidents.",
     "enforced": "`BedrockVault` user functions take no authorization",
-    "evidence": "`invariant_userEntitlementsExact`; `invariant_solvent`; S1–S3 `_assertLegitimateStateIntact`"
+    "evidence": "`invariant_userEntitlementsExact`; `invariant_solvent`; S1–S3 `_assertLegitimateStateIntact`; live: a copied key refused a user's deposit (`InsufficientTreasury`) and the user withdrew it (`docs/results/g4-exposure-response.json`)"
    },
    {
     "id": "P5",
@@ -119,14 +119,14 @@
     "title": "No reverse authority",
     "body": "A retired primary cannot sign anything that verifies: the epoch inside the digest changed, the key hash was replaced or cleared, and in Recovery mode primary signatures are refused outright. Only the recovery root declares incidents.",
     "enforced": "`declareIncident`, `_digest`",
-    "evidence": "`test_S8_retiredAuthorityCannotReverse`; `test_primaryCannotDeclareIncident`"
+    "evidence": "`test_S8_retiredAuthorityCannotReverse`; `test_primaryCannotDeclareIncident`; live: a replaced key refused, also when reinstating itself (`docs/results/g4-exposure-response.json`)"
    },
    {
     "id": "P7",
     "title": "Root integrity",
     "body": "The recovery key changes only with both roots (Normal) or the recovery root (Recovery). Loosening policy and resetting caps need both roots. A newly installed primary counts toward \"both\" only after `DUAL_ACTIVATION_DELAY`.",
     "enforced": "`rotateRecoveryKey`, `setPolicy`, `checkpoint`, `primaryDualAfter`",
-    "evidence": "`invariant_recoveryRootFixed`; S5; `test_successorCountsTowardDualOnlyAfterDelay`"
+    "evidence": "`invariant_recoveryRootFixed`; S5; `test_successorCountsTowardDualOnlyAfterDelay`; live: a successor's budget restored by a both-roots checkpoint after the delay (`docs/results/g4-exposure-response.json`)"
    },
    {
     "id": "P8",
@@ -147,7 +147,7 @@
     "title": "Verifier correctness",
     "body": "The LMS verifier accepts exactly what RFC 8554 accepts on the supported parameter sets, and never reverts on malformed input.",
     "enforced": "`LMS`, `HSS`",
-    "evidence": "RFC 8554 Test Cases 1 and 2; 371/371 verdicts agree with lms-go; six fuzzed properties"
+    "evidence": "RFC 8554 Test Cases 1 and 2; 371/371 verdicts agree with lms-go; six fuzzed properties. Valid signatures tested at every height, H5 to H25, at the last leaf. H5 to H20 also with full lms-go keys; H25 only with lms-go one-time signatures on random authentication paths (`test/review/CryptoReview.t.sol`)"
    }
   ]
  },
@@ -173,7 +173,7 @@
   },
   {
    "title": "Not audited.",
-   "body": "Bedrock is new code. The two-stage QCAI review is recorded in [AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md). Nothing here should be read as a production audit.",
+   "body": "Bedrock is new code. The two-stage QCAI review and a separate AI-assisted review of the verifier and contracts are recorded in [AUDIT.md](https://github.com/Femtech-web/bedrock/blob/main/docs/AUDIT.md). Nothing here should be read as a production audit.",
    "items": []
   }
  ],
@@ -190,7 +190,7 @@
   },
   {
    "title": "Recovery-root compromise.",
-   "body": "The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](https://github.com/Femtech-web/bedrock/blob/main/docs/signer-state.md).",
+   "body": "The recovery root is the root of trust. If its private key is stolen, or LMS signatures can be forged (a SHA-256 break, or a defect in Bedrock's LMS verifier), the adversary has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. The delay is not a response window: retiring the primary and rotating the recovery key fit in one transaction, after which the owner's copy of the key matches nothing (`test_stolenRecoveryKey_lockoutTakesOneTransaction`). Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](https://github.com/Femtech-web/bedrock/blob/main/docs/signer-state.md).",
    "items": []
   },
   {

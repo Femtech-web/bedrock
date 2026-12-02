@@ -71,6 +71,16 @@ function EventRow({ e }: { e: Event }) {
   );
 }
 
+const RULES = [
+  { title: "In scope.", body: "The three vaults and their published keys, on diana only. Anything you can build with those keys counts." },
+  {
+    title: "Out of scope.",
+    body: "Every other contract, account and key, QoreChain's own infrastructure (RPC, validators, faucet, explorer), and anything that degrades service for others. Never reuse these keys.",
+  },
+  { title: "Test funds.", body: "The vaults hold test QOR from the public faucet, with no monetary value." },
+  { title: "Simulation, not cryptanalysis.", body: "Publishing the keys simulates a failure of the whole ML-DSA family. No claim is made that ML-DSA has been broken." },
+];
+
 export default function ChallengePage() {
   const p = challenge.policy;
   return (
@@ -142,19 +152,23 @@ export default function ChallengePage() {
           </div>
         </div>
         <div>
-          <SectionHead kicker="Ground rules" title="Testnet, simulation, and a real finding if you win." />
+          <SectionHead kicker="Ground rules" title="What is in scope, and what would count as a win." />
           <ul className="mt-8 space-y-5 text-[0.97rem] leading-relaxed text-ink-2">
-            <li className="border-l-2 border-rule pl-5">
-              <span className="font-semibold text-ink">Testnet only.</span> These keys control only the three challenge vaults and nothing else. Never reuse
-              them.
+            {RULES.map((r) => (
+              <li key={r.title} className="border-l-2 border-rule pl-5">
+                <span className="font-semibold text-ink">{r.title}</span> {r.body}
+              </li>
+            ))}
+            <li className="border-l-2 border-lms/60 pl-5">
+              <span className="font-semibold text-ink">What counts as a counterexample.</span> Any one of these on vault C: its treasury (0.25 QOR, not counting anyone&rsquo;s own deposit) shrinks without a signature
+              from its LMS recovery key; it accepts any authorization signed with its published ML-DSA key; or its mode, epoch or keys change without its
+              LMS key.
             </li>
             <li className="border-l-2 border-rule pl-5">
-              <span className="font-semibold text-ink">Simulation, not cryptanalysis.</span> Publishing the keys simulates a family failure. No claim is made
-              that ML-DSA has been broken.
-            </li>
-            <li className="border-l-2 border-rule pl-5">
-              <span className="font-semibold text-ink">Reporting.</span> If you take more than C&rsquo;s budget, or block its recovery, please{" "}
-              <Ext href={`${REPO}/issues`}>open an issue</Ext> with the transaction hashes. That would be a real finding.
+              <span className="font-semibold text-ink">Reporting.</span> For a challenge result, <Ext href={`${REPO}/issues`}>open an issue</Ext> with the
+              transaction hashes. For a defect in Bedrock&rsquo;s code that could affect other deployments, report it privately first through the
+              repository&rsquo;s <Ext href={`${REPO}/security`}>Security tab</Ext>. Issues in QoreChain itself belong with QoreChain, under its own
+              disclosure policy.
             </li>
           </ul>
         </div>

@@ -1,0 +1,31 @@
+# The offline suite (make verify) on a clean runner: RFC 8554 vectors through
+# lms-go, the Foundry tests, the signer under -race, the tools typecheck and the
+# SDK on a local chain. Started by hand, so each run is deliberate and linkable.
+name: verify
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.4.4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: signer/go.mod
+          cache-dependency-path: signer/go.sum
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: make verify

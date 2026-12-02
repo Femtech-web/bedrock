@@ -19,6 +19,12 @@ echo 'bedrock/=lib/bedrock/contracts/evm/src/' >> remappings.txt
 
 The imports below then resolve; the Treasury example in section 2 compiles in a fresh `forge init` project.
 
+For TypeScript, the SDK and CLI are one package ([sdk/README.md](../sdk/README.md)); it also ships the Solidity sources under `bedrock-continuity/contracts/`:
+
+```sh
+npm install bedrock-continuity viem
+```
+
 ## 1. Verify only: an LMS signature check
 
 ```solidity
@@ -84,7 +90,13 @@ Two complete references live in `contracts/evm/src/examples`:
 | Primary | `@qorechain/sdk` `pqcSign(secretKey, digest)` with the key registered in x/pqc | the 32-byte digest from `authorizationDigest(signers, action, deadline)` |
 | Recovery | `bedrock-lms sign --digest <digest> --chain-high-water <recoveryNextLeaf>` | the same digest |
 
-`tools/src/lib/bedrock.ts` (`authorize`) does both, reading the live nonces and leaf from the chain.
+The SDK separates the steps so the recovery key can stay offline:
+
+1. **Prepare** (online, no keys): `prepare(operation, { signers })` reads the live epoch, nonces and next leaf, and checks its locally computed digest against the contract's `authorizationDigest`. The result is a JSON instruction.
+2. **Check and sign** (offline): `bedrock-continuity check instruction.json` recomputes the action and digest from the operation itself and prints what will be signed. Then `bedrock-lms sign` signs it with the keystore.
+3. **Submit** (online, any account): `submit` checks the instruction is still current, simulates, and sends. The sender needs no authority; on QoreChain it needs an open EVM window.
+
+`tools/src/lib/bedrock.ts` (`authorize`) does all three in one process for the operator's drill, reading the live nonces and leaf from the chain.
 
 ## 4. Prove it: the drill
 

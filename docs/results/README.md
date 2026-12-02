@@ -10,6 +10,8 @@ Every file here is produced by a command in this repository. Local and live resu
 | `g1-g2-live.json` | **live, diana** | `pnpm contracts:deploy` | LMS H10/W4 and ML-DSA-87 (`pqcVerify`) verifications in real transactions; enrollment through `pqcKeyStatus` |
 | `g3-live-drill.json` | **live, diana** | `pnpm drill` | the incident drill: every transaction hash, gas, block and check |
 | `challenge-live.json` | **live, diana** | `pnpm challenge status/attempt/respond` | the public challenge: every attempt, refusal, response and balance snapshot, with block numbers |
+| `g4-exposure-live.json` | **live, diana** | `pnpm exposure run` | the cumulative cap across five periods: two vaults identical except the cap, one copied ML-DSA key, nobody responding; every payout, refusal and other route tried, with block numbers |
+| `g4-exposure-response.json` | **live, diana** | `pnpm exposure respond` | the same pair afterwards: a user withdraws from the uncapped vault while the copied key is live; the capped vault's LMS root installs a new ML-DSA key, and both roots restore its budget |
 | `windows-live.json` | **live, diana** (read-only) | `pnpm window history` | every role's ML-DSA-87 key registration and EVM window, read from the chain's transaction index, with each scoped window's targets named |
 | `pqcverify-empty-message.json` | **live, diana** (read-only) | `pnpm empty-message` | Rivet's empty-message finding replayed by `eth_call` at blocks 10,654,790 and 10,654,810 and the latest block, with a positive and a negative control |
 | `mutants.json` | local (Foundry) | `make mutants` | three deliberate defects, each applied alone; which tests catch it |

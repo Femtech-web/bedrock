@@ -128,6 +128,104 @@
    "block": "11084000"
   },
   {
+   "hash": "0x31f900d87de4f72f70b462d1da16adea17d46b0cd33fe080b219d94e4471eb17",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "P: payout 0.02 QOR to itself",
+   "gasUsed": "341391",
+   "block": "11146089"
+  },
+  {
+   "hash": "0x2d6613f6142ffa61a25683a905e4e1f7b5a3e28d9b4655fe61bfb8b26b12bc6a",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "B: payout 0.02 QOR to itself",
+   "gasUsed": "341283",
+   "block": "11146094"
+  },
+  {
+   "hash": "0x452eac68e1b6401696751596b4ea9b1e64b0e76dcdf8565d2b728214599d4698",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "P: payout 0.02 QOR to itself",
+   "gasUsed": "290211",
+   "block": "11146222"
+  },
+  {
+   "hash": "0xde5a3ec7788ad5538777a16d5919483cbaa8785f1487212bb0168337ba3af32d",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "B: payout 0.02 QOR to itself",
+   "gasUsed": "290103",
+   "block": "11146227"
+  },
+  {
+   "hash": "0xf6cb7751c0b1820bb622708be9aeb875233ada201de10a55602c12fdf66b437e",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "P: payout 0.02 QOR to itself",
+   "gasUsed": "290163",
+   "block": "11146355"
+  },
+  {
+   "hash": "0x9c0121df0faf9378861ccf51c27d78e43033a4dadcb66d86da30329c5f5d3a6f",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "B: payout 0.01 QOR to itself, what is left",
+   "gasUsed": "290251",
+   "block": "11146359"
+  },
+  {
+   "hash": "0x0791419e8894caf8b6d7b8ec97c39b155c6c4c48dc1cd224c3bcfb6c5e020f64",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "P: payout 0.02 QOR to itself",
+   "gasUsed": "290331",
+   "block": "11146489"
+  },
+  {
+   "hash": "0xa4f3d5cb9b81e3723c655a5029e830f77fdd2a7f3f11aedaab0a8ffa967cb2c7",
+   "source": "docs/results/g4-exposure-live.json",
+   "label": "P: payout 0.02 QOR to itself",
+   "gasUsed": "290079",
+   "block": "11146617"
+  },
+  {
+   "hash": "0xbec62492c7a2f9d53511472bfcc273489b91d9577c07e13c86f69e12ee8955a4",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "P: user deposits 0.1 QOR",
+   "gasUsed": "67180",
+   "block": "11146667"
+  },
+  {
+   "hash": "0x723497d970acb37021354557dfc26ac79caf5b92a098857c80f0a375624f6d39",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "P: user requests withdrawal of 0.1 QOR",
+   "gasUsed": "113790",
+   "block": "11146672"
+  },
+  {
+   "hash": "0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "B: relayer submits LMS-signed incident installing a new ML-DSA key",
+   "gasUsed": "336555",
+   "block": "11146678"
+  },
+  {
+   "hash": "0x12e8da14cca9bbef8d71ee4bd6fe1d50bfa41320764bf5c20426b55f28e9dd55",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "P: user claims the withdrawal",
+   "gasUsed": "40673",
+   "block": "11146761"
+  },
+  {
+   "hash": "0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "B: relayer submits a checkpoint signed by the new ML-DSA key and the LMS key",
+   "gasUsed": "489757",
+   "block": "11146948"
+  },
+  {
+   "hash": "0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea",
+   "source": "docs/results/g4-exposure-response.json",
+   "label": "B: new key alone: payout 0.02 QOR to the owner",
+   "gasUsed": "292639",
+   "block": "11146952"
+  },
+  {
    "hash": "0x7d7af54deb4be8a9be9147fbd0c8225f60d428bffd980ae525acb39b97bd1761",
    "source": "docs/results/run-1/challenge-deployment.json",
    "label": "deploy challenge A (single ML-DSA key)",
@@ -394,6 +492,34 @@
    "block": "11084040"
   },
   {
+   "hash": "0x6bebbf94c5706e1bb1de58bf7bbaaf52f18a6aa71f285ac1920811d81179163a",
+   "source": "deployments/diana/exposure.json",
+   "label": "deploy P (period limit only)",
+   "gasUsed": "4599081",
+   "block": "11146058"
+  },
+  {
+   "hash": "0x4a2fd528a82ab3c85c2e26ea7bd339ab00152ab10d459243d97424825a36848b",
+   "source": "deployments/diana/exposure.json",
+   "label": "fund P with 0.15 QOR",
+   "gasUsed": "22491",
+   "block": "11146060"
+  },
+  {
+   "hash": "0xac7fd8706450d7f1df879b7efe333bf8d7fd1ab8c362013e5966f012044ed7cb",
+   "source": "deployments/diana/exposure.json",
+   "label": "deploy B (period limit and cumulative cap)",
+   "gasUsed": "4598949",
+   "block": "11146063"
+  },
+  {
+   "hash": "0x7d853785fc5369abecdecd89de26be6ac7b866073e2a2957431905d91d307a90",
+   "source": "deployments/diana/exposure.json",
+   "label": "fund B with 0.15 QOR",
+   "gasUsed": "22491",
+   "block": "11146065"
+  },
+  {
    "hash": "0x3bf3e757396bc741a394c6d601f31ce64af8de57641a45417603b500328c2bce",
    "source": "deployments/diana/latest.json",
    "label": "deploy MLDSAVerifier",
@@ -435,6 +561,31 @@
    "doc": "README.md",
    "hash": "0x5dcb1bffbb0f91ca9388200b32591248c77ba0b3484d6eb8a1db11e1d05a9a32",
    "stated": 43173
+  },
+  {
+   "doc": "README.md",
+   "hash": "0xa4f3d5cb9b81e3723c655a5029e830f77fdd2a7f3f11aedaab0a8ffa967cb2c7",
+   "stated": 290079
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x9c0121df0faf9378861ccf51c27d78e43033a4dadcb66d86da30329c5f5d3a6f",
+   "stated": 290251
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a",
+   "stated": 336555
+  },
+  {
+   "doc": "README.md",
+   "hash": "0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2",
+   "stated": 489757
+  },
+  {
+   "doc": "README.md",
+   "hash": "0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea",
+   "stated": 292639
   },
   {
    "doc": "README.md",
@@ -484,6 +635,16 @@
    "stated": 4607033
   },
   {
+   "doc": "README.md",
+   "address": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+   "stated": 4599081
+  },
+  {
+   "doc": "README.md",
+   "address": "0x4b558473b96a5d37039170f15e3530acc810a1da",
+   "stated": 4598949
+  },
+  {
    "doc": "challenge/README.md",
    "address": "0x1baaf227b228993a9b1f791d18c190af5c904334",
    "stated": null
@@ -513,9 +674,9 @@
   "primaryKey": "0x0a25e551f5b11bfd6c8cc1dce944e24fd375c8322a95f14903aac16a222f90006d1dcd082f6065c11616794744dc7686bc0156b84422e1cde06d770d005a3a0078761b51a7680a94878efc847ae6684a060a6878c0637c7cd1fbaeb533305342a3b9dc7c926881609b9b402f8a31453e4e9c3efbf4233309c0cfd4e3709cb77abd3a634e0ed896b56adbf2315458c6589dc52850c50d34fb9e0ec9f60a76bfdb3c5259c6d66268271d942a3a0fae712c7f9c54ec8d2ef70594ef7b976ad5cbc9b88c06dcdce99cfa0e766d2ade636262d07389f185e0fb1238d85353e7c0b3fb9860400fd53192885265a4841e6cef42fc4798e2a60bb97352a767f2424679632baa67bb3df9eb1c935a515eec8b2f7fce04855ef37b52fe69b198749c495c6c45ebb0effaaa078ec92d328cb30242a4fd739254d094bd55ba3df330473d864a08a9ce156744d41937bb831e08349c4760989bf12b773db8e82d269ba335ec997a7cbac2b860d6b6d722450ef8b617842ff47564e072817fda7bdd437ce99c2cea75a66ef9513f40aad4888b2601bbfe510833e6986c7ceab4a50edca5d6292ecfeacfc68d54983ea9a267b4db155d5d83fd4bef3ebe85de748a2c2efcb706ef2bb0130b062876b622b7c4d245aee02ce97ce2e4ae7a91a5803a7f5b30a22f041e1fa8d4da34ceab6523227f749498b7265a4e9130ce5216e231a37867bb63201233c14c4ce38767bde73c7d55031f18ba4f7ef2060d6d0ed88104c1f08a4d8388c552667fc01048841fc00164077d7392f3c23d4149485f2dbdb9136ca470b2a4006f2db72e2f76584429522d6df5e1f5ed396db3c49b87eb3c89c6d8d090a4c8d069081de8a4137f2b8d042e0cabb2ced9a7616db30ff64faf77074d7a8e8cd228f65be89a381d81b5609dcca3e217022490a69073c501e639546531fafcc434d934e059a1a5a98f51468fce6572bdc9bfcf0e9b70ad49937ba2d7ab0c98e0b9423ed89ae334b37a339a6ab04dd90cac6fb4b9d37635fad228ae68d17aca086b13c6d2bd6c7c853b8940a49045c24be1c4834c090a3d533a286c7c0ad025ddb5342d498e2766769530289d2f304eecc62ff170c7e896d7805d973619f769a3fd53fbb0ff23e363432e4a35865448f3b2d60858ff68083b070e907f4a66fe212dbda9707840b2d23e9c8e9bc87b65812abb45d5a7ec4a5195c27f47138c68d914719296e2f3e7a4a7e1bb30215d1ddbcb26c6eec26e197c97c88bc023190c4e8b7941965c8615b7e65a2c87804223bf30ee6902da78ac6c28c20c0dce361c42047dcee5107d9f7e172f2f1ca953fa1709a467711366b89ed5bd087abcc76db7316e85f48f7efe2416a39717e6172fe4a1222a88bd4a3f1c8f2011c3c87d4a88dabcb4f16bd1678a108f10fc6c8956d271aa306a41c92430cca18a8f2bf1858f88854422f42ad26463fefcae63e5559185c0f433a74e324d0a0b2d0e62da817d15fea1af6b38de1911833af5a508d7d7a0fa5439133e9b357ee531b60d30ccc68572b14311d31ea4b23154d090df7d21927038582a9319a4968ed56c4519c33dedb01d6067f48c411a9dfbc28c137afa9e80254bd30402f7f8b659f823a66838c3a05a7d68f8f8d133026b471a2f3833e007576c1c070603d6d1f7391d4582b8b238b48915c68cb91c4787da4f78ba76612434fdd61525f5ae4f7647fb2abda52876f5f4684665878881b89de3c947a1a504ecd776084f54776e3dc292557bbfdea7ad25fca371546333c6853742fb70b6c3d8483c9871b8c2a2a3c65ccf8fd7a68899fd4ab9f9f729f3320db671a4aa08a6b5ffacce16b32cea88a31baae2f450c91d7de77048b78cea22a7a2442bd00d7d95fbb6f21412db438c0a9e9bc96af01aa4392c6bea6bd1031bf2cbc6251f03d01c224059e031f118c7f4f35bb2eac24147e04ffe1d6153cbfae906cda7ef7830c9e8d933a935198463063aaca18031eb015c1b743b236795dd3b7e346835932a1b5aabde8bad21ec24e8fc62ee0330e485299fb14eb966810bdcd7d23cd4dfbd437c94914735d44fdcd1c1d27911a38bf27c36593f7bc1913772ae4fb0d44dcbaed77ef583015ae92c99b52a6b59c51255b2ef576e49adb104577d9a2bbe16b78924195394bfcdc37c35db360eaa3e0183811612521fda7f665674666f754df1038feb2c975b0047f37a32143b82e730fb7ff6501b6f7067d60fa48bb465f5e13f9ba48ec7ef16128b37468bdd1e83625a021ac724dd5323add918c0577148f4edf3f346c7f898491662154ff3d1570cc51d5945cf5a19bbd8f81b539075a2fc92b884e52813e99756b0716580e8953a61a9077ba70b8f8e1c06289f7785a2b61b4ccd29d34e73a10d326d123e854016610281fd1b14e3e377ba417975812a18a116cc24aa3116cdc9208ed85d540df7dbf1a64b4e0b8cad9969aeea34e6631235f0c24e63c26291a95fddb9f8ae65c307ae071bdb88641a0c4f0fe119a41498eff4201ce5059c402180d966f8fd901dc5ab1c1c6ec6fd02e6adeb6c596a336b3bd2f7b3e29a48b321eedd12bc6d2d1f3449d2b9df7119d4504b7eb7211e41c78576f9320131f4ff1a0558eb6dd8011a3ff1c98f0b95da7dadd93934547459e356ea54ac57d72fca2fd2e760e2447991e1826d79d30954b82f60f51ebc2ad0dd412977fac9e935ae3d7ca315acc1c0c5c31beac8cfcf36567e7d0aeca0cfe194ec58dda8abc537b46ba1cbff4dee21e63eef825cc453dae2b2f24253342470662d0c7feeb81e9c2d2567da53005aa5149b9f0fb9345f5b227de4a6e41019d6a90f6a3c988955c0231aea6fb40922468326047164ba50748b00db1fe09dd035d1eb885653831b6f5f970b1e4b9eec9f398b3962ea2e99614dc70729092751980e06d13d4f4dc8d97453a54ae6059ad08c03e22921957fb3a9748c899f9a8edfc6b4c9445de317a6a217d07e6caff085a17a08dd9810fa34352f865c98fefe6c88f67dedcf56e6fb2b76db6efb1cc6dafe867d2f344814d8256bf2b660886c6ff3121381b888dd38062eb26caea508f95ab5e1ff5a43d8a39fa8b3b665dbfd4f3cbbf839816537a56b1eb9d774e6a029de48fa5ed891a507f3240078d1362d373dac2ae378ef242cd7be5c640aea608d264058531074f81525da3cd378f79cff6e59d277a84eb5018f3100e3a98d53da9dcfa32f2d0b7ecb4b8e3fd5e7df9a50630dfbe2c5db09e17ceb728e34ca6cc3250ace4505ac643658ffaca20c6007d662a1167dabaf5aba784f70ed6ad232a3db51fdfde872643d82323c1853302d0cb986d5204040f2e200b01ca7503d57e709472b9c887979ff52f8402152bcc8e8ad7f9c96f190892c32d81bd9bab9789579ad2905b6f48e2b53fa322a2be5af6a3d8483eaf8dd8264798a8eb34bca0364c544f375cef32e37578f1eb6ee06a350c19a856aa35f7dd7aa2375d555a6287a7e9955a8f4ee8bf8d1d667504a7440bd03c6d5d669fcd81ec7f1959dd95f0d7661b41bfe83a39704815caef747a46ed508cc65a600d73c2262c5d6e64d0bac4d026643f3e6f49d082a39b97f87c8fac3447df521440b947ebd95d373e949e88cb1a5998124d5364b1a53ba04946d5a953b7fadd753cbad2e7127c8adbf91eb"
  },
  "cli": {
-  "checkedAt": "2026-12-02T09:05:22+00:00",
-  "passed": 84,
+  "checkedAt": "2026-12-02T12:49:51+00:00",
+  "passed": 109,
   "failed": 0,
-  "latestBlock": 11138147
+  "latestBlock": 11147360
  }
 }

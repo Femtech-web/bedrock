@@ -21,6 +21,8 @@ Key compromise is a well-studied problem; guardians, multisig and time-locked re
 
 The concern is concrete. On QoreChain's diana testnet, the `pqcVerify` precompile rejected a valid ML-DSA-87 signature over an empty message at block 10,654,790 and accepted it at block 10,654,810. Another fest participant, Rivet, reported this, and we reproduced it with historical calls (`pnpm empty-message`, `docs/results/pqcverify-empty-message.json`). The episode was a verifier regression, not a cryptographic break, and it was resolved. Still, every contract relying on that verifier saw its behaviour change between two blocks. Bedrock asks what an application can do in advance so that such an event, or a rarer and worse one, is an incident with a procedure rather than a loss.
 
+The cryptographic context points the same way, without any standard being broken. In 2026 Anthropic published a quantum algorithm for some module-lattice problems over power-of-two cyclotomic rings, with a Lean 4 formalization whose README states that "the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA" [10]. The Cryptography Incident Review Group's initial assessment (30 November 2026, 21 signatories in a personal capacity) calls the cost against NIST parameters "galactic". It considers it "reasonable to expect that the attack will be improved", and recommends combining schemes "based on different mathematical foundations" and building agile systems [9]. Bedrock is one way to follow that recommendation at the application layer today. It also covers the far likelier events: a leaked key, an implementation flaw, or a verifier fault.
+
 ## 2. Model
 
 **Families.** A signature family *F* is a scheme together with the verifier the application calls. ML-DSA-87 through `pqcVerify` is one family. LMS with SHA-256 through the EVM's SHA-256 precompile is another. The two share no hardness assumption.
@@ -80,7 +82,7 @@ It does not meet NIST SP 800-208's hardware requirement and cannot detect a full
 **Conformance.**
 
 - RFC 8554 Test Cases 1 and 2 verify, both per level and as full HSS signatures.
-- On 371 differential cases (21 valid, 350 mutated), Bedrock's verdicts equal those of Trail of Bits' lms-go.
+- On 371 differential cases (21 valid, 350 mutated), Bedrock's verdicts equal those of Trail of Bits' lms-go. The valid cases cover H5, H10 and H15 with W1–W8. A separate H20/W1 set, with one valid signature at the last of 2^20 leaves and 17 mutations, agrees too (`fixtures/lmsgo/tall.json`). A review set (`contracts/evm/test/review/`) adds 9,245 lms-go verdicts over all 20 supported parameter pairs, including valid signatures at the last leaf of H20 and H25. Its trees pair lms-go's one-time signatures with random authentication paths and the root they imply, because generating a full H25 key takes hours; lms-go accepts every one.
 - The test-only Solidity signer reproduces Test Case 2's published key from its published seed.
 
 **Properties.** Six fuzzed properties hold over 512 runs each:
@@ -124,6 +126,24 @@ The LMS-signed incident used 302,729 gas and the LMS-signed payout 314,246; the 
 
 **Public challenge.** We published every ML-DSA-87 secret key of three vaults on diana, each funded with 0.3 QOR, and attacked them with those keys (`docs/results/challenge-live.json`). A and B lost everything; B's guardian signed as readily as its primary. C refused the full take, paid out its 0.05 QOR budget, and its LMS root then retired the published key. C keeps 0.25 QOR, and the published key has been refused since.
 
+**Cumulative cap, live.** Two vaults, identical except the cap, shared one ML-DSA-87 key with a 0.02 QOR limit per 180-second period (`docs/results/g4-exposure-live.json`). A test account holding a copy of the key took the most each vault allowed, once per period, for five periods, and nobody responded. The vault with a period limit only lost 0.02 QOR every period, 0.10 in all, and would keep paying until empty. The vault with a 0.05 QOR cap lost 0.02, 0.02 and the remaining 0.01, and then refused every payout. The same key found no other way past the cap: an obligation and a delegation are charged to the same budget and were refused, a checkpoint and a raised policy need both roots, and a "tightening" that raised the cap was refused. The periods are short so that the run fits in fifteen minutes; the contract applies the same rules to a day.
+
+Then the capped vault's owner responded (`docs/results/g4-exposure-response.json`). One LMS signature, submitted by the relayer, installed a new ML-DSA-87 key. The copied key was refused from then on, including when it signed an incident to reinstate itself. The new key started with the cap the copied key had spent, so a payout by the new key alone was refused. Its budget returned only when both roots signed a checkpoint, which the contract accepts once the activation delay has passed; the new key then paid 0.02 QOR alone. On the uncapped vault, which nobody repaired, a user deposited 0.1 QOR. The copied key asked for the treasury plus part of that deposit and was refused with `InsufficientTreasury`: the treasury the vault reports excludes deposits, and that check runs before the budget's, which would also have refused the amount. The user then withdrew the whole deposit. The tool process stopped once during the response, while waiting out the activation delay. The events recorded before the stop are kept, and `--resume` ran the last two steps after checking the chain; the file says so.
+
+### Kinds of evidence
+
+| Kind | What it covers here |
+|---|---|
+| Existing standards, used as specified | LMS/HSS (RFC 8554 [1]), ML-DSA-87 (FIPS 204 [3]) through QoreChain's precompile, ERC-7913 key verification [5], EIP-712 digests |
+| Existing work we compare against | OpenZeppelin 5.6.1 `MultiSignerERC7913` (baseline D, unmodified) [6], guardians, hybrid signatures (§7) |
+| Bedrock's contribution | The authority rules: a cumulative single-family cap, incident declaration reserved to the recovery family, epoch voiding of immature grants, operation without the failed verifier. Also the Solidity LMS verifier and the operator and SDK tooling |
+| Checked against independent references | RFC 8554 Test Cases 1 and 2; 371 / 371 verdicts agree with Trail of Bits' lms-go [7], and 9,245 more in the review set, H5 to H25 |
+| Tested, not proven | The invariant and properties P1–P10: Foundry invariant campaigns, scenarios, mutation checks, the baselines. Passing runs are evidence, not proof |
+| Reviewed, not audited | Two QCAI stages (automated); an AI-assisted review of the signer (9 findings, docs/signer-state.md); an AI-assisted review of the verifier and contracts with symbolic checks (docs/AUDIT.md). No professional audit |
+| Local simulation | Every Foundry result, the SDK's anvil cycle, and the baseline matrix |
+| Live testnet experiments | The diana deployment, the 12-transaction drill and the public challenge, each with transaction hashes that `make verify-live` re-reads |
+| Assumptions | SHA-256 is secure; the LMS key is held under the operating model in docs/signer-state.md; QoreChain consensus and admission are sound (§8) |
+
 ## 7. Related work
 
 - **Smart-account recovery.** Guardians, social recovery and time-locked key rotation address key loss and theft. OpenZeppelin's `MultiSignerERC7913` accounts can already hold signers of different schemes. In OpenZeppelin 5.6.1, however, one threshold governs every operation, and installing or removing modules is open to any validly signed operation. A stolen daily key with enough weight to act alone can therefore remove the other signer or a spending-limit module; baseline D (§6) measures this. Bedrock differs in its rules, not its families: single-root power is capped in total, loosening needs both roots, and an incident voids pending grants inside the application.
@@ -132,14 +152,40 @@ The LMS-signed incident used 302,729 gas and the LMS-signed payout 314,246; the 
 - **ERC-7913** gives a standard way to verify keys that have no address. Bedrock uses it for the primary root and exposes its LMS verifier through it.
 - **Stateful hash-based signatures** (RFC 8554, NIST SP 800-208) are approved for uses where signing is rare and state can be managed, such as firmware signing. A recovery root fits that profile.
 
+### Reproducing Bedrock with existing tools
+
+Existing frameworks are customisable, and each part of Bedrock can be built on them. Where they already suffice, we say so: a same-family guardian (baseline B) contains a single stolen key as well as Bedrock does, and a 2-of-2 or 2-of-3 multi-signer across families (D2, D3) loses nothing if an LMS signature on every payout is acceptable. To get Bedrock's full set of guarantees with OpenZeppelin 5.6.1's `MultiSignerERC7913` account, an integrator would add:
+
+1. **Per-operation thresholds.** Signer and module changes need both families, while payouts need one. OpenZeppelin applies one threshold to everything, so this means custom validation keyed on the call.
+2. **A cumulative single-family cap.** A per-period spending limit lets a stolen key spend its limit every period. Bedrock also caps the total, and only both roots can reset that cap (`checkpoint`). The limit's configuration must itself need the other family.
+3. **An incident operation.** A recovery-only action must, in one step, retire the primary signer and void every grant it left pending: delayed transactions, allowances, sessions. That needs an epoch stamp on every grant, across every module.
+4. **Operation without the failed verifier.** After an incident, the account must stop calling the primary's verifier altogether, so that a reverting or rejecting `pqcVerify` cannot freeze it.
+5. **User entitlements outside every authority path.** This is application design, not an account feature; Bedrock's vault keeps balances and withdrawal requests unreachable by either root.
+
+Bedrock packages these five as one inheritable contract with tests, an SDK and a live drill. That packaging, rather than a new primitive, is the contribution.
+
 ## 8. Limitations
 
 - **Consensus.** QoreChain validators sign blocks with ed25519. Bedrock cannot protect against a break there.
 - **Network admission.** On QoreChain, admitting an EVM transaction requires an ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is therefore independent at the application level only. We propose protocol changes that would close the gap ([native-diversity-proposal.md](native-diversity-proposal.md)).
-- **Compromise of the recovery family.** The recovery root is the root of trust. Theft of its key, a break of SHA-256, or a defect in our LMS verifier gives bounded power immediately, and full power after the successor's activation delay. The verifier's conformance evidence (§6) is what stands between a defect and this case.
+- **Compromise of the recovery family.** The recovery root is the root of trust. Theft of its key, a break of SHA-256, or a defect in our LMS verifier gives bounded power immediately, and full power after the successor's activation delay. The owner cannot race it: the incident and a recovery-key rotation fit in one transaction. The verifier's conformance evidence (§6) is what stands between a defect and this case.
 - **Integration discipline.** Applications must route every value path through the authorization and charging hooks. Bedrock cannot check code it does not see.
-- **Audit and verification status.** Bedrock is unaudited new code. Property-based testing is not formal verification.
+- **Audit and verification status.** Bedrock is unaudited new code. Property-based testing is not formal verification. A professional cryptographic and smart-contract audit is needed before production use.
+- **Signer state.** The software keystore cannot detect a full rollback of its directory, and it does not meet SP 800-208's hardware requirement [2]. Production use needs a hardware module that implements SP 800-208 state management.
 
 ## 9. Conclusion
 
 A second key of the same family is redundancy; a second family is diversity. Bedrock makes that diversity cheap enough to use in an ordinary contract, about 176k gas of execution per recovery signature. It makes it safe to hold, because the daily family's power is bounded and recovery cannot be locked out. And it makes it testable, through vectors, invariants, baselines and a live drill.
+
+## References
+
+1. D. McGrew, M. Curcio, S. Fluhrer. *Leighton-Micali Hash-Based Signatures.* RFC 8554, IRTF CFRG, 2019. https://www.rfc-editor.org/rfc/rfc8554
+2. NIST. *Recommendation for Stateful Hash-Based Signature Schemes.* SP 800-208, 2020. https://csrc.nist.gov/pubs/sp/800/208/final
+3. NIST. *Module-Lattice-Based Digital Signature Standard.* FIPS 204, 2024. https://csrc.nist.gov/pubs/fips/204/final
+4. NIST. *Stateless Hash-Based Digital Signature Standard.* FIPS 205, 2024. https://csrc.nist.gov/pubs/fips/205/final
+5. ERC-7913: *Signature Verifiers.* https://eips.ethereum.org/EIPS/eip-7913
+6. OpenZeppelin Contracts 5.6.1. https://www.npmjs.com/package/@openzeppelin/contracts/v/5.6.1
+7. Trail of Bits. *lms-go.* https://github.com/trailofbits/lms-go
+8. QoreChain documentation: x/pqc, EVM windows, `pqcVerify`. https://docs.qorechain.io
+9. Cryptography Incident Review Group. *Initial Assessment of Anthropic's Findings on Lattice Cryptography*, 30 November 2026. https://cirg.org/statements/1/
+10. Anthropic. Lean 4 formalization of the lattice results. https://github.com/anthropics/formal-math/tree/main/lattices

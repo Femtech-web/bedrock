@@ -236,6 +236,48 @@ func diffVectors(out string) error {
 	return os.WriteFile(out, append(data, '\n'), 0o644)
 }
 
+// tallVectors covers H20, which diffVectors leaves out because every signature
+// rebuilds a tree of 2^20 leaves. One build yields the key and its last leaf.
+func tallVectors(out string) error {
+	params := hbs.Params{LmsType: 8, OtsType: 1}
+	var id [hbs.IDLen]byte
+	copy(id[:], randBytes(hbs.IDLen))
+	q := uint32(1)<<20 - 1
+	key, err := hbs.KeyAt(params, id, randBytes(hbs.SeedLen), q)
+	if err != nil {
+		return err
+	}
+	public := key.Public()
+	pub := public.ToBytes()
+	msg := randBytes(32)
+	signed, err := key.Sign(msg, nil)
+	if err != nil {
+		return err
+	}
+	sig, err := signed.ToBytes()
+	if err != nil {
+		return err
+	}
+	if !hbs.Verify(pub, msg, sig) {
+		return errors.New("self-check failed: signature does not verify")
+	}
+	name := fmt.Sprintf("lms=8 ots=1 q=%d msgLen=%d", q, len(msg))
+	file := diffFile{Generator: "github.com/trailofbits/lms-go v0.0.0-20250218220503-d2f2806cebf9", Cases: []diffCase{{"valid " + name, pub, msg, sig, true}}}
+	for _, m := range mutations(pub, msg, sig, 32, 265, 20) {
+		if m.Valid {
+			return errors.New("lms-go accepted a mutated input; inspect before using these vectors")
+		}
+		m.Label = m.Label + " / " + name
+		file.Cases = append(file.Cases, m)
+	}
+	data, err := json.MarshalIndent(file, "", " ")
+	if err != nil {
+		return err
+	}
+	fmt.Printf("wrote %d cases (1 valid) to %s\n", len(file.Cases), out)
+	return os.WriteFile(out, append(data, '\n'), 0o644)
+}
+
 type gasSet struct {
 	LmsType    uint32     `json:"lmsType"`
 	OtsType    uint32     `json:"otsType"`

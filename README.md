@@ -29,6 +29,7 @@ Bedrock is infrastructure:
 - **Bedrock Verify**: an RFC 8554 verifier behind an ERC-7913 interface.
 - **Bedrock Core**: two-root authority with continuity rules, inherited by any contract.
 - **Bedrock Drill**: tooling that demonstrates recovery live.
+- **Bedrock SDK**: [`bedrock-continuity`](sdk/README.md), a TypeScript library and CLI. It inspects any Bedrock contract and prepares what each root must sign. It checks those instructions offline before signing, delivers them through any account, and watches for incidents.
 - **Bedrock Vault** and **Bedrock Directory**: two reference applications.
 
 ## Why
@@ -42,15 +43,17 @@ That dependency is concrete. On diana, `pqcVerify` returned `false` for a valid 
 | What | Result | Where |
 |---|---|---|
 | RFC 8554 conformance | Test Cases 1 and 2 verify (per level and full HSS); tampered inputs fail | `test/verify/LMSVectors.t.sol` |
-| Independent oracle | 371 / 371 verdicts agree with Trail of Bits' lms-go | `fixtures/lmsgo/vectors.json` |
+| Independent oracle | 371 / 371 verdicts agree with Trail of Bits' lms-go (H5, H10, H15). A separate H20 set agrees too: 18 / 18, with a valid signature at the last of 2^20 leaves. The 2026-12-02 review adds 9,245 lms-go verdicts over all 20 parameter pairs, H25 included at its last leaf; those trees have lms-go's one-time signatures but random authentication paths, since a full H25 key takes hours to generate | `fixtures/lmsgo/vectors.json`, `tall.json`, `test/review/` |
 | LMS verification gas (H10/W4) | 157k / 176k / 199k execution (min / mean / max, 32 signatures, local) | `docs/results/g1-lms-gas.json` |
 | Continuity invariant | 8 invariants, each over 1,920 random calls | `test/invariants/` |
 | Planted defects | 3 of 3 caught (`make mutants`). Two fail the invariant campaign; "void grants stay binding" is caught only by the scenario tests | `docs/results/mutants.json` |
 | Evidence scenarios | key compromise, family forgery, verifier outage, replay, root tampering, interrupted recovery, no reversal: all pass | `test/scenarios/Continuity.t.sol` |
 | Four designs, three failures | Single ML-DSA key loses 20/20 QOR to one stolen key. An ML-DSA guardian contains a stolen key as well as Bedrock does, but loses 20/20 when the family is forgeable. OpenZeppelin's multi-signer (unmodified 5.6.1) with our verifiers: 1-of-2 loses 20/20 to one ML-DSA key; 2-of-2 and 2-of-3 lose 0 but need an LMS signature on every payout, and 2-of-2 freezes in an outage. Bedrock pays with ML-DSA alone, loses 2 (the budget) and recovers in every case | `docs/results/baselines.json` |
-| Signer state safety | lock, crash at every stage, concurrency, lost state, exhaustion: all pass under `-race` | `signer/internal/keystore` |
+| Signer state safety | Lock, crash at every stage, concurrency, lost state, exhaustion. An independent review on 2026-12-02 found 9 defects, 7 of them ways to sign two messages with one leaf (rollback of one file, journal loss, another key's state, in-process concurrency). 8 are fixed with regression tests; full rollback stays a documented residual, pinned by a test. All pass under `-race` | [docs/signer-state.md](docs/signer-state.md#independent-review-2026-12-02) |
+| SDK | 9 end-to-end tests on a local chain: real LMS signatures from the Go keystore, an incident delivered by an unrelated account through the CLI, the retired key refused, users paid. Read-only checks on diana. The packed package works from an empty project (library, CLI and Solidity sources) | `sdk/`, `make sdk`, `make sdk-fresh` |
 | Live on diana | LMS H10/W4 verification 248,285 gas and ML-DSA-87 through `pqcVerify` 230,352 gas, each in a real transaction. Drill: 13/13 checks over 12 transactions. Challenge: A and B emptied with the published keys; C lost its 0.05 QOR budget and was then locked by its LMS root | `docs/results/g1-g2-live.json`, `g3-live-drill.json`, `challenge-live.json` |
-| Scoped EVM windows | 21 windows from the four roles, read from the chain. All 13 opened by the relayer, attacker and user are scoped to our contracts; the owner's 5 unscoped windows are the deployment sessions (a scoped window cannot create contracts) | `docs/results/windows-live.json` (`pnpm window history`) |
+| Cumulative cap, live | Two vaults identical except the cap, one copied ML-DSA key, five periods, nobody responding. Period limit only: lost 0.10 QOR, 0.02 every period, and keeps paying. With Bedrock's 0.05 cap: lost 0.05, then every payout was refused, and so were an obligation, a delegation, a checkpoint, a raised policy and a disguised tightening by the same key. 9/9 checks. Then the response: one LMS signature installed a new ML-DSA key, the copied key was refused (also when it tried to reinstate itself), and the new key's budget returned only when both roots signed a checkpoint after the activation delay. On the uncapped vault, a user withdrew a full deposit while the copied key was still live, and the key could not reach it. 8/8 checks | `docs/results/g4-exposure-live.json`, `g4-exposure-response.json` (`pnpm exposure`) |
+| Scoped EVM windows | 25 windows from the four roles, read from the chain. All 16 opened by the relayer, attacker and user are scoped to our contracts; the owner's 6 unscoped windows are the deployment sessions (a scoped window cannot create contracts) | `docs/results/windows-live.json` (`pnpm window history`) |
 | `pqcVerify` behaviour change | Rivet's empty-message finding replayed read-only: `false` at block 10,654,790, `true` at 10,654,810 and today; a valid control is accepted and a tampered control rejected at every block | `docs/results/pqcverify-empty-message.json` (`pnpm empty-message`) |
 
 All local results come from Foundry and Go on a laptop. Live results come from QoreChain's diana testnet and are labelled as such.
@@ -66,6 +69,22 @@ All local results come from Foundry and Go on a laptop. Live results come from Q
 | User's pre-incident withdrawal, paid after the incident | [`0x5dcb1bff…`](https://explore.qore.network/tx/0x5dcb1bffbb0f91ca9388200b32591248c77ba0b3484d6eb8a1db11e1d05a9a32) | 43,173 |
 
 Every other hash is in `docs/results/`. `pnpm manifest check` confirms the deployed code matches this source and the vault's own `manifest()`. This is the second live run. The first ran on code from before the QCAI Stage 1 fix, with the same outcome, and is kept in `docs/results/run-1/` ([why](docs/results/README.md#runs)).
+
+### Live on diana (2026-12-02): the cumulative cap
+
+Two vaults, identical except the cap, with one ML-DSA-87 key that a test account holds a copy of. Five three-minute periods, then B's response.
+
+| | Address or transaction | Gas |
+|---|---|---|
+| Vault P, period limit only | [`0x7ca464728ba021998c170b4af33f504760ed0c59`](https://explore.qore.network/address/0x7ca464728ba021998c170b4af33f504760ed0c59) | 4,599,081 to deploy |
+| Vault B, period limit and cap | [`0x4b558473b96a5d37039170f15e3530acc810a1da`](https://explore.qore.network/address/0x4b558473b96a5d37039170f15e3530acc810a1da) | 4,598,949 to deploy |
+| P: the copied key's fifth 0.02 QOR payout | [`0xa4f3d5cb…`](https://explore.qore.network/tx/0xa4f3d5cb9b81e3723c655a5029e830f77fdd2a7f3f11aedaab0a8ffa967cb2c7) | 290,079 |
+| B: the copied key's last payout, the 0.01 QOR left under the cap | [`0x9c0121df…`](https://explore.qore.network/tx/0x9c0121df0faf9378861ccf51c27d78e43033a4dadcb66d86da30329c5f5d3a6f) | 290,251 |
+| B: LMS-signed incident installing a new ML-DSA key, submitted by the relayer | [`0x56bec564…`](https://explore.qore.network/tx/0x56bec564abc695beb4b9347e48020742e3ca7bc4686b6401f468c9a8491cdd3a) | 336,555 |
+| B: checkpoint signed by the new key and the LMS key, after the activation delay | [`0xad782bd3…`](https://explore.qore.network/tx/0xad782bd3f0588820998581635c2b6a6471c8a3d33c6b4c333f7942725fd7dbc2) | 489,757 |
+| B: the new key pays alone again | [`0x0aec998b…`](https://explore.qore.network/tx/0x0aec998ba2cc9c18113ce00594a0174a83b46647108239022be0b348473b24ea) | 292,639 |
+
+Refusals are simulated calls, so they have no hash; each is recorded with its reason in `docs/results/g4-exposure-live.json` and `g4-exposure-response.json`.
 
 ## The public challenge
 
@@ -106,7 +125,7 @@ We made the first attempt on 2026-12-01. A lost 0.3 of 0.3 QOR ([`0x8257272c…`
 ## Quick start
 
 ```sh
-make verify        # RFC vectors via lms-go, 76 Foundry tests, signer tests under -race, tool typecheck
+make verify        # RFC vectors via lms-go, 111 Foundry tests, signer tests under -race, tool typecheck, SDK on a local chain
 ```
 
 Requirements: Foundry, Go ≥ 1.24, Node ≥ 20 with pnpm, Python 3.
@@ -122,6 +141,7 @@ contracts/evm/src/examples   BedrockVault (value), BedrockDirectory (configurati
 contracts/evm/test           vectors, properties, core rules, scenarios, invariants, baselines
 signer/                      bedrock-lms: lms-go adapter, stateful keystore, vector generators
 tools/                       accounts, windows, deploy, drill, continuity manifest (TypeScript)
+sdk/                         bedrock-continuity: SDK and CLI for any Bedrock contract (TypeScript)
 fixtures/                    RFC 8554 vectors (hash-pinned), lms-go corpora
 docs/                        guarantees, threat model, signer state, ADRs, integration, proposal, results
 web/                         the site: live challenge, drill, comparison, invariant, verify-live in the browser, QoreX vault page
@@ -143,7 +163,7 @@ web/                         the site: live challenge, drill, comparison, invari
 - **Consensus is out of scope.** QoreChain validators sign with ed25519; no application can survive a break there.
 - **Network admission still depends on ML-DSA.** Every EVM sender on diana needs a registered ML-DSA-87 key and a hybrid-signed window. Bedrock's recovery is independent at the application level only.
 - **The software LMS signer does not meet NIST SP 800-208**, which requires hardware for stateful keys. A full rollback of its directory cannot be detected.
-- **Not audited.** QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](docs/AUDIT.md). Neither AI review nor passing tests is an audit.
+- **Not audited.** QCAI, QoreChain's AI auditor, scored the contracts 75/100 and then 85/100 after the fix. Both reports and our responses are in [docs/AUDIT.md](docs/AUDIT.md), with a separate AI-assisted review of the verifier and contracts (2026-12-02: four informational findings, no code change). Neither AI review nor passing tests is an audit.
 
 ## Credits
 

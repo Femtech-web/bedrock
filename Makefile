@@ -7,10 +7,13 @@ RFC := third_party/rfc8554.txt
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 
-.PHONY: audit-bundle help verify verify-live web build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
+.PHONY: audit-bundle help verify verify-live web sdk sdk-live sdk-fresh build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
 
 help:
-	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck"
+	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck, SDK on a local chain"
+	@echo "make sdk           SDK: ABI matches the build, typecheck, full prepare/sign/submit cycle on anvil with the Go signer"
+	@echo "make sdk-live      SDK read-only checks against diana (drill vault, its receipts, challenge vault C)"
+	@echo "make sdk-fresh     pack the SDK, install it into an empty project, use the library, CLI and Solidity sources"
 	@echo "make test-evm      Foundry tests (vectors, properties, core rules, scenarios, invariants, baselines)"
 	@echo "make test-signer   Go keystore tests with the race detector"
 	@echo "make mutants       re-plant the three documented defects; each must fail the suite -> docs/results/mutants.json"
@@ -25,7 +28,7 @@ help:
 	@echo "make featured      render docs/assets/featured.png from featured.html (headless Chrome)"
 	@echo "make web           check web/data matches docs/results, typecheck and build the static site into web/out"
 
-verify: rfc-check test-evm test-signer tools
+verify: rfc-check test-evm test-signer tools sdk
 	@echo "verify: all offline checks passed"
 
 build: signer
@@ -52,7 +55,9 @@ vectors: signer
 	python3 -I scripts/validation/rfc8554_vectors.py --rfc $(RFC) --out fixtures/rfc8554/vectors.json
 	$(BIN) rfc-check --vectors fixtures/rfc8554/vectors.json
 	$(BIN) diff-vectors --out fixtures/lmsgo/vectors.json
+	$(BIN) tall-vectors --out fixtures/lmsgo/tall.json
 	$(BIN) gas-vectors --out fixtures/lmsgo/gas.json
+	cd signer && go run ./cmd/review-vectors ../$(EVM)/test/review/ReviewVectors.sol
 
 mutants:
 	python3 -I scripts/validation/mutants.py
@@ -62,6 +67,17 @@ verify-live:
 	cd tools && pnpm install --frozen-lockfile
 	python3 -I scripts/validation/verify-live.py
 	cd tools && pnpm -s manifest check
+
+sdk:
+	cd $(EVM) && forge build
+	cd sdk && pnpm install --frozen-lockfile
+	cd sdk && pnpm -s check-abi && pnpm -s typecheck && pnpm -s test
+
+sdk-live: sdk
+	cd sdk && pnpm -s test:live
+
+sdk-fresh: sdk
+	sdk/scripts/fresh-project.sh
 
 web:
 	cd web && pnpm install --frozen-lockfile

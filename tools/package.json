@@ -16,6 +16,7 @@
     "drill": "tsx src/cli/drill.ts",
     "manifest": "tsx src/cli/manifest.ts",
     "challenge": "tsx src/cli/challenge.ts",
+    "exposure": "tsx src/cli/exposure.ts",
     "probe": "tsx src/cli/probe.ts",
     "empty-message": "tsx src/cli/empty-message.ts"
   },

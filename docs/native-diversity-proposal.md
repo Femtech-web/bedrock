@@ -22,6 +22,22 @@ Bedrock adds a second signature family at the application level. Three small pro
 - **What:** allow `MsgOpenEVMWindow` to be authorized by the registered recovery key when the account's ML-DSA key is flagged as compromised.
 - **Why:** Bedrock's recovery is independent at the application level only. Its relayer still needs ML-DSA-87 to be admitted. This change would make recovery independent at the network level too, for accounts that opt in.
 
+## Interfaces, concretely
+
+| Change | Interface | Compatibility |
+|---|---|---|
+| Precompile | `hbsVerify(bytes key, bytes signature, bytes message) returns (bool)`, beside `pqcVerify` (0x0a01) and `pqcKeyStatus` (0x0a02); the key's typecodes select the parameter set, and unsupported ones return `false` | Additive. Contracts using Bedrock's Solidity verifier keep working, and can switch through the ERC-7913 adapter |
+| Registry | `MsgRegisterRecoveryKey { algorithm, public_key }` under a new algorithm id for `LMS_SHA256_M32_H10` / `LMOTS_SHA256_N32_W4` (and, later, SLH-DSA); `pqcKeyStatus` reports it | Opt-in per account; accounts without one are unchanged |
+| Rotation | `MsgRotatePQCKey` may be authorized by the registered recovery key instead of the current ML-DSA key | The chain tracks the recovery key's next leaf per account and rejects lower ones, as Bedrock's contract does |
+| Admission | `MsgOpenEVMWindow` may be authorized by the recovery key after the account declares its ML-DSA key compromised | Opt-in. It turns Bedrock's application-level recovery into one that is independent at the network level too |
+
+Bedrock can provide the conformance evidence for the first row today:
+
+- RFC 8554 Test Cases 1 and 2;
+- the 371-case differential corpus against Trail of Bits' lms-go;
+- the Solidity verifier's measured gas (157k–199k execution per H10/W4 signature; 248,285 gas for a full live transaction on diana);
+- an SDK whose `actionHash` and `authorizationDigest` are checked against deployed contracts.
+
 ## What this would not change
 
 Consensus signatures (ed25519) and validator keys are a separate question. They are out of scope here.

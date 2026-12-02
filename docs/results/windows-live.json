@@ -1,6 +1,6 @@
 {
   "network": "diana (QoreChain testnet, chain id 9800)",
-  "readAt": "2026-12-02T07:55:21.536Z",
+  "readAt": "2026-12-02T12:42:50.541Z",
   "source": "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs?query=message.sender='<address>'",
   "note": "Scoped windows admit EVM transactions only to the listed contracts; contract creation needs an unscoped window.",
   "roles": [
@@ -102,9 +102,18 @@
           "maxTxs": "7",
           "maxValueUqor": "13250000",
           "scope": "unscoped"
+        },
+        {
+          "height": 11146043,
+          "hash": "87C54BDC8D2DBB7DA528F644B5BFD27E804E5449D7D31151D81E7CFAD9492BD8",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "4",
+          "maxValueUqor": "7400000",
+          "scope": "unscoped"
         }
       ],
-      "evmTransactions": 35,
+      "evmTransactions": 39,
       "nativeTransfers": 4
     },
     {
@@ -188,9 +197,23 @@
               "deployed": "run 2 challenge vault C"
             }
           ]
+        },
+        {
+          "height": 11146499,
+          "hash": "9A4AE8B78C2574AD81576C0F55A543153FFF85714C882E9875156111C05CE3E8",
+          "code": 0,
+          "blocks": "1500",
+          "maxTxs": "3",
+          "maxValueUqor": "750000",
+          "scope": [
+            {
+              "address": "0x4b558473b96a5d37039170f15e3530acc810a1da",
+              "deployed": "not ours"
+            }
+          ]
         }
       ],
-      "evmTransactions": 12,
+      "evmTransactions": 15,
       "nativeTransfers": 0
     },
     {
@@ -290,9 +313,27 @@
               "deployed": "run 2 challenge vault C"
             }
           ]
+        },
+        {
+          "height": 11146077,
+          "hash": "C4111F59C2108060F3F420FC2AE47E2648E65D5F6399DE5C203A06B80326612D",
+          "code": 0,
+          "blocks": "1500",
+          "maxTxs": "9",
+          "maxValueUqor": "1350000",
+          "scope": [
+            {
+              "address": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+              "deployed": "not ours"
+            },
+            {
+              "address": "0x4b558473b96a5d37039170f15e3530acc810a1da",
+              "deployed": "not ours"
+            }
+          ]
         }
       ],
-      "evmTransactions": 10,
+      "evmTransactions": 18,
       "nativeTransfers": 0
     },
     {
@@ -348,9 +389,23 @@
               "deployed": "run 2 BedrockVault"
             }
           ]
+        },
+        {
+          "height": 11146488,
+          "hash": "E04B1E10CAAE8031819486FA06B59F2312FFE5DE228899F0E2F3DB02A50BC3AE",
+          "code": 0,
+          "blocks": "1500",
+          "maxTxs": "3",
+          "maxValueUqor": "325000",
+          "scope": [
+            {
+              "address": "0x7ca464728ba021998c170b4af33f504760ed0c59",
+              "deployed": "not ours"
+            }
+          ]
         }
       ],
-      "evmTransactions": 6,
+      "evmTransactions": 9,
       "nativeTransfers": 0
     }
   ]

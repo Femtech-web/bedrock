@@ -56,10 +56,15 @@ export default function VerifyPage() {
               fix: the core now accepts a verifier&rsquo;s answer only as the whole canonical word. Every finding has a response and a test in the audit
               record.
             </p>
+            <p>
+              A separate AI-assisted review then tested the verifier against 9,245 lms-go verdicts and the contracts against hostile verifiers,
+              re-entry and a stolen recovery key, with symbolic checks. It found four informational issues and changed no code.
+            </p>
           </SectionHead>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
             <Source path="docs/AUDIT.md" />
             <Source path="docs/audit/" label="both QCAI reports" />
+            <Source path="contracts/evm/test/review/" label="review tests" />
           </div>
           <p className="mt-6 rounded-xl border border-rule bg-sunk/60 p-5 text-[0.92rem] leading-relaxed text-muted">
             <span className="font-medium text-ink">Not audited.</span> Bedrock is new code. Neither an AI review nor a passing test suite is an audit.

@@ -105,7 +105,9 @@ export default function ChallengePage() {
           </p>
         </SectionHead>
         <p className="mt-6">
-          <Status kind="onchain">Verified on chain · re-read by make verify-live</Status>
+          <Status kind="onchain">
+            Verified on chain<span className="hidden sm:inline"> · re-read by make verify-live</span>
+          </Status>
         </p>
         <ol className="mt-10 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-5">
           {STEPS.map((s, i) => {

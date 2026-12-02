@@ -113,7 +113,7 @@ export default function Home() {
           <div className="mt-12">
             <ChallengeBoard vaults={challenge.vaults} fundedEach={challenge.fundedEach} recorded={recorded} variant="full" />
           </div>
-          <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+          <ul className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
             <li className="border-t border-rule pt-5">
               <Status kind="onchain" />
               <h3 className="mt-3 text-[1.2rem]">Recovery drill</h3>
@@ -134,6 +134,17 @@ export default function Home() {
               </p>
               <a href="/compare#exposure" className="link mt-3 inline-block text-[0.9rem] text-ink-2">
                 The ledger, recorded {exposure.ranAt.slice(0, 10)} →
+              </a>
+            </li>
+            <li className="border-t border-rule pt-5">
+              <Status kind="onchain" />
+              <h3 className="mt-3 text-[1.2rem]">Bedrock Vault, after the incident</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
+                The drill&rsquo;s vault has stayed in Recovery mode since {drill.ranAt.slice(0, 10)}: its daily key can authorize nothing. Deposits,
+                withdrawal requests and claims never needed it, so they still work.
+              </p>
+              <a href="/use" className="link mt-3 inline-block text-[0.9rem] text-ink-2">
+                Try it with QoreX →
               </a>
             </li>
           </ul>

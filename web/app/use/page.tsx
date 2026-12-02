@@ -3,13 +3,12 @@ import type { ReactNode } from "react";
 import deployment from "@/data/deployment.json";
 import drill from "@/data/drill.json";
 import { UseVault } from "@/components/UseVault";
-import { Address, Ext, PageHead, SectionHead, Source, SubNav } from "@/components/ui";
-import { EXPERIENCE } from "@/lib/nav";
+import { Address, Ext, PageHead, SectionHead, Source } from "@/components/ui";
 import { utc } from "@/lib/format";
 import { CHAIN_ID, RPC, source } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Use the vault",
+  title: "Bedrock Vault",
   description: "The drill vault's ML-DSA root is retired. Connect QoreX on diana and deposit, withdraw and claim test QOR anyway.",
 };
 
@@ -72,10 +71,9 @@ const STEPS: { id?: string; title: string; body: ReactNode }[] = [
 export default function UsePage() {
   return (
     <div className="shell">
-      <SubNav items={EXPERIENCE} current="/use" />
-      <PageHead kicker="Use it · diana testnet · QoreX" title="The daily key is retired. Deposits and withdrawals still work.">
+      <PageHead kicker="Bedrock Vault · diana testnet · QoreX" title="The daily key is retired. Deposits and withdrawals still work.">
         <p>
-          This is the drill vault. Since the incident on {utc(drill.ranAt)} it has been in Recovery mode: its ML-DSA root can authorize nothing. Deposits,
+          This is Bedrock Vault, the application the recovery drill ran on. Since the incident on {utc(drill.ranAt)} it has been in Recovery mode: its ML-DSA root can authorize nothing. Deposits,
           withdrawal requests and claims never needed either root, so they work as before. Try it with your own wallet and test QOR.
         </p>
       </PageHead>

@@ -55,8 +55,8 @@ export function Ext({ href, children, className = "" }: { href: string; children
 /** A link to a file in the repository, shown as its path. */
 export function Source({ path, label, className = "" }: { path: string; label?: string; className?: string }) {
   return (
-    <a href={source(path)} target="_blank" rel="noreferrer" className={`group inline-flex items-baseline gap-1 font-mono text-[0.78rem] text-muted hover:text-ink ${className}`}>
-      <span className="link">{label ?? path}</span>
+    <a href={source(path)} target="_blank" rel="noreferrer" className={`group inline-flex max-w-full items-baseline gap-1 font-mono text-[0.78rem] text-muted hover:text-ink ${className}`}>
+      <span className="link wrap-anywhere">{label ?? path}</span>
       <span className="opacity-60 group-hover:opacity-100">{ARROW}</span>
     </a>
   );

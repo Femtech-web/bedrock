@@ -3,7 +3,7 @@ import { EXPERIENCE, RESEARCH } from "@/lib/nav";
 import { COMMIT, REPO, source } from "@/lib/site";
 
 const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
-  { title: "Experience", links: EXPERIENCE },
+  { title: "Experience", links: [...EXPERIENCE, { href: "/use", label: "Bedrock Vault" }] },
   {
     title: "Verify",
     links: [

@@ -4,7 +4,7 @@ export const EXPERIENCE = [
 ];
 
 export const RESEARCH = [
-  { href: "/how", label: "How it works" },
+  { href: "/how", label: "The design" },
   { href: "/compare", label: "Comparison" },
 ];
 
@@ -13,5 +13,5 @@ export const NAV = [
   { href: "/use", label: "Vault", section: ["/use"] },
   { href: "/verify", label: "Verify", section: ["/verify"] },
   { href: "/build", label: "Build", section: ["/build"] },
-  { href: "/how", label: "Research", section: RESEARCH.map((x) => x.href) },
+  { href: "/how", label: "How it works", section: RESEARCH.map((x) => x.href) },
 ];

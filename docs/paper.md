@@ -10,16 +10,16 @@ We present Bedrock, a contract-level construction with two authority roots from 
 
 - against RFC 8554's published vectors and an independent implementation;
 - with property-based invariants and mutation checks;
-- against two baselines;
+- against three other designs, including OpenZeppelin's multi-signer;
 - in a drill on QoreChain's testnet.
 
-The comparison shows where Bedrock adds nothing. An independent guardian of the same family handles single-key compromise equally well. It also shows where Bedrock is the only design that keeps control: family-wide forgery and verifier outage.
+The comparison shows where Bedrock adds nothing. An independent guardian of the same family handles single-key compromise equally well. A multi-signer that requires both families on every operation loses nothing at all, at the price of a hash-based signature on every payout. Among the designs whose routine payouts need only ML-DSA, Bedrock is the only one that bounds the loss under family-wide forgery.
 
 ## 1. Introduction
 
 Key compromise is a well-studied problem; guardians, multisig and time-locked recovery address it. Those mechanisms share an assumption: the second key is independent of the first. When both keys are ML-DSA keys checked by the same verifier, they are independent against theft, but not against a problem with ML-DSA or its verifier.
 
-The concern is concrete. On QoreChain's diana testnet, the `pqcVerify` precompile rejected a valid ML-DSA-87 signature over an empty message at block 10,654,790 and accepted it at block 10,654,810. Another fest participant, Rivet, reported this, and we reproduced it with historical calls. The episode was a verifier regression, not a cryptographic break, and it was resolved. Still, every contract relying on that verifier saw its behaviour change between two blocks. Bedrock asks what an application can do in advance so that such an event, or a rarer and worse one, is an incident with a procedure rather than a loss.
+The concern is concrete. On QoreChain's diana testnet, the `pqcVerify` precompile rejected a valid ML-DSA-87 signature over an empty message at block 10,654,790 and accepted it at block 10,654,810. Another fest participant, Rivet, reported this, and we reproduced it with historical calls (`pnpm empty-message`, `docs/results/pqcverify-empty-message.json`). The episode was a verifier regression, not a cryptographic break, and it was resolved. Still, every contract relying on that verifier saw its behaviour change between two blocks. Bedrock asks what an application can do in advance so that such an event, or a rarer and worse one, is an incident with a procedure rather than a loss.
 
 ## 2. Model
 
@@ -90,21 +90,26 @@ It does not meet NIST SP 800-208's hardware requirement and cannot detect a full
 
 Code review during this work found an unchecked 32-bit addition in HSS parsing that reverted on malformed input; it is fixed, and a regression test fails on the old code.
 
-**Invariants.** Eight invariants held over 1,920 random calls (48 sequences of 40 calls, fail-on-revert). The calls mix deposits, withdrawals, payouts by every signer set, obligations, delegations, tightening, checkpoints, incidents and time jumps. Three planted defects were each caught:
+**Invariants.** Eight invariants each held over 1,920 random calls (48 sequences of 40 calls, fail-on-revert). The calls mix deposits, withdrawals, payouts by every signer set, obligations, delegations, tightening, checkpoints, incidents and time jumps.
 
-- the recovery root not being charged;
-- a withdrawal paid to the caller;
-- void grants staying binding.
+**Planted defects.** `make mutants` applies three defects one at a time and runs the whole suite (`docs/results/mutants.json`). Each was caught:
 
-**Baselines.** The same attacks were run against three designs, each holding a 20-unit treasury:
+- the recovery root not being charged: fails the invariant campaign and a unit test;
+- a withdrawal paid to the caller: fails the invariant campaign and three scenarios;
+- void grants staying binding: caught by three scenario tests, but **not** by the invariants, which do not yet model epoch voiding.
 
-| | Key compromise | Forgery failure | Outage |
-|---|---|---|---|
-| A: one ML-DSA key | 20 lost, control lost | 20 lost, control lost | frozen |
-| B: ML-DSA + ML-DSA guardian | 2 lost, recovered | 20 lost, control lost | frozen |
-| C: Bedrock | 2 lost, recovered | 2 lost, recovered | operating |
+**Baselines.** The same attacks were run against four designs, each holding a 20-unit treasury. D is OpenZeppelin 5.6.1's `MultiSignerERC7913`, unmodified, holding the same mock ML-DSA verifier and Bedrock's LMS verifier, with a daily limit that, like an OpenZeppelin account module, the account changes by calling itself:
 
-B equals C under key compromise. Bedrock's contribution is confined to correlated failures, and there it is decisive.
+| | LMS signatures per routine payout | Key compromise | Forgery failure | Outage |
+|---|---|---|---|---|
+| A: one ML-DSA key | 0 | 20 lost, control lost | 20 lost, control lost | frozen |
+| B: ML-DSA + ML-DSA guardian | 0 | 2 lost, recovered | 20 lost, control lost | frozen |
+| C: Bedrock | 0 | 2 lost, recovered | 2 lost, recovered | operating |
+| D1: multi-signer, 1-of-2 | 0 | 20 lost, control lost | 20 lost, control lost | operating |
+| D2: multi-signer, 2-of-2 | 1 | 0 lost, recovered | 0 lost, recovered | frozen |
+| D3: multi-signer, 2-of-3 (two LMS keys) | 1 | 0 lost, recovered | 0 lost, recovered | operating |
+
+B equals C under key compromise. D2 and D3 beat C under key compromise and forgery: they lose nothing. They pay for it on every operation, because an ML-DSA signature alone moves nothing. Each payout spends a leaf of a stateful key (an H10 key has 1,024), so the hash-based key must be online and managed for daily use rather than kept offline. D1 pays with ML-DSA alone, as C does, and loses everything, because one threshold governs every operation: an ML-DSA signature can remove the LMS signer and lift the limit. Bedrock's contribution is the third point: routine payouts need one family, and a failure of that family still costs at most the budget.
 
 **Live drill.** The drill ran on diana on 2026-12-01 and passed 13 of 13 checks over 12 transactions. It ran twice, before and after the fix from the first QCAI review, with the same outcome; the figures below are from the second run. Every hash and gas figure is in `docs/results/g3-live-drill.json`:
 
@@ -121,7 +126,8 @@ The LMS-signed incident used 302,729 gas and the LMS-signed payout 314,246; the 
 
 ## 7. Related work
 
-- **Smart-account recovery.** Guardians, social recovery and time-locked key rotation address key loss and theft. They typically assume guardians share the account's signature scheme. Bedrock keeps their shape and changes the guardian's family.
+- **Smart-account recovery.** Guardians, social recovery and time-locked key rotation address key loss and theft. OpenZeppelin's `MultiSignerERC7913` accounts can already hold signers of different schemes. In OpenZeppelin 5.6.1, however, one threshold governs every operation, and installing or removing modules is open to any validly signed operation. A stolen daily key with enough weight to act alone can therefore remove the other signer or a spending-limit module; baseline D (§6) measures this. Bedrock differs in its rules, not its families: single-root power is capped in total, loosening needs both roots, and an incident voids pending grants inside the application.
+- **Hash-based authority on blockchains.** Quip Network uses WOTS+ hash-based signatures for asset custody on EVM chains. Within this fest, Cutaway describes an SLH-DSA reserve beside an ML-DSA key, with a daily limit and a canary registry. We have not reviewed its code.
 - **Hybrid signatures.** Requiring two families on every operation protects against one family failing, but doubles the cost of every action and fails closed on an outage. Bedrock uses one family day to day and keeps the second for bounded action and recovery.
 - **ERC-7913** gives a standard way to verify keys that have no address. Bedrock uses it for the primary root and exposes its LMS verifier through it.
 - **Stateful hash-based signatures** (RFC 8554, NIST SP 800-208) are approved for uses where signing is rare and state can be managed, such as firmware signing. A recovery root fits that profile.

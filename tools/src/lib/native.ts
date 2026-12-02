@@ -81,6 +81,36 @@ export async function windowStatus(acc: UnifiedAccount) {
   return evmWindowStatus({ rest: DIANA.rest, address: acc.cosmos });
 }
 
+export interface SentMessage {
+  height: number;
+  hash: string;
+  code: number;
+  type: string;
+  body: Record<string, unknown>;
+}
+
+/** Every message this address has sent, oldest first, read from the chain's tx index. */
+export async function sentMessages(address: string): Promise<SentMessage[]> {
+  const out: SentMessage[] = [];
+  const query = encodeURIComponent(`message.sender='${address}'`);
+  for (let page = 1; ; page++) {
+    const res = await fetch(`${DIANA.rest}/cosmos/tx/v1beta1/txs?query=${query}&order_by=ORDER_BY_ASC&limit=100&page=${page}`);
+    if (!res.ok) throw new Error(`tx search for ${address} failed: HTTP ${res.status}`);
+    const body = (await res.json()) as {
+      txs?: { body: { messages: Record<string, unknown>[] } }[];
+      tx_responses?: { height: string; txhash: string; code: number }[];
+    };
+    const txs = body.txs ?? [];
+    txs.forEach((tx, i) => {
+      const r = body.tx_responses![i]!;
+      for (const m of tx.body.messages) {
+        out.push({ height: Number(r.height), hash: r.txhash, code: r.code, type: String(m["@type"]), body: m });
+      }
+    });
+    if (txs.length < 100) return out;
+  }
+}
+
 /** Native-lane QOR transfer, signed hybrid; no EVM window needed. */
 export async function sendQor(from: UnifiedAccount, to: string, qor: number): Promise<string> {
   const amount = BigInt(Math.round(qor * 1e6)).toString();

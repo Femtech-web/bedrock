@@ -1,0 +1,54 @@
+{
+  "ranAt": "2026-12-02T08:10:17+00:00",
+  "method": "each defect applied alone to the source, full forge test suite run, source restored",
+  "mutants": [
+    {
+      "mutant": "recovery root not charged",
+      "file": "src/core/BedrockCore.sol",
+      "caught": true,
+      "failingTests": [
+        "invariant_modeConsistent",
+        "invariant_monotoneCounters",
+        "invariant_recoveryRootCanAlwaysDeclare",
+        "invariant_recoveryRootFixed",
+        "invariant_reservesMatchObligations",
+        "invariant_singleFamilyExposureBounded",
+        "invariant_solvent",
+        "invariant_userEntitlementsExact",
+        "test_recoveryAloneHasItsOwnBudget"
+      ],
+      "suite": "66 tests passed, 9 failed"
+    },
+    {
+      "mutant": "withdrawal paid to the caller",
+      "file": "src/examples/BedrockVault.sol",
+      "caught": true,
+      "failingTests": [
+        "invariant_modeConsistent",
+        "invariant_monotoneCounters",
+        "invariant_recoveryRootCanAlwaysDeclare",
+        "invariant_recoveryRootFixed",
+        "invariant_reservesMatchObligations",
+        "invariant_singleFamilyExposureBounded",
+        "invariant_solvent",
+        "invariant_userEntitlementsExact",
+        "test_S1_individualKeyCompromise",
+        "test_S2_familyFailureVerifierAcceptsForgeries",
+        "test_S3_verifierRejectsValidSignatures"
+      ],
+      "suite": "64 tests passed, 11 failed"
+    },
+    {
+      "mutant": "voided obligations stay binding",
+      "file": "src/core/BedrockCore.sol",
+      "caught": true,
+      "failingTests": [
+        "test_S1_individualKeyCompromise",
+        "test_S2_familyFailureVerifierAcceptsForgeries",
+        "test_incidentVoidsForgedPendingUpdate"
+      ],
+      "suite": "72 tests passed, 3 failed"
+    }
+  ],
+  "allCaught": true
+}

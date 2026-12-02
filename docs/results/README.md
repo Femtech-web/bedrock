@@ -5,11 +5,14 @@ Every file here is produced by a command in this repository. Local and live resu
 | File | Kind | Produced by | Contents |
 |---|---|---|---|
 | `g1-lms-gas.json` | local (Foundry EVM) | `make gas` | LMS verification gas per parameter set: min/mean/max over 32 lms-go signatures, execution only |
-| `baselines.json` | local (Foundry EVM) | `forge test --match-contract BaselineComparisonTest` | A/B/C × key compromise / forgeries / outage: attacker take, owner control, legitimate payout |
+| `baselines.json` | local (Foundry EVM) | `forge test --match-contract BaselineComparisonTest` | A/B/C/D1–D3 × key compromise / forgeries / outage: attacker take, owner control, legitimate payout; for D, the LMS signatures one routine payout needs |
 | `diana-evm-probe.json` | **live, diana** (read-only) | `pnpm probe` | which post-London opcodes diana executes, checked against the opcodes in Bedrock's bytecode |
 | `g1-g2-live.json` | **live, diana** | `pnpm contracts:deploy` | LMS H10/W4 and ML-DSA-87 (`pqcVerify`) verifications in real transactions; enrollment through `pqcKeyStatus` |
 | `g3-live-drill.json` | **live, diana** | `pnpm drill` | the incident drill: every transaction hash, gas, block and check |
 | `challenge-live.json` | **live, diana** | `pnpm challenge status/attempt/respond` | the public challenge: every attempt, refusal, response and balance snapshot, with block numbers |
+| `windows-live.json` | **live, diana** (read-only) | `pnpm window history` | every role's ML-DSA-87 key registration and EVM window, read from the chain's transaction index, with each scoped window's targets named |
+| `pqcverify-empty-message.json` | **live, diana** (read-only) | `pnpm empty-message` | Rivet's empty-message finding replayed by `eth_call` at blocks 10,654,790 and 10,654,810 and the latest block, with a positive and a negative control |
+| `mutants.json` | local (Foundry) | `make mutants` | three deliberate defects, each applied alone; which tests catch it |
 
 Conventions:
 

@@ -13,5 +13,5 @@ Bedrock's recovery root is an RFC 8554 LMS key. LMS's security rests only on SHA
 ## Consequences
 
 - Against single-key compromise, Bedrock is no better than an independent ML-DSA guardian (baseline B). We say so.
-- Against family or verifier failure, it is the only design of the three compared that keeps control (docs/results/baselines.json).
+- Against family or verifier failure, it was the only design of the first three compared that keeps control. A later comparison added OpenZeppelin's multi-signer (baseline D). Requiring both families on every payout loses nothing, at the cost of an LMS signature per payout. Among designs that pay with ML-DSA alone, Bedrock is still the only one that bounds the loss (docs/results/baselines.json).
 - The recovery signer is stateful, which brings the costs in [signer-state.md](../signer-state.md).

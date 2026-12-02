@@ -1,0 +1,357 @@
+{
+  "network": "diana (QoreChain testnet, chain id 9800)",
+  "readAt": "2026-12-02T07:55:21.536Z",
+  "source": "https://api-testnet.qore.host/cosmos/tx/v1beta1/txs?query=message.sender='<address>'",
+  "note": "Scoped windows admit EVM transactions only to the listed contracts; contract creation needs an unscoped window.",
+  "roles": [
+    {
+      "role": "owner",
+      "address": "qor1nmu0tjtlst8jlw4knmpq5t765lmqetxlvscmm9",
+      "evmAddress": "0x9ef8f5c97f82Cf2Fbab69Ec20a2FdAA7F60cAcDf",
+      "pqcKeyRegistration": [
+        {
+          "height": 11082417,
+          "hash": "60881DD7F927832D38587346E99AC9334FE16C9413A4D36D95A0EEC671DEEA4B",
+          "code": 0
+        }
+      ],
+      "windows": [
+        {
+          "height": 11082491,
+          "hash": "1B0D12A02FED74F452A74C5387C4A4A88418CBF914673C7D6C58EBEF4CA59E09",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "6",
+          "maxValueUqor": "10500000",
+          "scope": "unscoped"
+        },
+        {
+          "height": 11082567,
+          "hash": "3EED4AE258934E13F470DD93F3CA6A17FEE4C68C6609AA973B606D564F7632CE",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "5",
+          "maxValueUqor": "2475000",
+          "scope": [
+            {
+              "address": "0xc7f3f5510a1fc13e9520c57d7a9e58e221bde9c8",
+              "deployed": "run 1 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11082783,
+          "hash": "3ADC25F67CE9F71B916DB9ACE170B7FFB1A5041963D05F8BF29AF8DC15175EDE",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "7",
+          "maxValueUqor": "13250000",
+          "scope": "unscoped"
+        },
+        {
+          "height": 11083658,
+          "hash": "C198EA92C2BE0ADA2F56A5FDBCBC9037E7F7CC8AFBD6F5B4EB35832524E2A785",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "6",
+          "maxValueUqor": "10500000",
+          "scope": "unscoped"
+        },
+        {
+          "height": 11083701,
+          "hash": "0861A9D7349F0C08359B89153A5F5CBC4CF5D930BDE3E50578708FC5DC49AAD1",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "5",
+          "maxValueUqor": "2475000",
+          "scope": [
+            {
+              "address": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e",
+              "deployed": "run 2a (aborted) BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11083834,
+          "hash": "5116FDF12ACCFD3ECCA408FBF0AA908C2485B65703F31C4D4DA984725BF405BF",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "6",
+          "maxValueUqor": "10500000",
+          "scope": "unscoped"
+        },
+        {
+          "height": 11083872,
+          "hash": "FEEEFE54D748A20595B908E29C73A084FBD1E8054CCBAB35CBB0B01C3F1E8F17",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "5",
+          "maxValueUqor": "2475000",
+          "scope": [
+            {
+              "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+              "deployed": "run 2 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11084013,
+          "hash": "CFEEAAAB6BC781AE8E7D914706ADE79037CB26E7DAB05F8DA7BB4180F6133BB2",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "7",
+          "maxValueUqor": "13250000",
+          "scope": "unscoped"
+        }
+      ],
+      "evmTransactions": 35,
+      "nativeTransfers": 4
+    },
+    {
+      "role": "relayer",
+      "address": "qor1mpfp62p8rvtdfaa2fd3xz4ljr4aj2s9lkfmwxf",
+      "evmAddress": "0xD8521D28271B16D4F7aa4B626157f21d7B2540bf",
+      "pqcKeyRegistration": [
+        {
+          "height": 11082459,
+          "hash": "114533AB19B30F3688B2A88AFF3063803167015C72D69B4B0465AA06A931EF96",
+          "code": 0
+        }
+      ],
+      "windows": [
+        {
+          "height": 11082591,
+          "hash": "CA84685C10F1BDA6DDA5154E0EDE0B7CB3654891A85A95D68D7005FCC5B247E0",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "8",
+          "maxValueUqor": "3000000",
+          "scope": [
+            {
+              "address": "0xc7f3f5510a1fc13e9520c57d7a9e58e221bde9c8",
+              "deployed": "run 1 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11082882,
+          "hash": "99E4E2FD96EBE5FDDAB8B37C841C16F87FDC08362CC8395C8E093A33012C799D",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "2",
+          "maxValueUqor": "750000",
+          "scope": [
+            {
+              "address": "0x6d3ca92175954fdcb2b2ffe23cb2ada9cea43bc5",
+              "deployed": "run 1 challenge vault C"
+            }
+          ]
+        },
+        {
+          "height": 11083725,
+          "hash": "BF4F432539E1B7BD0088AE74B99072DC33BC6F9D4156ED6D1D7D4D61018A70CE",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "8",
+          "maxValueUqor": "3000000",
+          "scope": [
+            {
+              "address": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e",
+              "deployed": "run 2a (aborted) BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11083897,
+          "hash": "762C11010B3D611D27445CCA0F6C1C3221088A1A01CCE442334D490C5139EFF3",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "8",
+          "maxValueUqor": "3000000",
+          "scope": [
+            {
+              "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+              "deployed": "run 2 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11084088,
+          "hash": "6208489397EF66949D77B60257EB7446DF17E46014D555E472C6F6C07D59046E",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "2",
+          "maxValueUqor": "750000",
+          "scope": [
+            {
+              "address": "0x398035f1899068e331c7c62b885f0bc3d3d925bb",
+              "deployed": "run 2 challenge vault C"
+            }
+          ]
+        }
+      ],
+      "evmTransactions": 12,
+      "nativeTransfers": 0
+    },
+    {
+      "role": "attacker",
+      "address": "qor1kmqrqktca8cvt9d0mn42t2rqy5ra9mph0am85n",
+      "evmAddress": "0xB6C0305978E9f0C595afdcEaa5a8602507d2eC37",
+      "pqcKeyRegistration": [
+        {
+          "height": 11082468,
+          "hash": "9FF144B23BC64D8CD2E67987873E348A67FE70D01390AA7A2C68DD285E9E6866",
+          "code": 0
+        }
+      ],
+      "windows": [
+        {
+          "height": 11082583,
+          "hash": "BFFEE6B5ADA22A50E8268EFF673EC5902BCD45D2DD5461F289CCE70A85605528",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1500000",
+          "scope": [
+            {
+              "address": "0xc7f3f5510a1fc13e9520c57d7a9e58e221bde9c8",
+              "deployed": "run 1 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11082817,
+          "hash": "967C373E78583E6E1F86D0C04D065661AE7AAC985EC980D00BE82079941FD37F",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "4",
+          "maxValueUqor": "1500000",
+          "scope": [
+            {
+              "address": "0x6515698fb738e48b9f688b6a220d99dccdab019d",
+              "deployed": "run 1 challenge vault A"
+            },
+            {
+              "address": "0xe9c3e8d4272d236a3fc1532fadd59de7009df5bf",
+              "deployed": "run 1 challenge vault B"
+            },
+            {
+              "address": "0x6d3ca92175954fdcb2b2ffe23cb2ada9cea43bc5",
+              "deployed": "run 1 challenge vault C"
+            }
+          ]
+        },
+        {
+          "height": 11083717,
+          "hash": "0E8E08F6A7B0B1034E40898609BC78ADA1510A242D4BF983C8A78A41C5B10AC6",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1500000",
+          "scope": [
+            {
+              "address": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e",
+              "deployed": "run 2a (aborted) BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11083889,
+          "hash": "02BDDB61967C917752E9CF997C2EE90AE7FBCB6A5B0E448AFCB00B6B9A4B9FAA",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1500000",
+          "scope": [
+            {
+              "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+              "deployed": "run 2 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11084052,
+          "hash": "43A0259D0B23D3256ACC10B6D109B3387DFFE26A7729BC81EC144C889E5B532C",
+          "code": 0,
+          "blocks": "600",
+          "maxTxs": "4",
+          "maxValueUqor": "1500000",
+          "scope": [
+            {
+              "address": "0x1baaf227b228993a9b1f791d18c190af5c904334",
+              "deployed": "run 2 challenge vault A"
+            },
+            {
+              "address": "0xae9fa4c061a932698bdba6e62aeac1a025bdcfc8",
+              "deployed": "run 2 challenge vault B"
+            },
+            {
+              "address": "0x398035f1899068e331c7c62b885f0bc3d3d925bb",
+              "deployed": "run 2 challenge vault C"
+            }
+          ]
+        }
+      ],
+      "evmTransactions": 10,
+      "nativeTransfers": 0
+    },
+    {
+      "role": "user",
+      "address": "qor1vvu9kamgapgta7yt6mk3d8wwjxk3rjv8jwz2je",
+      "evmAddress": "0x63385B7768E850BEf88bD6eD169DCe91aD11C987",
+      "pqcKeyRegistration": [
+        {
+          "height": 11082476,
+          "hash": "89BEE2A311CF1F16DA488E0C2B9B0113DE2DA633E64C15D7162738ABC9BFAFA7",
+          "code": 0
+        }
+      ],
+      "windows": [
+        {
+          "height": 11082575,
+          "hash": "F69A2B944EAE9578A66890E37E11A92B7E7F244A28765AD12327F82ECCEF8308",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1800000",
+          "scope": [
+            {
+              "address": "0xc7f3f5510a1fc13e9520c57d7a9e58e221bde9c8",
+              "deployed": "run 1 BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11083708,
+          "hash": "65B9ED9165BB84B14B4A5DE132A03B6583A2AF6FF5AEE1725A62AA8ABD02DFF0",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1800000",
+          "scope": [
+            {
+              "address": "0x503c60c6c4fd489d96455eb7fbe9eff604a6e84e",
+              "deployed": "run 2a (aborted) BedrockVault"
+            }
+          ]
+        },
+        {
+          "height": 11083880,
+          "hash": "C8306E62E26E3BF3D16E8AF9A36D9F42AAAF4EDA62D54150F4BB93071BA54D69",
+          "code": 0,
+          "blocks": "900",
+          "maxTxs": "4",
+          "maxValueUqor": "1800000",
+          "scope": [
+            {
+              "address": "0x0e1c072332178bdd904967b2d322747bad6d8e8e",
+              "deployed": "run 2 BedrockVault"
+            }
+          ]
+        }
+      ],
+      "evmTransactions": 6,
+      "nativeTransfers": 0
+    }
+  ]
+}

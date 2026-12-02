@@ -7,12 +7,13 @@ RFC := third_party/rfc8554.txt
 CHROME ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 
-.PHONY: audit-bundle help verify build test test-evm test-signer signer tools rfc-check vectors gas fmt live-probe live-deploy live-drill accounts featured clean
+.PHONY: audit-bundle help verify build test test-evm test-signer signer tools rfc-check vectors mutants gas fmt live-probe live-deploy live-drill accounts featured clean
 
 help:
 	@echo "make verify        offline: RFC vectors via lms-go, Foundry suite, signer tests, tool typecheck"
 	@echo "make test-evm      Foundry tests (vectors, properties, core rules, scenarios, invariants, baselines)"
 	@echo "make test-signer   Go keystore tests with the race detector"
+	@echo "make mutants       re-plant the three documented defects; each must fail the suite -> docs/results/mutants.json"
 	@echo "make vectors       re-extract RFC 8554 vectors (hash-pinned) and regenerate lms-go corpora"
 	@echo "make gas           LMS gas per parameter set -> docs/results/g1-lms-gas.json"
 	@echo "make accounts      show testnet roles, balances, PQC keys and windows"
@@ -50,6 +51,9 @@ vectors: signer
 	$(BIN) rfc-check --vectors fixtures/rfc8554/vectors.json
 	$(BIN) diff-vectors --out fixtures/lmsgo/vectors.json
 	$(BIN) gas-vectors --out fixtures/lmsgo/gas.json
+
+mutants:
+	python3 -I scripts/validation/mutants.py
 
 gas:
 	cd $(EVM) && forge test --match-contract LMSGasTest -vv

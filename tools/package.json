@@ -16,7 +16,8 @@
     "drill": "tsx src/cli/drill.ts",
     "manifest": "tsx src/cli/manifest.ts",
     "challenge": "tsx src/cli/challenge.ts",
-    "probe": "tsx src/cli/probe.ts"
+    "probe": "tsx src/cli/probe.ts",
+    "empty-message": "tsx src/cli/empty-message.ts"
   },
   "dependencies": {
     "@cosmjs/stargate": "0.39.0",

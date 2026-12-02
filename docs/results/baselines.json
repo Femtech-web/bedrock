@@ -43,5 +43,59 @@
     "attackerTakeWei": 0,
     "legitimatePayoutAfterResponse": true,
     "ownerControlsAfterResponse": true
+  },
+  "D1_ozMultiSigner1of2/F_forgeries": {
+    "attackerTakeWei": "20000000000000000000",
+    "legitimatePayoutAfterResponse": false,
+    "lmsSignaturesPerRoutinePayout": 0,
+    "ownerControlsAfterResponse": false
+  },
+  "D1_ozMultiSigner1of2/K_keyCompromise": {
+    "attackerTakeWei": "20000000000000000000",
+    "legitimatePayoutAfterResponse": false,
+    "lmsSignaturesPerRoutinePayout": 0,
+    "ownerControlsAfterResponse": false
+  },
+  "D1_ozMultiSigner1of2/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 0,
+    "ownerControlsAfterResponse": true
+  },
+  "D2_ozMultiSigner2of2/F_forgeries": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": true
+  },
+  "D2_ozMultiSigner2of2/K_keyCompromise": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": true
+  },
+  "D2_ozMultiSigner2of2/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": false,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": false
+  },
+  "D3_ozMultiSigner2of3/F_forgeries": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": true
+  },
+  "D3_ozMultiSigner2of3/K_keyCompromise": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": true
+  },
+  "D3_ozMultiSigner2of3/O_outage": {
+    "attackerTakeWei": 0,
+    "legitimatePayoutAfterResponse": true,
+    "lmsSignaturesPerRoutinePayout": 1,
+    "ownerControlsAfterResponse": true
   }
 }

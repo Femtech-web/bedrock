@@ -39,7 +39,7 @@ Bedrock was built by Femtech-web with Claude (Anthropic) as a coding and researc
 AI-written code was not trusted on its own. The project relies on checks that do not depend on the assistant being right:
 
 - **External test data.** The verifier is tested against RFC 8554's published vectors and against Trail of Bits' lms-go as an independent oracle. The test-only signer is checked by reproducing the RFC's published key from its published seed.
-- **Planted bugs.** Invariants and scenario tests were run against deliberately broken code, and each planted bug was caught.
+- **Planted bugs.** `make mutants` applies three deliberate defects and reruns the suite; each is caught ([docs/results/mutants.json](docs/results/mutants.json)).
 - **Live runs.** Live results on diana are recorded with transaction hashes so anyone can check them.
 - **Defects found and fixed during the build.** Each is recorded in [docs/AUDIT.md](docs/AUDIT.md):
   - an integer overflow in HSS parsing;

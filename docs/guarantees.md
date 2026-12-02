@@ -58,7 +58,10 @@ The properties below make each clause concrete.
 ## How strong the evidence is
 
 - **Property-based testing, not formal verification.** The invariants run as Foundry invariant tests: 48 random sequences of 40 calls each with `fail-on-revert`. The handler covers deposits, withdrawals, payouts by every signer set, over-budget attempts, obligations, settlement, release, delegations, tightening, checkpoints, incidents of both kinds, and time jumps. A passing run is evidence, not proof.
-- **Mutation checks.** Three deliberate defects were introduced and each was caught: the recovery root not charged, a withdrawal paid to the caller, voided obligations staying binding.
+- **Mutation checks.** `make mutants` applies three deliberate defects one at a time, and the suite catches each ([results](results/mutants.json)):
+  - the recovery root not charged;
+  - a withdrawal paid to the caller;
+  - voided obligations staying binding. Only the scenario tests catch this one; the invariants do not model epoch voiding.
 - **Independent oracles.** The verifier is checked against data Bedrock did not produce: the RFC's own test vectors, and the verdicts of Trail of Bits' lms-go. The test-only LMS signer is itself checked by reproducing RFC Test Case 2's published key from its published seed.
 - **Not audited.** Bedrock is new code. The two-stage QCAI review is recorded in [AUDIT.md](AUDIT.md). Nothing here should be read as a production audit.
 
@@ -68,4 +71,5 @@ The properties below make each clause concrete.
 - **Network admission.** On diana, every EVM transaction needs a sender with a registered ML-DSA-87 key and an EVM window opened with a hybrid signature. Bedrock's recovery is independent at the application level: any account can relay it, and the relayer holds no authority. It is not independent of x/pqc at the network level. See [threat-model.md](threat-model.md#network-level-admission).
 - **Recovery-key theft.** The recovery root is the root of trust. If its private key is stolen, the thief has the recovery root's bounded power at once. After `DUAL_ACTIVATION_DELAY` they can install a primary of their own and gain full power. Users can always withdraw what they own. Keep the recovery key offline; see [signer-state.md](signer-state.md).
 - **Single-key compromise is not unique to Bedrock.** An independent ML-DSA guardian contains one stolen key just as well (baseline B). Bedrock's advantage is specific to a failure of the whole family or its verifier.
+- **Bedrock is not the lowest-loss design.** A multi-signer that needs both families on every operation loses nothing to a stolen or forged ML-DSA key (baselines D2 and D3). It needs an LMS signature on every payout instead. Bedrock bounds the loss while routine payouts need ML-DSA alone.
 - **Software signer state.** The keystore prevents leaf reuse across crashes, concurrent use and lost state. It cannot detect a full rollback of its directory. NIST SP 800-208 requires hardware for this reason, and the software signer does not meet that requirement.

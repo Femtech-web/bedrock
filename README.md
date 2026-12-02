@@ -34,14 +34,59 @@ That dependency is concrete. On diana, `pqcVerify` returned `false` for a valid 
 
 ## How it works
 
+Every privileged action carries signatures from one or both roots. The contract checks who signed, and that decides what the action may do.
+
+```mermaid
+flowchart TB
+  PK["<b>ML-DSA-87 key</b><br/>primary root · daily · online"]
+  RK["<b>LMS key</b> · RFC 8554<br/>recovery root · offline"]
+  U(["Users"])
+
+  subgraph contract["Your contract, inheriting BedrockCore"]
+    AUTH{"<b>Authorize</b><br/>which roots signed?"}
+    BUD["<b>Exposure budget</b><br/>periodLimit per window<br/>cap until both roots checkpoint"]
+    FULL["<b>Full authority</b><br/>no budget · loosen policy<br/>checkpoint · rotate recovery key"]
+    INC["<b>declareIncident</b><br/>epoch + 1<br/>ML-DSA root retired or replaced"]
+    APP["<b>Privileged actions</b><br/>payouts · grants · obligations"]
+    USR["<b>Deposits and withdrawals</b><br/>no root involved"]
+  end
+
+  PK -->|"pqcVerify 0x0a01<br/>refused in Recovery mode"| AUTH
+  RK -->|"verified in the contract<br/>SHA-256 only"| AUTH
+  AUTH -->|"one root alone"| BUD
+  AUTH -->|"both roots"| FULL
+  AUTH ==>|"LMS root alone"| INC
+  BUD --> APP
+  FULL --> APP
+  INC -.->|"voids pending grants"| APP
+  U --> USR
+
+  classDef mldsa fill:#22394a,stroke:#93b5d3,color:#eef0f2
+  classDef lms fill:#4f3a2a,stroke:#d9a878,color:#eef0f2
+  classDef core fill:#161a20,stroke:#808993,color:#eef0f2
+  classDef user fill:#1d3328,stroke:#8fd0ad,color:#eef0f2
+  class PK mldsa
+  class RK,INC lms
+  class AUTH,BUD,FULL,APP core
+  class U,USR user
+  style contract fill:transparent,stroke:#808993,stroke-dasharray:5 4
+  linkStyle 0 stroke:#93b5d3
+  linkStyle 1,4 stroke:#d9a878
 ```
-                 Normal mode                              Recovery mode
-  ML-DSA-87 alone ── bounded budget ──┐          LMS alone ── bounded budget ──┐
-  LMS alone ──────── bounded budget ──┼─► app     ML-DSA: refused, verifier     ├─► app
-  both together ──── unbounded ───────┘           never called                 │
-                                                                               │
-  LMS: declareIncident ─► epoch + 1, pending grants void, ML-DSA retired ──────┘
-       (or: install a successor ML-DSA key and stay in Normal mode)
+
+One LMS signature takes the contract from Normal to Recovery mode. With a successor ML-DSA key, the same incident replaces the daily key instead, and the contract stays in Normal mode under it.
+
+```mermaid
+flowchart LR
+  N["<b>Normal mode</b><br/>ML-DSA alone · bounded<br/>LMS alone · bounded<br/>both roots · unbounded"]
+  R["<b>Recovery mode</b><br/>ML-DSA refused, never verified<br/>LMS alone · bounded"]
+  N ==>|"declareIncident<br/>LMS signature<br/>anyone may relay"| R
+
+  classDef normal fill:#161a20,stroke:#93b5d3,color:#eef0f2
+  classDef recovery fill:#4f3a2a,stroke:#d9a878,color:#eef0f2
+  class N normal
+  class R recovery
+  linkStyle 0 stroke:#d9a878
 ```
 
 - **Bounded single-family power.** Either root alone can commit at most `periodLimit` per window and `cap` until both roots sign a checkpoint. A thief of the ML-DSA key who is never noticed takes the cap, not the treasury.

@@ -304,7 +304,7 @@ export function UseVault({ vault, delay }: { vault: string; delay: number }) {
                   {t.detail && <span className="font-sans text-[0.82rem] text-muted">{t.detail}</span>}
                   {t.accountRefused && (
                     <a href="#qorex-account" className="link font-sans text-[0.82rem] text-ink-2">
-                      How to add one
+                      How to switch
                     </a>
                   )}
                 </li>

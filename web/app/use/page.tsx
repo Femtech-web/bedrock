@@ -48,16 +48,17 @@ const STEPS: { id?: string; title: string; body: ReactNode }[] = [
   },
   {
     id: "qorex-account",
-    title: "An account imported from MetaMask",
+    title: "QoreX's Ethereum account in use",
     body: (
       <>
         <p>
-          QoreX sends EVM transactions only from Ethereum (coin 60) accounts imported from a MetaMask phrase or key. The account QoreX creates for you is
-          refused before anything is signed.
+          QoreX sends EVM transactions only from an Ethereum (coin 60) account, which comes from the same recovery phrase. While your first QoreX account
+          is in use, QoreX refuses them before anything is signed.
         </p>
         <p className="mt-2">
-          In QoreX, open <span className="text-ink-2">MetaMask on QoreChain</span> and follow its steps. Then give the new account some test QOR and connect
-          it here.
+          In QoreX, open <span className="text-ink-2">Wallets</span> and press <span className="text-ink-2">Use Ethereum account</span>; if none is
+          listed, add one with <span className="text-ink-2">Add an Ethereum account (coin 60)</span>. Send it some test QOR from your first account, then
+          connect here.
         </p>
       </>
     ),
